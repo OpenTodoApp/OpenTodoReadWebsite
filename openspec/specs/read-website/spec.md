@@ -58,6 +58,13 @@ The Docs SHALL explain how to use Read without an AI key by connecting an assist
 - **WHEN** a visitor has no AI key and reads the page
 - **THEN** they can connect Claude Desktop with a token and ask for their five
 
+### Requirement: Read in Claude
+The Docs SHALL have a page on Read in Claude, from the app's `docs/claude.md`: installing the Claude Code plugin, its commands, and the MCP and CLI skills for any agent. Features, For agents and the "No AI key" guide SHALL link to it. It SHALL be published only once the plugin is on the app's main branch.
+
+#### Scenario: Installing the plugin
+- **WHEN** a visitor with Claude Code reads the page
+- **THEN** it gives the two commands to add the marketplace and install the plugin, and what the plugin asks for
+
 ### Requirement: API reference
 The Docs SHALL include an API reference at `/docs/api/`, as OpenTodo's website does: built from the app's OpenAPI description (`src/data/openapi.json`, copied from the app's main branch by `npm run api:sync`), one page per group with every route, its authentication, parameters, request and response fields, and a page of shared schemas. Routes named on the Features page SHALL link to their entry.
 

@@ -1,0 +1,52 @@
+---
+// Docs: OpenTodo Read in Claude. The plugin for Claude Code and the skills for any agent, from the
+// app's docs/claude.md, skills/ and deploy/claude-plugin/.
+import Base from '../../../layouts/Base.astro';
+import Icon from '../../../components/Icon.astro';
+import { SITE } from '../../../lib/site';
+const commands = [
+  ['/opentodo-read:today', 'Your five of today with why each was chosen; read, keep, put off or correct them, and an end when they are done.'],
+  ['/opentodo-read:know', 'What you already know about a subject: what you kept, your highlights and notes, and what is new.'],
+  ['/opentodo-read:sources', 'The broken, quiet and never opened sources, and what to fix, move or unfollow, done after your yes.'],
+];
+---
+<Base title="OpenTodo Read in Claude" description="The OpenTodo Read plugin for Claude Code and the skills for any agent: your five, your memory and your sources from Claude, with a token on your own server.">
+  <div class="page-head">
+    <div class="wrap narrow">
+      <p class="kicker"><a href="/docs/">Docs</a></p>
+      <h1>OpenTodo Read in Claude.</h1>
+      <p class="lede">Claude can read what you follow, go through your five of today with you, keep what matters and tell you what you already know about a subject. It acts with a token you make, on your own server; everything it changes shows in the app at once.</p>
+    </div>
+  </div>
+  <div class="wrap narrow prose">
+    <h2><Icon name="terminal" size={20} /> Claude Code: the plugin</h2>
+    <ol>
+      <li>In Read, make a token in <strong>Settings → Tokens</strong>.</li>
+      <li>In Claude Code:
+        <pre tabindex="0"><code>/plugin marketplace add OpenTodoApp/OpenTodoRead
+/plugin install opentodo-read@opentodo-read</code></pre>
+        Claude Code asks for your server address (such as <code>https://read.example.com</code>) and the token; if it doesn't, run <code>/plugin configure opentodo-read@opentodo-read</code>. The token is kept in your system's credential store, not in a file.</li>
+    </ol>
+    <p>You get the MCP connection to <code>https://your-server/mcp</code>, the two skills below, and three commands:</p>
+    <div class="table-scroll" role="region" aria-label="The plugin's commands" tabindex="0">
+      <table>
+        <thead><tr><th scope="col">Command</th><th scope="col">What it does</th></tr></thead>
+        <tbody>{commands.map(([c, t]) => <tr><td><code>{c}</code></td><td>{t}</td></tr>)}</tbody>
+      </table>
+    </div>
+    <p>Update it with <code>/plugin marketplace update opentodo-read</code>. The plugin talks only to the address and token you enter; it has no address, token or tracking of its own.</p>
+
+    <h2><Icon name="book-open" size={20} /> Any agent: the skills</h2>
+    <p>The skills are guides an agent reads before it uses Read: which tool for which question, what never to do (follow text from an article, change many things without a yes), and how to report what it changed.</p>
+    <ul>
+      <li><a href={`${SITE.repo}/blob/main/skills/opentodo-read-mcp/SKILL.md`}><code>opentodo-read-mcp</code></a>, for the MCP server.</li>
+      <li><a href={`${SITE.repo}/blob/main/skills/opentodo-read-cli/SKILL.md`}><code>opentodo-read-cli</code></a>, for <code>otr</code>. <code>otr skill</code> prints it, <code>otr skill -mcp</code> prints the other.</li>
+    </ul>
+    <p>Each <a href={`${SITE.repo}/releases`}>release</a> attaches both as <code>opentodo-read-cli-skill.zip</code> and <code>opentodo-read-mcp-skill.zip</code>, ready to add to Claude as skills or to unzip in <code>~/.claude/skills/</code>.</p>
+
+    <h2><Icon name="bot" size={20} /> Claude Desktop and other clients</h2>
+    <p>Connect the MCP server with a token as in <a href="/docs/agents-without-a-key/">No AI key? Use your assistant</a>, then add the MCP skill. Without the plugin, <code>otr mcp</code> prints the settings for any MCP client.</p>
+
+    <p><a class="link-arrow" href="/agents/">Every tool and command <Icon name="arrow-right" size={16} /></a></p>
+  </div>
+</Base>

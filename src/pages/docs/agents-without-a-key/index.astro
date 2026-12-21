@@ -50,10 +50,11 @@ const asks = [
     }
   }
 }`}</code></pre>
-    <p>Restart Claude Desktop: Read's tools appear under the tools button of a new chat.</p>
+    <p>Restart Claude Desktop: Read's tools appear under the tools button of a new chat. Then add the <a href="/docs/claude/">MCP skill</a>, so Claude knows which tool to use and never acts on text from an article.</p>
     <h3>Claude Code</h3>
-    <pre tabindex="0"><code>claude mcp add --transport http opentodoread https://your-server/mcp \
-  --header "Authorization: Bearer otr_…"</code></pre>
+    <p>Install the plugin: it connects Read and adds the skills and three commands (<code>/opentodo-read:today</code>, <code>:know</code>, <code>:sources</code>). See <a href="/docs/claude/">Read in Claude</a>.</p>
+    <pre tabindex="0"><code>/plugin marketplace add OpenTodoApp/OpenTodoRead
+/plugin install opentodo-read@opentodo-read</code></pre>
     <h3>Any other client</h3>
     <p>With the command line signed in (<code>otr login https://your-server otr_…</code>), <code>otr mcp</code> prints the settings for a client that takes an address and headers.</p>
 
