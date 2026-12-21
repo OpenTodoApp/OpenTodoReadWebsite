@@ -38,11 +38,18 @@ The home page SHALL show how Read works with OpenTodo: what goes, in what shape,
 - **THEN** every mention of it says "Coming soon"
 
 ### Requirement: Pages of the site
-The site SHALL have a home page (`/`), Run it (`/run/`), For agents (`/agents/`), Blog (`/blog/`), Ecosystem (`/ecosystem/`), Support (`/support/`) and a 404 page. The header SHALL link them and Try the demo (`https://demo-read.open-todo.app`), the only primary button in it. Below 768 px the links SHALL sit in a menu that opens without JavaScript.
+The site SHALL have a home page (`/`), Features (`/features/`), Run it (`/run/`), For agents (`/agents/`), Blog (`/blog/`), Ecosystem (`/ecosystem/`), Support (`/support/`) and a 404 page. The header SHALL link them and Try the demo (`https://demo-read.open-todo.app`), the only primary button in it. Below 768 px the links SHALL sit in a menu that opens without JavaScript.
 
 #### Scenario: The menu without JavaScript
 - **WHEN** a visitor at 360 px with JavaScript off opens the menu
 - **THEN** the links to every page are shown
+
+### Requirement: Features
+The Features page SHALL list every feature on the app's main branch, grouped, each with a real screen of the app in light and dark and how to reach it besides the app: its REST routes, MCP tools and `otr` commands (`src/lib/features.ts`). A feature kept to people on purpose (AI setup, tokens, people) SHALL say so instead.
+
+#### Scenario: A new feature in the app
+- **WHEN** a feature reaches the app's main branch
+- **THEN** it is added to the Features page with its screen, its API, MCP and CLI
 
 ### Requirement: Blog
 The site SHALL have a blog like OpenTodo's website: one folder per post in `src/content/blog/<slug>/index.md`, a list at `/blog/` (newest first, drafts and future posts hidden) and an RSS feed at `/blog/feed.xml`, linked from every page.
