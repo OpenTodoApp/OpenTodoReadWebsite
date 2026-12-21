@@ -1,6 +1,7 @@
 // Every way to install Read, from the app's docs/install.md (and the files it names in deploy/). Re-read that
 // guide when it changes. A platform whose app is not in its store yet says so in `soon`, in the guide's words;
-// never describe it as listed. These ways need Read 0.2.0 or later.
+// never describe it as listed. 'Coming soon' marks those that 0.2.0 has not reached yet (tap, bucket, stores).
+// These ways need Read 0.2.0 or later.
 const BLOB = 'https://github.com/OpenTodoApp/OpenTodoRead/blob/main';
 const RAW = 'https://raw.githubusercontent.com/OpenTodoApp/OpenTodoRead/main';
 const RELEASES = 'https://github.com/OpenTodoApp/OpenTodoRead/releases/latest';
@@ -48,7 +49,7 @@ podman logs opentodo-read 2>&1 | grep code=` },
       { id: 'casaos', name: 'CasaOS and ZimaOS', how: 'Custom install', soon: 'Not in the store yet', blocks: [
         { p: `<strong>App Store → Custom Install → Import</strong>, and paste ${file('deploy/casaos/docker-compose.yml')}. Write a code of your own in <code>OTR_SETUP_CODE</code>, install, and open port 8419.` },
       ] },
-      { id: 'unraid', name: 'Unraid', how: 'User template', blocks: [
+      { id: 'unraid', name: 'Unraid', how: 'User template', soon: 'Coming soon', blocks: [
         { p: 'In Unraid\'s terminal:' },
         { code: `wget -O /boot/config/plugins/dockerMan/templates-user/my-OpenTodo-Read.xml \\
   ${RAW}/deploy/unraid/opentodo-read.xml
@@ -61,13 +62,13 @@ mkdir -p /mnt/user/appdata/opentodo-read && chown 65532:65532 /mnt/user/appdata/
       { id: 'synology', name: 'Synology', how: 'Container Manager project', blocks: [
         { p: `On DSM 7.2 or later, make the folders <code>docker/opentodo-read/data</code> in File Station. In <strong>Container Manager → Project → Create</strong>, choose <code>/docker/opentodo-read</code> and paste ${file('deploy/synology/compose.yaml')}, with a setup code and the <code>uid:gid</code> of the account that owns the folder in <code>user</code>. Open port 8082. To update: <strong>Stop</strong>, then <strong>Build</strong>.` },
       ] },
-      { id: 'runtipi', name: 'Runtipi', how: 'OpenTodo\'s app store', soon: 'Not in the store yet', blocks: [
+      { id: 'runtipi', name: 'Runtipi', how: 'OpenTodo\'s app store', soon: 'Coming soon', blocks: [
         { p: `The app is in <a href="https://github.com/OpenTodoApp/OpenTodoRead/tree/main/deploy/runtipi"><code>deploy/runtipi</code></a> for OpenTodo's own store, <code>https://github.com/OpenTodoApp/opentodo-runtipi</code> (<strong>Settings → App Stores → Add App Store</strong>). It asks you to choose the setup code.` },
       ] },
       { id: 'cosmos', name: 'Cosmos', how: 'Import compose file', soon: 'Not in the market yet', blocks: [
         { p: `<strong>ServApps → Import Compose File</strong> with ${file('deploy/cosmos/cosmos-compose.json')}. Cosmos makes the setup code, shows it at the end, and keeps Read up to date.` },
       ] },
-      { id: 'home-assistant', name: 'Home Assistant', how: 'Local add-on', soon: 'Not in the store yet', blocks: [
+      { id: 'home-assistant', name: 'Home Assistant', how: 'Local add-on', soon: 'Coming soon', blocks: [
         { p: `The add-on for Home Assistant OS and Supervised is in <a href="https://github.com/OpenTodoApp/OpenTodoRead/tree/main/deploy/homeassistant"><code>deploy/homeassistant</code></a>, for OpenTodo's own add-on repository. To use it now, copy the folder <code>opentodo-read</code> into <code>/addons</code> on the machine (Samba or SSH add-on) and install it from <strong>Local add-ons</strong>. Write a setup code in <strong>Configuration</strong>, start it, open port 8082.` },
       ] },
     ],
@@ -120,7 +121,7 @@ sudo systemctl enable --now opentodoread
 sudo journalctl -u opentodoread | grep code=` },
         { p: 'Open port 8080. Settings are in <code>/etc/opentodoread.env</code>, data in <code>/var/lib/opentodoread</code>. The service has a user of its own and can write nowhere else. <code>otr</code>, the command line, comes with it. Installing a newer package updates and restarts it; removing it leaves the data.' },
       ] },
-      { id: 'homebrew', name: 'Homebrew', how: 'macOS and Linux', soon: 'Not in the tap yet', blocks: [
+      { id: 'homebrew', name: 'Homebrew', how: 'macOS and Linux', soon: 'Coming soon', blocks: [
         { code: `brew install opentodoapp/tap/opentodo-read
 brew services start opentodo-read
 grep code= "$(brew --prefix)/var/log/opentodo-read.log"` },
@@ -137,7 +138,7 @@ uberspace web backend add / port 8082 --force
 journalctl --user -u read | grep code=` },
         { p: '<code>--force</code> replaces what your address serves now. To update, stop it (<code>systemctl --user stop read</code>), run the <code>curl</code> and <code>chmod</code> lines again, and start it.' },
       ] },
-      { id: 'windows', name: 'Windows', how: 'Scoop', soon: 'Not in the bucket yet', blocks: [
+      { id: 'windows', name: 'Windows', how: 'Scoop', soon: 'Coming soon', blocks: [
         { code: `scoop bucket add opentodo https://github.com/OpenTodoApp/scoop-bucket
 scoop install opentodo-read
 opentodoread` },
