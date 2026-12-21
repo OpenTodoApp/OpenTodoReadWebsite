@@ -58,6 +58,13 @@ The Docs SHALL explain how to use Read without an AI key by connecting an assist
 - **WHEN** a visitor has no AI key and reads the page
 - **THEN** they can connect Claude Desktop with a token and ask for their five
 
+### Requirement: Install
+The site SHALL have an install page at `/run/install/`, like OpenTodo's: from the app's `docs/install.md`, a choice by what the visitor has, then one card per platform with its steps and the files it names in `deploy/`. A platform whose app is not in its store yet SHALL say so and never be described as listed. The page SHALL say which version these ways need, and SHALL be published only once that version is released. Run it SHALL link to it.
+
+#### Scenario: A home server
+- **WHEN** a visitor with Unraid opens the page
+- **THEN** they find Unraid under "A home server", with the commands and where the setup code is
+
 ### Requirement: Read in Claude
 The Docs SHALL have a page on Read in Claude, from the app's `docs/claude.md`: installing the Claude Code plugin, its commands, and the MCP and CLI skills for any agent. Features, For agents and the "No AI key" guide SHALL link to it. It SHALL be published only once the plugin is on the app's main branch.
 

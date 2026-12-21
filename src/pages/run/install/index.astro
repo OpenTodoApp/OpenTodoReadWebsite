@@ -1,0 +1,74 @@
+---
+// Install: every platform Read runs on, one card each, from the app's docs/install.md (src/lib/install.ts).
+import Base from '../../../layouts/Base.astro';
+import Icon from '../../../components/Icon.astro';
+import { GROUPS, GUIDE, MIN_VERSION } from '../../../lib/install';
+import type { IconName } from '../../../lib/icons';
+---
+<Base title="Install OpenTodo Read" description="Install OpenTodo Read with Docker, Podman, Umbrel, Unraid, TrueNAS, Synology, Coolify, Kubernetes, Render, Fly.io, Debian and Fedora packages, Homebrew and more: one card per platform.">
+  <div class="page-head">
+    <div class="wrap narrow">
+      <p class="kicker">Run it</p>
+      <h1>Install OpenTodo Read.</h1>
+      <p class="lede">One program with its database inside. Pick what you have; every way ends at the same place: a setup code, then your account.</p>
+      <p class="meta">These ways need Read {MIN_VERSION} or later. The full guide is <a href={GUIDE}>docs/install.md</a>.</p>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <ul class="inst-groups" aria-label="What you have">
+      {GROUPS.map((g) => (
+        <li class="inst-group">
+          <h2><Icon name={g.icon as IconName} size={20} />{g.have}</h2>
+          <p>{g.platforms.map((p, i) => <>{i > 0 && ', '}<a href={`#${p.id}`}>{p.name}</a></>)}</p>
+        </li>
+      ))}
+    </ul>
+  </div>
+
+  <section class="lp-sec" aria-labelledby="first-title">
+    <div class="wrap narrow prose">
+      <h2 id="first-title">The first visit</h2>
+      <p>Read asks for a <strong>setup code</strong>, then you make your account. A server is for one person. If you chose the code (<code>OTR_SETUP_CODE</code>, 12 characters or more) or your platform made one, use that; otherwise it is in the log, after <code>code=</code>.</p>
+      <ul>
+        <li><code>OTR_PUBLIC_URL</code>: the https address people open, such as <code>https://read.example.com</code>. Leave it empty at home. Set it on a server the internet reaches: changes from any other address are then refused.</li>
+        <li><code>OTR_ALLOW_PRIVATE</code>: <code>true</code> lets Read fetch feeds from your own network.</li>
+      </ul>
+      <p>Everything Read knows is in <code>/data</code>, with a backup a day in <code>/data/backups</code>. Copy that folder somewhere else too. For https, put a reverse proxy with a certificate in front (Caddy, Traefik, Nginx Proxy Manager) that passes the <code>Host</code> header, and set <code>OTR_PUBLIC_URL</code>; installing Read as an app on a phone and reading offline need it.</p>
+      <p>The other variables are on <a href="/run/#variables">Run it</a>.</p>
+    </div>
+  </section>
+
+  {GROUPS.map((g, gi) => (
+    <section class:list={['lp-sec', { 'lp-band': gi % 2 === 0 }]} id={g.id} aria-labelledby={`${g.id}-title`}>
+      <div class="wrap">
+        <h2 id={`${g.id}-title`} class="inst-title"><Icon name={g.icon as IconName} size={22} />{g.title}</h2>
+        <div class="inst-cards">
+          {g.platforms.map((p) => (
+            <article class="inst-card" id={p.id} aria-labelledby={`${p.id}-name`}>
+              <header>
+                <h3 id={`${p.id}-name`}><a href={`#${p.id}`}>{p.name}</a></h3>
+                <p class="meta">{p.how}</p>
+                {p.soon && <p class="inst-soon">{p.soon}</p>}
+              </header>
+              {p.blocks.map((b) => 'code' in b
+                ? <pre tabindex="0" aria-label={`${p.name}: commands`}><code>{b.code}</code></pre>
+                : <p set:html={b.p} />)}
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+  ))}
+
+  <section class="lp-sec" aria-labelledby="wrong-title">
+    <div class="wrap narrow prose">
+      <h2 id="wrong-title">If something is wrong</h2>
+      <ul>
+        <li><strong><code>wrong_address</code></strong>: <code>OTR_PUBLIC_URL</code> names another address than the one you opened, or a proxy does not pass <code>Host</code>.</li>
+        <li><strong><code>permission denied</code></strong> in the log: the data folder belongs to somebody else. Give it to the user Read runs as (65532 in the image).</li>
+        <li><strong>You cannot stay signed in</strong>: <code>OTR_PUBLIC_URL</code> says https and you open Read over http.</li>
+      </ul>
+    </div>
+  </section>
+</Base>
