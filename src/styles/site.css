@@ -678,3 +678,18 @@ a.btn-sponsor, a.btn-sponsor:hover, a.btn-sponsor:visited { color: #24292f; text
 .feat-tall .feat-shot { max-width: 30rem; justify-self: center; }
 
 .lp-more { margin: 1.5rem 0 0; }
+
+/* ------------------------------------------------------------ docs */
+.docs-sec { padding-top: 1rem; }
+.docs-grid { list-style: none; margin: 0; padding: 0; display: grid; gap: 1rem; }
+@media (min-width: 640px) { .docs-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.docs-grid a { display: grid; gap: 0.4rem; height: 100%; padding: 1.25rem 1.4rem; border-radius: var(--radius); border: 1px solid var(--line); background: var(--surface); color: var(--text); text-decoration: none; transition: border-color 120ms; }
+.docs-grid a:hover { border-color: var(--accent); }
+.docs-grid .icon { color: var(--accent-text); }
+.docs-grid strong { color: var(--strong); font-size: 1.125rem; }
+.docs-grid span { color: var(--muted); }
+.table-scroll { overflow-x: auto; margin-bottom: 1em; }
+.table-scroll td code { display: inline-block; margin: 0 0.3rem 0.3rem 0; font-size: 0.8125rem; }
+.table-scroll td, .table-scroll th { text-align: left; vertical-align: top; padding: 0.6rem 0.75rem; border-bottom: 1px solid var(--line); }
+.docs-callout { display: flex; gap: 0.6rem; align-items: flex-start; padding: 0.9rem 1.1rem; border-radius: var(--radius); background: var(--sel); color: var(--text); }
+.docs-callout .icon { flex: none; margin-top: 0.2em; color: var(--accent-text); }

@@ -38,7 +38,7 @@ The home page SHALL show how Read works with OpenTodo: what goes, in what shape,
 - **THEN** every mention of it says "Coming soon"
 
 ### Requirement: Pages of the site
-The site SHALL have a home page (`/`), Features (`/features/`), Run it (`/run/`), For agents (`/agents/`), Blog (`/blog/`), Ecosystem (`/ecosystem/`), Support (`/support/`) and a 404 page. The header SHALL link them and Try the demo (`https://demo-read.open-todo.app`), the only primary button in it. Below 768 px the links SHALL sit in a menu that opens without JavaScript.
+The site SHALL have a home page (`/`), Features (`/features/`), Docs (`/docs/`), Run it (`/run/`), For agents (`/agents/`), Blog (`/blog/`), Ecosystem (`/ecosystem/`), Support (`/support/`) and a 404 page. The header SHALL link them and Try the demo (`https://demo-read.open-todo.app`), the only primary button in it. Below 768 px the links SHALL sit in a menu that opens without JavaScript.
 
 #### Scenario: The menu without JavaScript
 - **WHEN** a visitor at 360 px with JavaScript off opens the menu
@@ -50,6 +50,13 @@ The Features page SHALL list every feature on the app's main branch, grouped, ea
 #### Scenario: A new feature in the app
 - **WHEN** a feature reaches the app's main branch
 - **THEN** it is added to the Features page with its screen, its API, MCP and CLI
+
+### Requirement: Your assistant instead of an AI key
+The Docs SHALL explain how to use Read without an AI key by connecting an assistant the person already pays for over MCP: what it costs and where articles go, how to make a token, how to connect Claude Desktop, Claude Code and other clients, and example requests with the tools they use. The page SHALL be linked from For agents and from the AI feature.
+
+#### Scenario: No key
+- **WHEN** a visitor has no AI key and reads the page
+- **THEN** they can connect Claude Desktop with a token and ask for their five
 
 ### Requirement: Blog
 The site SHALL have a blog like OpenTodo's website: one folder per post in `src/content/blog/<slug>/index.md`, a list at `/blog/` (newest first, drafts and future posts hidden) and an RSS feed at `/blog/feed.xml`, linked from every page.

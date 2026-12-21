@@ -1,0 +1,28 @@
+---
+// Docs: the guides of the site. The app's own docs live in its repository.
+import Base from '../../layouts/Base.astro';
+import Icon from '../../components/Icon.astro';
+import { SITE } from '../../lib/site';
+const guides = [
+  { href: '/run/', icon: 'server', title: 'Run it', text: 'One container on your own server, with Docker, Compose or Coolify.' },
+  { href: '/docs/agents-without-a-key/', icon: 'bot', title: 'No AI key? Use your assistant', text: 'Connect Claude or another assistant over MCP and let it do the thinking on your subscription.' },
+  { href: '/agents/', icon: 'terminal', title: 'Read and your agents', text: 'Tokens, the REST API, the MCP server and the otr command line.' },
+  { href: '/features/', icon: 'list-checks', title: 'Features', text: 'Everything Read does, with its API, MCP tools and commands.' },
+] as const;
+---
+<Base title="Docs" description="Guides for OpenTodo Read: run it on your own server, connect your assistant over MCP instead of an AI key, and use the API, MCP and the otr command line.">
+  <div class="page-head">
+    <div class="wrap">
+      <p class="kicker">Docs</p>
+      <h1>Guides</h1>
+      <p class="lede">How to run Read, and how to use it from an assistant, a script or a terminal. The app's full documentation is in <a href={SITE.repo}>its repository</a>.</p>
+    </div>
+  </div>
+  <section class="lp-sec docs-sec">
+    <div class="wrap">
+      <ul class="docs-grid">
+        {guides.map((g) => <li><a href={g.href}><Icon name={g.icon} size={20} /><strong>{g.title}</strong><span>{g.text}</span></a></li>)}
+      </ul>
+    </div>
+  </section>
+</Base>
