@@ -45,7 +45,7 @@ The site SHALL have a home page (`/`), Features (`/features/`), Docs (`/docs/`),
 - **THEN** the links to every page are shown
 
 ### Requirement: Features
-The Features page SHALL list every feature on the app's main branch, grouped, each with a real screen of the app in light and dark and how to reach it besides the app: its REST routes, MCP tools and `otr` commands (`src/lib/features.ts`). A feature kept to people on purpose (AI setup, tokens, people) SHALL say so instead.
+The Features page SHALL list every feature on the app's main branch, grouped, each with a real screen of the app in light and dark and how to reach it besides the app: its REST routes, MCP tools and `otr` commands (`src/lib/features.ts`). A feature kept to people on purpose (AI setup, tokens) SHALL say so instead.
 
 #### Scenario: A new feature in the app
 - **WHEN** a feature reaches the app's main branch

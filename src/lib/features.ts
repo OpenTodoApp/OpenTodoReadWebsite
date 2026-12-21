@@ -1,6 +1,6 @@
 // Every feature of Read on the app's main branch, for /features/: what it does, a real screen, and how
 // to reach it besides the app (REST API, MCP tool, otr command). Names come from the app's code
-// (internal/server routes and mcp.go, cmd/otr). A feature that is for people only says why in `only`.
+// (internal/server routes and mcp.go, cmd/otr). A feature kept to the app on purpose says why in `only`.
 export interface Access { api?: string[]; mcp?: string[]; cli?: string[]; only?: string }
 export interface Feature { id: string; title: string; text: string; shot?: string; alt?: string; terminal?: string; more?: { href: string; label: string }; access: Access; tall?: boolean }
 export interface Group { id: string; title: string; line: string; features: Feature[] }
@@ -40,7 +40,7 @@ export const GROUPS: Group[] = [
         access: { api: ['POST /api/v1/memory/ask', 'GET /api/v1/items/{id}/known'], mcp: ['what_do_i_know', 'known_of_article'], cli: ['otr know SUBJECT', 'otr know -ai SUBJECT'] } },
       { id: 'order', title: 'It orders itself', text: 'What you keep goes beside what is closest to it, by your rules or by the AI. Read links kept things to each other, and tells you when a new article follows one up.', shot: 'f-memory', alt: 'Kept articles placed in categories such as Technology, Databases',
         access: { api: ['POST /api/v1/memory/order', 'GET /api/v1/memory/echoes', 'GET /api/v1/memory/{id}/related'], mcp: ['order_memory', 'memory_echoes', 'related_kept', 'place_kept'], cli: ['otr order', 'otr echoes', 'otr place ID'] } },
-      { id: 'backups', title: 'A backup every day', text: 'The server copies its database and secrets once a day and keeps the newest seven. The owner makes one now before a big change, downloads one in the app, and restores one with a single command that checks every file before it touches anything.',
+      { id: 'backups', title: 'A backup every day', text: 'The server copies its database and secrets once a day and keeps the newest seven. Make one now before a big change, download one in the app, and restore one with a single command that checks every file before it touches anything.',
         terminal: `$ otr backup
 Made 2026-12-21 19:56  read-20261221-195620.tar.gz  0.1 MB
 
@@ -84,12 +84,10 @@ $ opentodoread restore read-20261221-195620.tar.gz`,
 /opentodo-read:know      what you already know about a subject
 /opentodo-read:sources   broken, quiet, never opened: what to fix`,
         access: { mcp: ['skills/opentodo-read-mcp'], cli: ['otr skill', 'otr skill -mcp'] } },
-      { id: 'ai', title: 'Your AI, or none at all', text: 'Anthropic, OpenAI, Gemini, or a model on your network with Ollama. Try it before you save it. Without one, Read compares words itself; with an embedding model, it compares meaning.', shot: 'f-set-ai', alt: 'Settings, AI: provider, model, key with Try it, and the embedding model',
-        access: { only: 'Set up by the owner in the app: an agent can use the AI, never change it or read the key. No key? Your assistant over MCP can do the thinking instead.' } },
-      { id: 'agents', title: 'Tokens for agents and scripts', text: 'A token reads and orders your articles for the otr command line, scripts and AI agents over MCP. It cannot change accounts, people, the AI or tokens.', shot: 'f-set-tokens', alt: 'Settings, Tokens: a token named laptop and a field to make a new one',
+      { id: 'ai', title: 'Your AI, or none at all', text: 'Anthropic, OpenAI, Gemini, or a model on your network with Ollama. Try it before you save it. Without one, Read compares words itself; with an embedding model, it compares meaning.', shot: 'f-set-ai', alt: 'Settings, AI: provider, model, key with Try it, and the analysis of new articles',
+        access: { only: 'Set up by you in the app: an agent can use the AI, never change it or read the key. No key? Your assistant over MCP can do the thinking instead.' } },
+      { id: 'agents', title: 'Tokens for agents and scripts', text: 'A token reads and orders your articles for the otr command line, scripts and AI agents over MCP. It cannot change your account, the AI or tokens.', shot: 'f-set-tokens', alt: 'Settings, Tokens: a token named laptop and a field to make a new one',
         access: { only: 'Made by a person in the app. Then: the REST API with a Bearer token, the MCP server at /mcp, otr login, and the Claude Code plugin with its skills (Docs › Read in Claude).' } },
-      { id: 'people', title: 'Alone, or with people', text: 'Invite people with a link that works once, for a week. Everyone has their own sources, five and memory on the same server.', shot: 'f-set-people', alt: 'Settings, People: the members and a button to make an invite link',
-        access: { only: 'People and invites are changed by a person in the app, never by a token.' } },
     ],
   },
 ];
