@@ -1,5 +1,5 @@
 /* OpenTodo Read website styles. The rules up to "Read" are OpenTodo website's own (OpenTodoWebsite
-   src/styles/site.css), copied so the two sites read as one family; colours come only from the --ot-* tokens. */
+   src/styles/site.css), copied so the two sites read as one ecosystem; colours come only from the --ot-* tokens. */
 
 @font-face {
   font-family: "OpenTodo Inter";
@@ -284,39 +284,39 @@ p, li, dd, figcaption, blockquote { text-wrap: pretty; }
 .lp-groups a { display: flex; align-items: center; gap: 0.6rem; min-height: 52px; padding: 0 1rem; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); color: var(--strong); font-weight: 600; text-decoration: none; }
 
 /* ===================================================================== Read */
-/* The family's marks: ink follows the theme, the greens are OpenTodo's brand greens. */
+/* The ecosystem's marks: ink follows the theme, the greens are OpenTodo's brand greens. */
 .mark { flex: none; display: block; }
 .mark-ink { stroke: var(--strong); }
 .mark-deep { stroke: #0f7a5f; }
 .mark-green { stroke: #12b886; }
 @media (prefers-color-scheme: dark) { .mark-deep { stroke: #12b886; } .mark-green { stroke: #34d399; } }
 
-/* The family bar: one quiet line above the header on every page. */
-.family-bar { background: var(--band); border-bottom: 1px solid var(--line); font-size: 0.8125rem; color: var(--muted); }
-.family-bar-inner { display: flex; align-items: center; gap: 0.25rem 1rem; min-height: 36px; }
-.family-bar a { color: var(--muted); text-decoration: none; display: inline-flex; align-items: center; gap: 0.4rem; min-height: 32px; transition: color 120ms; }
-.family-bar a:hover { color: var(--strong); }
-.family-bar-label { font-weight: 600; color: var(--strong); margin-right: 0.25rem; }
-.family-bar ul { list-style: none; margin: 0; padding: 0; display: flex; gap: 0.15rem; }
-.family-bar li a { padding: 0 0.55rem; border-radius: 999px; }
-.family-bar li a[aria-current="page"] { color: var(--strong); background: var(--surface); box-shadow: inset 0 0 0 1px var(--line); font-weight: 600; }
-.family-bar-more { margin-left: auto; }
-@media (max-width: 639px) { .family-bar .family-bar-more, .family-bar-label { display: none; } .family-bar-inner { justify-content: center; } }
+/* The ecosystem bar: one quiet line above the header on every page. */
+.eco-bar { background: var(--band); border-bottom: 1px solid var(--line); font-size: 0.8125rem; color: var(--muted); }
+.eco-bar-inner { display: flex; align-items: center; gap: 0.25rem 1rem; min-height: 36px; }
+.eco-bar a { color: var(--muted); text-decoration: none; display: inline-flex; align-items: center; gap: 0.4rem; min-height: 32px; transition: color 120ms; }
+.eco-bar a:hover { color: var(--strong); }
+.eco-bar-label { font-weight: 600; color: var(--strong); margin-right: 0.25rem; }
+.eco-bar ul { list-style: none; margin: 0; padding: 0; display: flex; gap: 0.15rem; }
+.eco-bar li a { padding: 0 0.55rem; border-radius: 999px; }
+.eco-bar li a[aria-current="page"] { color: var(--strong); background: var(--surface); box-shadow: inset 0 0 0 1px var(--line); font-weight: 600; }
+.eco-bar-more { margin-left: auto; }
+@media (max-width: 639px) { .eco-bar .eco-bar-more, .eco-bar-label { display: none; } .eco-bar-inner { justify-content: center; } }
 
-/* The name: "OpenTodo" in the family's ink, "Read" in the accent, as one word-mark. */
+/* The name: "OpenTodo" in the ecosystem's ink, "Read" in the accent, as one word-mark. */
 .brand-name { white-space: nowrap; }
-.brand-family { color: var(--strong); }
+.brand-ot { color: var(--strong); }
 .brand-name { color: var(--accent-text); }
 .brand .mark { border-radius: 0; }
 .header-gh { display: none; }
 @media (min-width: 1024px) { .header-gh { display: inline-flex; } }
 
-/* The hero's family pill. */
-.family-pill { display: inline-flex; align-items: center; gap: 0.5rem; margin-bottom: 1.5rem; padding: 0.35rem 0.85rem 0.35rem 0.45rem; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); color: var(--text); text-decoration: none; font-size: 0.9375rem; transition: border-color 120ms; }
-.family-pill .mark { width: 22px; height: 22px; padding: 2px; border-radius: 6px; background: var(--band); }
-.family-pill strong { color: var(--strong); }
-.family-pill:hover { border-color: var(--accent); }
-.family-pill .icon { color: var(--muted); }
+/* The hero's ecosystem pill. */
+.eco-pill { display: inline-flex; align-items: center; gap: 0.5rem; margin-bottom: 1.5rem; padding: 0.35rem 0.85rem 0.35rem 0.45rem; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); color: var(--text); text-decoration: none; font-size: 0.9375rem; transition: border-color 120ms; }
+.eco-pill .mark { width: 22px; height: 22px; padding: 2px; border-radius: 6px; background: var(--band); }
+.eco-pill strong { color: var(--strong); }
+.eco-pill:hover { border-color: var(--accent); }
+.eco-pill .icon { color: var(--muted); }
 .lp-hero h1 { max-width: 16ch; }
 
 /* Shots beside text, and pictures inside the stage frames. */
@@ -342,22 +342,22 @@ p, li, dd, figcaption, blockquote { text-wrap: pretty; }
 .lp-promises li { display: inline-flex; align-items: center; gap: 0.45rem; padding: 0.5rem 0.85rem; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); color: var(--strong); font-weight: 500; }
 .lp-promises .icon { color: var(--accent-text); }
 
-/* The family cards. */
-.fam-cards { list-style: none; margin: 2rem 0 0; padding: 0; display: grid; gap: 1rem; }
-@media (min-width: 900px) { .fam-cards { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
-.fam-card { display: flex; flex-direction: column; align-items: flex-start; gap: 0.35rem; padding: 1.5rem; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); }
-.fam-card > p:not(.fam-what):not(.fam-links) { color: var(--muted); margin: 0 0 0.75rem; flex: 1; }
-.fam-card h2, .fam-card h3 { font-size: 1.25rem; margin: 0; letter-spacing: -0.015em; }
-.fam-card h3 a, .fam-card h2 a { color: var(--strong); text-decoration: none; }
-.fam-card h3 a:hover { text-decoration: underline; }
-.fam-card .mark { margin-bottom: 0.75rem; }
-.fam-what { margin: 0; font-size: 0.75rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
-.fam-here { border-color: color-mix(in srgb, var(--accent) 45%, var(--line)); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--accent) 25%, transparent); }
-.fam-tag { display: inline-flex; align-items: center; padding: 0.15rem 0.6rem; border-radius: 999px; background: var(--accent-soft); color: var(--accent-soft-text); font-size: 0.8125rem; font-weight: 600; }
-.fam-links { display: flex; flex-wrap: wrap; align-items: center; gap: 0.25rem 1rem; margin: 0; font-weight: 500; }
-.fam-next { display: flex; gap: 0.6rem; align-items: flex-start; margin: 1.5rem 0 0; color: var(--muted); max-width: 44rem; }
-.fam-next .icon { color: var(--accent-text); margin-top: 0.2rem; }
-.fam-next strong { color: var(--strong); }
+/* The ecosystem cards. */
+.eco-cards { list-style: none; margin: 2rem 0 0; padding: 0; display: grid; gap: 1rem; }
+@media (min-width: 900px) { .eco-cards { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.eco-card { display: flex; flex-direction: column; align-items: flex-start; gap: 0.35rem; padding: 1.5rem; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); }
+.eco-card > p:not(.eco-what):not(.eco-links) { color: var(--muted); margin: 0 0 0.75rem; flex: 1; }
+.eco-card h2, .eco-card h3 { font-size: 1.25rem; margin: 0; letter-spacing: -0.015em; }
+.eco-card h3 a, .eco-card h2 a { color: var(--strong); text-decoration: none; }
+.eco-card h3 a:hover { text-decoration: underline; }
+.eco-card .mark { margin-bottom: 0.75rem; }
+.eco-what { margin: 0; font-size: 0.75rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
+.eco-here { border-color: color-mix(in srgb, var(--accent) 45%, var(--line)); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--accent) 25%, transparent); }
+.eco-tag { display: inline-flex; align-items: center; padding: 0.15rem 0.6rem; border-radius: 999px; background: var(--accent-soft); color: var(--accent-soft-text); font-size: 0.8125rem; font-weight: 600; }
+.eco-links { display: flex; flex-wrap: wrap; align-items: center; gap: 0.25rem 1rem; margin: 0; font-weight: 500; }
+.eco-next { display: flex; gap: 0.6rem; align-items: flex-start; margin: 1.5rem 0 0; color: var(--muted); max-width: 44rem; }
+.eco-next .icon { color: var(--accent-text); margin-top: 0.2rem; }
+.eco-next strong { color: var(--strong); }
 .lp-quad { grid-template-columns: 1fr; }
 @media (min-width: 768px) { .lp-quad { grid-template-columns: repeat(2, 1fr); } }
 @media (min-width: 1100px) { .lp-quad { grid-template-columns: repeat(4, 1fr); } }
@@ -383,7 +383,7 @@ p, li, dd, figcaption, blockquote { text-wrap: pretty; }
 .lp-strips dd { margin: 0.15rem 0 0; color: var(--muted); line-height: 1.6; }
 .lp-end { padding-block: clamp(3.5rem, 2.5rem + 4vw, 6rem); border-top: 1px solid var(--line); text-align: center; }
 .lp-end h2 { margin-inline: auto; font-size: clamp(1.7rem, 1.25rem + 1.8vw, 2.6rem); letter-spacing: -0.03em; }
-.footer-family { display: flex; align-items: center; gap: 0.5rem; font-size: 0.875rem; }
+.footer-ot { display: flex; align-items: center; gap: 0.5rem; font-size: 0.875rem; }
 
 /* Phones: the phone screen, not a shrunken desktop. */
 @media (max-width: 1023px) and (min-width: 640px) { .lp-shot img { width: 100%; } }

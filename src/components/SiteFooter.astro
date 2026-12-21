@@ -1,11 +1,11 @@
 ---
-// The footer: Read's name tied to the family, three short link groups, one line of licences.
+// The footer: Read's name tied to the ecosystem, three short link groups, one line of licences.
 import Mark from './Mark.astro';
-import { FAMILY, SITE } from '../lib/site';
+import { ECOSYSTEM, SITE } from '../lib/site';
 const year = new Date().getFullYear();
 const groups: [string, [string, string][]][] = [
   ['Read', [['Features', '/#five'], ['Run it', '/run/'], ['For agents', '/agents/'], ['Try the demo', SITE.demo]]],
-  ['The family', [...FAMILY.filter((a) => a.id !== 'read').map((a) => [a.name, a.href] as [string, string]), ['How they fit', '/family/']]],
+  ['Ecosystem', [...ECOSYSTEM.filter((a) => a.id !== 'read').map((a) => [a.name, a.href] as [string, string]), ['How they fit', '/ecosystem/']]],
   ['Project', [['Source code', SITE.repo], ['Changelog', SITE.changelog], ['Plan', SITE.plan], ['Security', SITE.security]]],
 ];
 ---
@@ -13,9 +13,9 @@ const groups: [string, [string, string][]][] = [
   <div class="wrap">
     <div class="footer-top">
       <div class="footer-brand">
-        <a class="brand" href="/"><Mark app="read" size={22} /><span class="brand-name"><span class="brand-family">OpenTodo</span> Read</span></a>
+        <a class="brand" href="/"><Mark app="read" size={22} /><span class="brand-name"><span class="brand-ot">OpenTodo</span> Read</span></a>
         <p>Everything you follow, five a day, and a memory for what matters. On your own server.</p>
-        <p class="footer-family"><Mark app="opentodo" size={16} /><span>Made by the people who make <a href="https://open-todo.app">OpenTodo</a>.</span></p>
+        <p class="footer-ot"><Mark app="opentodo" size={16} /><span>Made by the people who make <a href="https://open-todo.app">OpenTodo</a>.</span></p>
       </div>
       {groups.map(([title, items]) => (
         <nav aria-label={title} class="footer-group">

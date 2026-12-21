@@ -14,8 +14,8 @@ export const SITE = {
   analytics: { src: 'https://analytics.pixari.dev/script.js', websiteId: 'ee8ecd5b-029d-4ed7-86e2-90f612bd350d' },
 };
 
-/** The OpenTodo family: one look, one way to run, one set of promises. Read is one of three. */
-export const FAMILY = [
+/** The OpenTodo ecosystem: one look, one way to run, one set of promises. Read is one of three. */
+export const ECOSYSTEM = [
   {
     id: 'opentodo',
     name: 'OpenTodo',
@@ -45,12 +45,12 @@ export const FAMILY = [
   },
 ] as const;
 
-export type FamilyId = (typeof FAMILY)[number]['id'];
+export type AppId = (typeof ECOSYSTEM)[number]['id'];
 
 /** The header's destinations. */
 export const NAV = [
   { href: '/#five', label: 'Features', match: '' },
   { href: '/run/', label: 'Run it', match: '/run/' },
   { href: '/agents/', label: 'For agents', match: '/agents/' },
-  { href: '/family/', label: 'The family', match: '/family/' },
+  { href: '/ecosystem/', label: 'Ecosystem', match: '/ecosystem/' },
 ];

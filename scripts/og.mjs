@@ -1,4 +1,4 @@
-// Draws public/og.png, the 1200x630 card that link previews show: the family's marks, the name and
+// Draws public/og.png, the 1200x630 card that link previews show: the ecosystem's marks, the name and
 // the line. Run it when the name or the line change: node scripts/og.mjs
 import { chromium } from '@playwright/test';
 import fs from 'node:fs';
@@ -16,7 +16,7 @@ body { margin: 0; width: 1200px; height: 630px; font-family: I; background: #f8f
 h1 { font-size: 78px; line-height: 1.04; letter-spacing: -0.04em; margin: 28px 0 0; font-weight: 700; max-width: 15ch; }
 .url { position: absolute; bottom: 56px; right: 96px; font-size: 26px; color: #475569; }
 </style></head><body>
-<div class="top">${otd}<span>An app of the <strong style="color:#0f172a">OpenTodo</strong> family</span></div>
+<div class="top">${otd}<span>An app of the <strong style="color:#0f172a">OpenTodo</strong> ecosystem</span></div>
 <div class="name">${read}<span>OpenTodo <b>Read</b></span></div>
 <h1>Read five things a day. Keep what matters.</h1>
 <div class="url">read.open-todo.app</div>

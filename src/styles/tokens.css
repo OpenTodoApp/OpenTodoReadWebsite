@@ -1,6 +1,6 @@
 /* OpenTodo's design tokens, as OpenTodo Read's app carries them (OpenTodoRead web/src/index.css, itself copied from
    OpenTodo's web/src/index.css): light on :root, dark under the system preference. The site uses only these --ot-*
-   values for colour, so it looks like the apps of the family. Re-copy them when the app's tokens change. */
+   values for colour, so it looks like the apps of the ecosystem. Re-copy them when the app's tokens change. */
 :root {
   /* Calma "Luce" (calm-mobile D7): a near-white canvas and ink text. */
   --ot-canvas: oklch(0.9789 0.0029 264.54);

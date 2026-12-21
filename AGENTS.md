@@ -8,14 +8,14 @@ doubt, do what that site does, and read its code rather than guess.
 ## The bar
 
 As good as OpenTodo's website: simple purpose, simple design. Cut taglines and helper text; if a page needs them, fix
-the layout. Every page says that Read is an app of the OpenTodo family.
+the layout. Every page says that Read is an app of the OpenTodo ecosystem.
 
 ## Non-negotiables
 
 1. **Specs before behaviour.** A change starts as an OpenSpec change (`/opsx:propose`, `/opsx:apply`,
    `/opsx:archive`); validate with `npx @fission-ai/openspec@1.14.0 validate --all --strict`. Constraints are in
    `openspec/config.yaml`.
-2. **One family.** The family bar on every page, OpenTodo's tokens (`src/styles/tokens.css`), Inter and Lucide icons.
+2. **One ecosystem.** The ecosystem bar on every page, OpenTodo's tokens (`src/styles/tokens.css`), Inter and Lucide icons.
    No emoji as icons.
 3. **Honest.** Describe what the app's main branch does, from its README, docs and code. What is not built says
    "Planned". Screenshots come from the running app, never drawn.
