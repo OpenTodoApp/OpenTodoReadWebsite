@@ -10,6 +10,8 @@ export const SITE = {
   changelog: 'https://github.com/OpenTodoApp/OpenTodoRead/blob/main/CHANGELOG.md',
   security: 'https://github.com/OpenTodoApp/OpenTodoRead/blob/main/SECURITY.md',
   plan: 'https://github.com/OpenTodoApp/OpenTodoRead/blob/main/PLAN.md',
+  /** Self-hosted Umami (no cookies), as OpenTodo's website: this website only; the app never loads analytics. */
+  analytics: { src: 'https://analytics.pixari.dev/script.js', websiteId: 'ee8ecd5b-029d-4ed7-86e2-90f612bd350d' },
 };
 
 /** The OpenTodo family: one look, one way to run, one set of promises. Read is one of three. */

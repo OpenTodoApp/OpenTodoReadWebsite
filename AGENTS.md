@@ -19,7 +19,7 @@ the layout. Every page says that Read is an app of the OpenTodo family.
    No emoji as icons.
 3. **Honest.** Describe what the app's main branch does, from its README, docs and code. What is not built says
    "Planned". Screenshots come from the running app, never drawn.
-4. **No third-party scripts, no analytics, no cookies.** Pages read without JavaScript, WCAG 2.2 AA in light and dark
+4. **No third-party scripts, no cookies.** The one exception is the self-hosted Umami (`SITE.analytics`), as on OpenTodo's website. Pages read without JavaScript, WCAG 2.2 AA in light and dark
    from 360 px.
 5. **Keep it small.** A dependency needs an MIT-compatible licence and no network calls of its own; the pull request
    names it.

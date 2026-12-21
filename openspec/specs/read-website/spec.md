@@ -42,7 +42,7 @@ Every statement about what Read does SHALL match the app's main branch (its READ
 - **THEN** the screenshots of the app are the dark ones
 
 ### Requirement: Fast, private and accessible
-Pages SHALL be static, load no script, font or image from another origin and carry no analytics or cookies. Every page SHALL have one `<h1>`, a title, a description, a canonical link and a social image, and SHALL pass axe (WCAG 2.2 AA, no serious or critical violation) in light and dark at 360 and 1280 px without horizontal scroll.
+Pages SHALL be static, load no script, font or image from another origin except the self-hosted Umami at analytics.pixari.dev (no cookies, fragments not sent), and set no cookies. Every page SHALL have one `<h1>`, a title, a description, a canonical link and a social image, and SHALL pass axe (WCAG 2.2 AA, no serious or critical violation) in light and dark at 360 and 1280 px without horizontal scroll.
 
 #### Scenario: Checks on a pull request
 - **WHEN** a pull request changes the site
