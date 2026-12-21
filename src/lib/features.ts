@@ -2,7 +2,7 @@
 // to reach it besides the app (REST API, MCP tool, otr command). Names come from the app's code
 // (internal/server routes and mcp.go, cmd/otr). A feature that is for people only says why in `only`.
 export interface Access { api?: string[]; mcp?: string[]; cli?: string[]; only?: string }
-export interface Feature { id: string; title: string; text: string; shot: string; alt: string; access: Access; tall?: boolean }
+export interface Feature { id: string; title: string; text: string; shot?: string; alt?: string; terminal?: string; access: Access; tall?: boolean }
 export interface Group { id: string; title: string; line: string; features: Feature[] }
 
 export const GROUPS: Group[] = [
@@ -21,11 +21,11 @@ export const GROUPS: Group[] = [
     id: 'decide', title: 'Decide and read', line: 'Decide before you open, then read in peace.',
     features: [
       { id: 'later', title: 'Later, skip or keep, from the list', text: 'Every row has its decisions: read now, later (tonight, tomorrow morning, at the weekend, when you have time), into a collection, or skip. With keys or a swipe. Later comes back when you said.', shot: 'f-later-menu', alt: 'The list of articles with the decision bar of one row and the Later menu open', tall: true,
-        access: { api: ['PATCH /api/v1/items/{id}', 'POST /api/v1/items/read'], mcp: ['read_later', 'mark_read', 'save_articles', 'label_articles'], cli: ['otr mark ID', 'otr save ID'] } },
+        access: { api: ['PATCH /api/v1/items/{id}', 'POST /api/v1/items/read'], mcp: ['read_later', 'mark_read', 'save_articles', 'label_articles'], cli: ['otr later ID -until tonight', 'otr mark ID', 'otr save ID', 'otr label NAME ID'] } },
       { id: 'article', title: 'An article, in a serif made for reading', text: 'The article opens beside the list, cleaned of what a page adds around it. Below it, similar articles of the last 30 days: the same news from another source, or the same subject.', shot: 'f-article', alt: 'An article open on the right, in a large serif, beside the five',
-        access: { api: ['GET /api/v1/items/{id}', 'GET /api/v1/items/{id}/similar'], mcp: ['read_article', 'similar_articles'], cli: ['otr read ID'] } },
+        access: { api: ['GET /api/v1/items/{id}', 'GET /api/v1/items/{id}/similar', 'POST /api/v1/items/{id}/summary'], mcp: ['read_article', 'similar_articles', 'summarize_article'], cli: ['otr read ID', 'otr summary ID'] } },
       { id: 'search', title: 'Search, and ask', text: 'Search everything you follow at once. With an AI, ask a question and get an answer from your articles, with the ones it used.', shot: 'f-search', alt: 'A search for night trains in everything, with the article that matches', tall: true,
-        access: { api: ['GET /api/v1/items?q=', 'POST /api/v1/ask'], mcp: ['list_articles'], cli: ['otr list WORDS', 'otr ask QUESTION'] } },
+        access: { api: ['GET /api/v1/items?q=', 'POST /api/v1/ask'], mcp: ['list_articles', 'ask_articles'], cli: ['otr list WORDS', 'otr ask QUESTION'] } },
     ],
   },
   {
@@ -35,6 +35,22 @@ export const GROUPS: Group[] = [
         access: { api: ['POST /api/v1/memory', 'GET /api/v1/memory'], mcp: ['keep_articles', 'search_memory', 'read_kept', 'list_categories'], cli: ['otr keep ID', 'otr memory WORDS', 'otr kept ID', 'otr categories'] } },
       { id: 'marks', title: 'Highlights and notes', text: 'Select a passage to highlight it, add a note to it or to the whole article. They stay with the text and are searched with it.', shot: 'memory-1280', alt: 'A kept article with a highlighted passage and a note beside it',
         access: { api: ['POST /api/v1/memory/{id}/marks', 'PATCH /api/v1/marks/{id}'], mcp: ['read_kept'], cli: ['otr kept ID'] } },
+      { id: 'know', title: 'What do I know about…?', text: 'Ask your memory about a subject: what you kept on it and when, your own highlights and notes first, and what is new about it since. With an AI, also a short answer in your words.',
+        terminal: `$ otr know "full text"
+About "full text" you kept 2, with 2 highlights and 1 notes,
+from 21 Dec 2026 to 21 Dec 2026.
+
+Your words:
+  “A year of keeping full text taught me what actually
+   comes back.” (What I learned keeping every article for a year)
+    Try it for the reading list of the side project.
+  “FTS5 covers more than most apps need.”
+   (Full-text search without a search server)
+
+Kept:
+  6  Technology/Software   Field Notes      What I learned keeping…
+  3  Technology/Databases  Database Weekly  Full-text search without…`,
+        access: { api: ['POST /api/v1/memory/ask', 'GET /api/v1/items/{id}/known'], mcp: ['what_do_i_know', 'known_of_article'], cli: ['otr know SUBJECT', 'otr know -ai SUBJECT'] } },
       { id: 'order', title: 'It orders itself', text: 'What you keep goes beside what is closest to it, by your rules or by the AI. Read links kept things to each other, and tells you when a new article follows one up.', shot: 'f-memory', alt: 'Kept articles placed in categories such as Technology, Databases',
         access: { api: ['POST /api/v1/memory/order', 'GET /api/v1/memory/echoes', 'GET /api/v1/memory/{id}/related'], mcp: ['order_memory', 'memory_echoes', 'related_kept', 'place_kept'], cli: ['otr order', 'otr echoes', 'otr place ID'] } },
     ],
@@ -49,9 +65,9 @@ export const GROUPS: Group[] = [
       { id: 'watchers', title: 'Watchers', text: 'Words you want to hear about from now on. A watcher sits in the sidebar with how many new articles it found.', shot: 'f-watcher', alt: 'A watcher for night trains in the sidebar, with the article it found', tall: true,
         access: { api: ['GET /api/v1/watchers', 'POST /api/v1/watchers'], mcp: ['watch', 'list_watchers', 'watcher_news'], cli: ['otr watch WORDS', 'otr watch -news ID'] } },
       { id: 'rules', title: 'Rules you can read', text: 'When an article has these words, here, from this source: mark it read, save it, or put it in a collection. Before you save a rule, see what it would have taken in the last 30 days.', shot: 'f-rules', alt: 'A new rule for SQLite with the article it would have taken in the last 30 days',
-        access: { api: ['GET /api/v1/rules', 'POST /api/v1/rules', 'POST /api/v1/rules/preview'], mcp: ['add_rule'] } },
+        access: { api: ['GET /api/v1/rules', 'POST /api/v1/rules', 'POST /api/v1/rules/preview'], mcp: ['list_rules', 'add_rule', 'preview_rule', 'change_rule', 'rule_suggestions'], cli: ['otr rules', 'otr rules -action save WORD', 'otr rules -suggestions'] } },
       { id: 'fetching', title: 'Fetching and OPML', text: 'How often Read looks for new articles, for every source or one by one, and OPML in and out to come from another reader or leave for one.', shot: 'f-set-sources', alt: 'Settings, Sources: how often to fetch, fetch all now, import and export OPML',
-        access: { api: ['PUT /api/v1/fetching', 'PUT /api/v1/sources/{id}/every', 'GET /api/v1/opml', 'POST /api/v1/opml'], mcp: ['change_sources'], cli: ['otr sources ID -every MIN'] } },
+        access: { api: ['PUT /api/v1/fetching', 'PUT /api/v1/sources/{id}/every', 'GET /api/v1/opml', 'POST /api/v1/opml'], mcp: ['change_sources'], cli: ['otr sources ID -every MIN', 'otr fetch'] } },
     ],
   },
   {

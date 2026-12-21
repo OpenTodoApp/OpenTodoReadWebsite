@@ -733,3 +733,6 @@ a.btn-sponsor, a.btn-sponsor:hover, a.btn-sponsor:visited { color: #24292f; text
 }
 .feat-access a { text-decoration: none; }
 .feat-access a:hover code { border-color: var(--accent); }
+.feat-term { margin: 0; }
+.feat-term pre { margin: 0; background: #0b1311; color: #d7e3de; border-color: rgb(255 255 255 / 0.08); font-size: 0.8125rem; line-height: 1.6; box-shadow: var(--pop-shadow); }
+.feat-term figcaption { margin-top: 0.6rem; font-size: 0.875rem; color: var(--muted); }
