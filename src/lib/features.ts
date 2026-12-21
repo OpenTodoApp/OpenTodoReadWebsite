@@ -2,7 +2,7 @@
 // to reach it besides the app (REST API, MCP tool, otr command). Names come from the app's code
 // (internal/server routes and mcp.go, cmd/otr). A feature that is for people only says why in `only`.
 export interface Access { api?: string[]; mcp?: string[]; cli?: string[]; only?: string }
-export interface Feature { id: string; title: string; text: string; shot?: string; alt?: string; terminal?: string; access: Access; tall?: boolean }
+export interface Feature { id: string; title: string; text: string; shot?: string; alt?: string; terminal?: string; more?: { href: string; label: string }; access: Access; tall?: boolean }
 export interface Group { id: string; title: string; line: string; features: Feature[] }
 
 export const GROUPS: Group[] = [
@@ -40,6 +40,18 @@ export const GROUPS: Group[] = [
         access: { api: ['POST /api/v1/memory/ask', 'GET /api/v1/items/{id}/known'], mcp: ['what_do_i_know', 'known_of_article'], cli: ['otr know SUBJECT', 'otr know -ai SUBJECT'] } },
       { id: 'order', title: 'It orders itself', text: 'What you keep goes beside what is closest to it, by your rules or by the AI. Read links kept things to each other, and tells you when a new article follows one up.', shot: 'f-memory', alt: 'Kept articles placed in categories such as Technology, Databases',
         access: { api: ['POST /api/v1/memory/order', 'GET /api/v1/memory/echoes', 'GET /api/v1/memory/{id}/related'], mcp: ['order_memory', 'memory_echoes', 'related_kept', 'place_kept'], cli: ['otr order', 'otr echoes', 'otr place ID'] } },
+      { id: 'backups', title: 'A backup every day', text: 'The server copies its database and secrets once a day and keeps the newest seven. The owner makes one now before a big change, downloads one in the app, and restores one with a single command that checks every file before it touches anything.',
+        terminal: `$ otr backup
+Made 2026-12-21 19:56  read-20261221-195620.tar.gz  0.1 MB
+
+$ otr backups
+One a day, the newest 7 kept, in /data/backups on the server.
+2026-12-21 19:56  read-20261221-195620.tar.gz  0.1 MB
+2026-12-21 03:00  read-20261221-030000.tar.gz  0.1 MB
+
+$ opentodoread restore read-20261221-195620.tar.gz`,
+        more: { href: 'https://github.com/OpenTodoApp/OpenTodoRead/blob/main/docs/backups.md', label: 'How backups work' },
+        access: { api: ['GET /api/v1/backups', 'POST /api/v1/backups'], mcp: ['list_backups', 'make_backup'], cli: ['otr backups', 'otr backup'] } },
     ],
   },
   {
@@ -49,6 +61,8 @@ export const GROUPS: Group[] = [
         access: { api: ['GET /api/v1/sources', 'POST /api/v1/sources/bulk'], mcp: ['list_sources', 'source_care', 'change_sources'], cli: ['otr sources', 'otr sources -care GROUP'] } },
       { id: 'add', title: 'See a source before you follow it', text: 'Give the address of a site, a blog or a feed: Read finds the feed and shows what it would bring, how often it writes, and its latest articles.', shot: 'f-add-source', alt: 'Add a source: the preview of a feed with its latest articles and a Follow button',
         access: { api: ['POST /api/v1/sources/preview', 'POST /api/v1/sources'], mcp: ['preview_source'], cli: ['otr preview URL', 'otr add URL'] } },
+      { id: 'newsletters', title: 'Newsletters, out of your inbox', text: 'Connect your mailbox once, with an app password. Read lists who sends you newsletters, you choose which to follow, and each becomes a source like any other. It only reads, over TLS, and never opens your personal mail, moves or deletes anything.', shot: 'f-newsletter', alt: 'Add a source, Newsletter: four newsletters found in the mailbox, ready to follow', tall: true,
+        access: { api: ['GET /api/v1/mail', 'POST /api/v1/mail/senders', 'POST /api/v1/mail/check'], mcp: ['mail_newsletters', 'follow_newsletters', 'check_mail'], cli: ['otr mail', 'otr mail -follow ADDRESS', 'otr mail -check'] } },
       { id: 'watchers', title: 'Watchers', text: 'Words you want to hear about from now on. A watcher sits in the sidebar with how many new articles it found.', shot: 'f-watcher', alt: 'A watcher for night trains in the sidebar, with the article it found', tall: true,
         access: { api: ['GET /api/v1/watchers', 'POST /api/v1/watchers'], mcp: ['watch', 'list_watchers', 'watcher_news'], cli: ['otr watch WORDS', 'otr watch -news ID'] } },
       { id: 'rules', title: 'Rules you can read', text: 'When an article has these words, here, from this source: mark it read, save it, or put it in a collection. Before you save a rule, see what it would have taken in the last 30 days.', shot: 'f-rules', alt: 'A new rule for SQLite with the article it would have taken in the last 30 days',

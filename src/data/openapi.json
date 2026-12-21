@@ -277,7 +277,7 @@
             "session": []
           }
         ],
-        "summary": "Sets up the AI: provider, model, address, key, limit, and the embedding model (owner only).",
+        "summary": "Sets up the AI: provider, model, address, key, limit (owner only). An embedding model sent here becomes the external search model.",
         "tags": [
           "AI"
         ]
@@ -597,6 +597,227 @@
         "summary": "An answer to a question from the articles the person follows, citing them.",
         "tags": [
           "AI"
+        ]
+      }
+    },
+    "/api/v1/backups": {
+      "get": {
+        "description": "The owner of the server only. Closed on the public demo.",
+        "operationId": "getBackups",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "backups": {
+                      "items": {
+                        "properties": {
+                          "createdAt": {
+                            "format": "date-time",
+                            "type": "string"
+                          },
+                          "name": {
+                            "type": "string"
+                          },
+                          "size": {
+                            "type": "integer"
+                          }
+                        },
+                        "required": [
+                          "createdAt",
+                          "name",
+                          "size"
+                        ],
+                        "type": "object"
+                      },
+                      "type": "array"
+                    },
+                    "folder": {
+                      "type": "string"
+                    },
+                    "keep": {
+                      "type": "integer"
+                    }
+                  },
+                  "required": [
+                    "backups",
+                    "folder",
+                    "keep"
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Unauthorized: `signed_out`"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Forbidden: `demo`, `owner_only`"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Not Found: `no_backups`"
+          }
+        },
+        "summary": "The backups this server keeps, newest first, how many it keeps (0: the daily backup is off) and their folder. Owner only.",
+        "tags": [
+          "Backups"
+        ]
+      },
+      "post": {
+        "description": "The owner of the server only. Closed on the public demo.",
+        "operationId": "postBackups",
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "backup": {
+                      "properties": {
+                        "createdAt": {
+                          "format": "date-time",
+                          "type": "string"
+                        },
+                        "name": {
+                          "type": "string"
+                        },
+                        "size": {
+                          "type": "integer"
+                        }
+                      },
+                      "required": [
+                        "createdAt",
+                        "name",
+                        "size"
+                      ],
+                      "type": "object"
+                    }
+                  },
+                  "required": [
+                    "backup"
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Created"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Unauthorized: `signed_out`"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Forbidden: `demo`, `owner_only`"
+          }
+        },
+        "summary": "Makes a backup now; the oldest beyond the number kept goes. Owner only.",
+        "tags": [
+          "Backups"
+        ]
+      }
+    },
+    "/api/v1/backups/{name}": {
+      "get": {
+        "description": "The owner of the server only. A person in the app, not a token. Closed on the public demo.",
+        "operationId": "getBackupsName",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "name",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/gzip": {
+                "schema": {
+                  "format": "binary",
+                  "type": "string"
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Unauthorized: `signed_out`"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Forbidden: `demo`, `humans_only`, `owner_only`"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Not Found: `not_found`"
+          }
+        },
+        "security": [
+          {
+            "session": []
+          }
+        ],
+        "summary": "Downloads one backup (.tar.gz: manifest, database, secrets). Owner only, in the app: a token cannot.",
+        "tags": [
+          "Backups"
         ]
       }
     },
@@ -2472,6 +2693,642 @@
         ]
       }
     },
+    "/api/v1/mail": {
+      "delete": {
+        "description": "Signed in, with a session or a token. A person in the app, not a token.",
+        "operationId": "deleteMail",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "connected": {
+                      "type": "boolean"
+                    },
+                    "senders": {
+                      "items": {},
+                      "type": "array"
+                    }
+                  },
+                  "required": [
+                    "connected",
+                    "senders"
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Unauthorized: `signed_out`"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Forbidden: `humans_only`"
+          }
+        },
+        "security": [
+          {
+            "session": []
+          }
+        ],
+        "summary": "Disconnects the mailbox and forgets its password; what was read stays.",
+        "tags": [
+          "Mail"
+        ]
+      },
+      "get": {
+        "description": "Signed in, with a session or a token.",
+        "operationId": "getMail",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "connected": {
+                      "type": "boolean"
+                    },
+                    "senders": {
+                      "items": {},
+                      "type": "array"
+                    }
+                  },
+                  "required": [
+                    "connected",
+                    "senders"
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Unauthorized: `signed_out`"
+          }
+        },
+        "summary": "The person's mailbox, how it is read, and who sends newsletters there.",
+        "tags": [
+          "Mail"
+        ]
+      },
+      "put": {
+        "description": "Signed in, with a session or a token. A person in the app, not a token. Closed on the public demo.",
+        "operationId": "putMail",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "address": {
+                    "type": "string"
+                  },
+                  "folder": {
+                    "type": "string"
+                  },
+                  "host": {
+                    "type": "string"
+                  },
+                  "mode": {
+                    "type": "string"
+                  },
+                  "password": {
+                    "type": "string"
+                  }
+                },
+                "type": "object"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "address": {
+                      "type": "string"
+                    },
+                    "checkedAt": {
+                      "format": "date-time",
+                      "type": "string"
+                    },
+                    "connected": {
+                      "type": "boolean"
+                    },
+                    "folder": {
+                      "type": "string"
+                    },
+                    "host": {
+                      "type": "string"
+                    },
+                    "login": {
+                      "type": "string"
+                    },
+                    "mode": {
+                      "type": "string"
+                    },
+                    "senders": {
+                      "items": {
+                        "properties": {
+                          "address": {
+                            "type": "string"
+                          },
+                          "dismissed": {
+                            "type": "boolean"
+                          },
+                          "following": {
+                            "type": "boolean"
+                          },
+                          "lastAt": {
+                            "format": "date-time",
+                            "type": "string"
+                          },
+                          "lastSubject": {
+                            "type": "string"
+                          },
+                          "name": {
+                            "type": "string"
+                          },
+                          "perWeek": {
+                            "type": "number"
+                          },
+                          "sourceId": {
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "address",
+                          "dismissed",
+                          "following",
+                          "lastAt",
+                          "lastSubject",
+                          "name",
+                          "perWeek"
+                        ],
+                        "type": "object"
+                      },
+                      "type": "array"
+                    }
+                  },
+                  "required": [
+                    "address",
+                    "checkedAt",
+                    "connected",
+                    "folder",
+                    "host",
+                    "login",
+                    "mode",
+                    "senders"
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Bad Request: `mail_folder`, `mail_sign_in`"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Unauthorized: `signed_out`"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Forbidden: `demo`, `humans_only`"
+          }
+        },
+        "security": [
+          {
+            "session": []
+          }
+        ],
+        "summary": "Connects a mailbox, tried first; the password goes to the secrets file and is never shown.",
+        "tags": [
+          "Mail"
+        ]
+      }
+    },
+    "/api/v1/mail/check": {
+      "post": {
+        "description": "Signed in, with a session or a token. Closed on the public demo.",
+        "operationId": "postMailCheck",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "address": {
+                      "type": "string"
+                    },
+                    "checkedAt": {
+                      "format": "date-time",
+                      "type": "string"
+                    },
+                    "connected": {
+                      "type": "boolean"
+                    },
+                    "folder": {
+                      "type": "string"
+                    },
+                    "host": {
+                      "type": "string"
+                    },
+                    "login": {
+                      "type": "string"
+                    },
+                    "mode": {
+                      "type": "string"
+                    },
+                    "senders": {
+                      "items": {
+                        "properties": {
+                          "address": {
+                            "type": "string"
+                          },
+                          "dismissed": {
+                            "type": "boolean"
+                          },
+                          "following": {
+                            "type": "boolean"
+                          },
+                          "lastAt": {
+                            "format": "date-time",
+                            "type": "string"
+                          },
+                          "lastSubject": {
+                            "type": "string"
+                          },
+                          "name": {
+                            "type": "string"
+                          },
+                          "perWeek": {
+                            "type": "number"
+                          },
+                          "sourceId": {
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "address",
+                          "dismissed",
+                          "following",
+                          "lastAt",
+                          "lastSubject",
+                          "name",
+                          "perWeek"
+                        ],
+                        "type": "object"
+                      },
+                      "type": "array"
+                    }
+                  },
+                  "required": [
+                    "address",
+                    "checkedAt",
+                    "connected",
+                    "folder",
+                    "host",
+                    "login",
+                    "mode",
+                    "senders"
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Unauthorized: `signed_out`"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Forbidden: `demo`"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Not Found: `mail_none`"
+          }
+        },
+        "summary": "Reads the mailbox now.",
+        "tags": [
+          "Mail"
+        ]
+      }
+    },
+    "/api/v1/mail/folders": {
+      "get": {
+        "description": "Signed in, with a session or a token. Closed on the public demo.",
+        "operationId": "getMailFolders",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "folders": {
+                      "items": {
+                        "type": "string"
+                      },
+                      "type": "array"
+                    }
+                  },
+                  "required": [
+                    "folders"
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Unauthorized: `signed_out`"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Forbidden: `demo`"
+          }
+        },
+        "summary": "The folders of the connected mailbox.",
+        "tags": [
+          "Mail"
+        ]
+      }
+    },
+    "/api/v1/mail/senders": {
+      "post": {
+        "description": "Signed in, with a session or a token. Closed on the public demo.",
+        "operationId": "postMailSenders",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "dismiss": {
+                    "items": {
+                      "type": "string"
+                    },
+                    "type": "array"
+                  },
+                  "folder": {
+                    "type": "string"
+                  },
+                  "follow": {
+                    "items": {
+                      "type": "string"
+                    },
+                    "type": "array"
+                  }
+                },
+                "type": "object"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "address": {
+                      "type": "string"
+                    },
+                    "checkedAt": {
+                      "format": "date-time",
+                      "type": "string"
+                    },
+                    "connected": {
+                      "type": "boolean"
+                    },
+                    "folder": {
+                      "type": "string"
+                    },
+                    "host": {
+                      "type": "string"
+                    },
+                    "login": {
+                      "type": "string"
+                    },
+                    "mode": {
+                      "type": "string"
+                    },
+                    "senders": {
+                      "items": {
+                        "properties": {
+                          "address": {
+                            "type": "string"
+                          },
+                          "dismissed": {
+                            "type": "boolean"
+                          },
+                          "following": {
+                            "type": "boolean"
+                          },
+                          "lastAt": {
+                            "format": "date-time",
+                            "type": "string"
+                          },
+                          "lastSubject": {
+                            "type": "string"
+                          },
+                          "name": {
+                            "type": "string"
+                          },
+                          "perWeek": {
+                            "type": "number"
+                          },
+                          "sourceId": {
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "address",
+                          "dismissed",
+                          "following",
+                          "lastAt",
+                          "lastSubject",
+                          "name",
+                          "perWeek"
+                        ],
+                        "type": "object"
+                      },
+                      "type": "array"
+                    }
+                  },
+                  "required": [
+                    "address",
+                    "checkedAt",
+                    "connected",
+                    "folder",
+                    "host",
+                    "login",
+                    "mode",
+                    "senders"
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Unauthorized: `signed_out`"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Forbidden: `demo`"
+          }
+        },
+        "summary": "Follows senders (their last 30 days are read at once) and refuses others.",
+        "tags": [
+          "Mail"
+        ]
+      }
+    },
+    "/api/v1/mail/server": {
+      "get": {
+        "description": "Signed in, with a session or a token.",
+        "operationId": "getMailServer",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "address",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "host": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "host"
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Unauthorized: `signed_out`"
+          }
+        },
+        "summary": "The IMAP server of an address, guessed.",
+        "tags": [
+          "Mail"
+        ]
+      }
+    },
     "/api/v1/marks/{id}": {
       "delete": {
         "description": "Signed in, with a session or a token.",
@@ -2595,6 +3452,9 @@
                     "kept": {
                       "items": {
                         "properties": {
+                          "author": {
+                            "type": "string"
+                          },
                           "category": {
                             "type": "string"
                           },
@@ -5674,6 +6534,318 @@
         "summary": "Changes a rule.",
         "tags": [
           "Rules"
+        ]
+      }
+    },
+    "/api/v1/search": {
+      "get": {
+        "description": "Signed in, with a session or a token.",
+        "operationId": "getSearch",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "articles": {
+                      "properties": {
+                        "all": {
+                          "type": "integer"
+                        },
+                        "done": {
+                          "type": "integer"
+                        }
+                      },
+                      "required": [
+                        "all",
+                        "done"
+                      ],
+                      "type": "object"
+                    },
+                    "days": {
+                      "type": "integer"
+                    },
+                    "hasKey": {
+                      "type": "boolean"
+                    },
+                    "kept": {
+                      "properties": {
+                        "all": {
+                          "type": "integer"
+                        },
+                        "done": {
+                          "type": "integer"
+                        }
+                      },
+                      "required": [
+                        "all",
+                        "done"
+                      ],
+                      "type": "object"
+                    },
+                    "model": {
+                      "type": "string"
+                    },
+                    "name": {
+                      "type": "string"
+                    },
+                    "url": {
+                      "type": "string"
+                    },
+                    "use": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "articles",
+                    "days",
+                    "kept",
+                    "name",
+                    "use"
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Unauthorized: `signed_out`"
+          }
+        },
+        "summary": "What makes the vectors (builtin, external or words) and how many articles and kept things have them yet.",
+        "tags": [
+          "Search"
+        ]
+      },
+      "put": {
+        "description": "The owner of the server only. Closed on the public demo.",
+        "operationId": "putSearch",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "key": {
+                    "type": "string"
+                  },
+                  "model": {
+                    "type": "string"
+                  },
+                  "url": {
+                    "type": "string"
+                  },
+                  "use": {
+                    "type": "string"
+                  }
+                },
+                "type": "object"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "articles": {
+                      "properties": {
+                        "all": {
+                          "type": "integer"
+                        },
+                        "done": {
+                          "type": "integer"
+                        }
+                      },
+                      "required": [
+                        "all",
+                        "done"
+                      ],
+                      "type": "object"
+                    },
+                    "days": {
+                      "type": "integer"
+                    },
+                    "hasKey": {
+                      "type": "boolean"
+                    },
+                    "kept": {
+                      "properties": {
+                        "all": {
+                          "type": "integer"
+                        },
+                        "done": {
+                          "type": "integer"
+                        }
+                      },
+                      "required": [
+                        "all",
+                        "done"
+                      ],
+                      "type": "object"
+                    },
+                    "model": {
+                      "type": "string"
+                    },
+                    "name": {
+                      "type": "string"
+                    },
+                    "url": {
+                      "type": "string"
+                    },
+                    "use": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "articles",
+                    "days",
+                    "kept",
+                    "name",
+                    "use"
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Bad Request: `search_model`"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Unauthorized: `signed_out`"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Forbidden: `demo`, `humans_only`, `owner_only`"
+          }
+        },
+        "summary": "Chooses what makes the vectors; all are made again by it in the background (owner only; an agent may choose builtin or words).",
+        "tags": [
+          "Search"
+        ]
+      }
+    },
+    "/api/v1/search/try": {
+      "post": {
+        "description": "The owner of the server only. A person in the app, not a token. Closed on the public demo.",
+        "operationId": "postSearchTry",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "key": {
+                    "type": "string"
+                  },
+                  "model": {
+                    "type": "string"
+                  },
+                  "url": {
+                    "type": "string"
+                  },
+                  "use": {
+                    "type": "string"
+                  }
+                },
+                "type": "object"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "dims": {
+                      "type": "integer"
+                    },
+                    "model": {
+                      "type": "string"
+                    },
+                    "ok": {
+                      "type": "boolean"
+                    },
+                    "problem": {
+                      "type": "string"
+                    },
+                    "why": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "model",
+                    "ok"
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Unauthorized: `signed_out`"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Forbidden: `demo`, `humans_only`, `owner_only`"
+          }
+        },
+        "security": [
+          {
+            "session": []
+          }
+        ],
+        "summary": "Makes one vector with a choice, saved or not, and says whether it worked and its dimensions (owner only).",
+        "tags": [
+          "Search"
         ]
       }
     },
@@ -9708,6 +10880,10 @@
       "name": "Memory"
     },
     {
+      "description": "What makes the vectors that search by meaning: the model built into Read, an external one, or words alone.",
+      "name": "Search"
+    },
+    {
       "description": "The model the owner sets up, and what it does when asked: answers, summaries, rules from a sentence.",
       "name": "AI"
     },
@@ -9718,6 +10894,14 @@
     {
       "description": "The link to the person's own OpenTodo, both ways.",
       "name": "OpenTodo"
+    },
+    {
+      "description": "Newsletters from the person's own mailbox, read over IMAP: never changed, the password never shown.",
+      "name": "Mail"
+    },
+    {
+      "description": "Copies of the whole server, made each day; the owner's only, and downloaded only in the app.",
+      "name": "Backups"
     }
   ]
 }
