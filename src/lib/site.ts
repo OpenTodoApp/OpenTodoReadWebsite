@@ -59,6 +59,7 @@ export const NAV = [
   { href: '/features/', label: 'Features', match: '/features/' },
   { href: '/run/', label: 'Run it', match: '/run/' },
   { href: '/agents/', label: 'For agents', match: '/agents/' },
+  { href: '/docs/', label: 'Docs', match: '/docs/' },
   { href: '/blog/', label: 'Blog', match: '/blog/' },
   { href: '/ecosystem/', label: 'Ecosystem', match: '/ecosystem/' },
 ];

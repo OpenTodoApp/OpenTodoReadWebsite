@@ -1,0 +1,75 @@
+---
+// Docs: use an assistant you already pay for, over MCP, instead of an AI key in Read. Tools and
+// commands from the app's main branch (internal/server/mcp.go, cmd/otr).
+import Base from '../../../layouts/Base.astro';
+import Icon from '../../../components/Icon.astro';
+
+const asks = [
+  ['Pick my five for today. I like long pieces on databases and cities; skip product launches.', 'today_candidates, pick_today'],
+  ['What do I know about SQLite?', 'what_do_i_know, read_kept'],
+  ['Anything new about what I kept?', 'memory_echoes, read_article'],
+  ['Order my memory: put what is not placed in the right category.', 'order_memory, list_categories, search_memory, place_kept'],
+  ['Read my five and tell me in three lines what each one says.', 'get_today, read_article'],
+  ['Which of my sources should I stop following?', 'source_care, change_sources'],
+  ['From my thumbs, write a better prompt for my five, and save it.', 'list_corrections, draft_pick_prompt, set_pick_prompt'],
+  ['Keep the article on night trains, under Cities/Transport.', 'list_articles, keep_articles'],
+];
+---
+<Base title="Use your assistant instead of an AI key" description="No AI key in OpenTodo Read? Connect Claude or another assistant you already pay for over MCP: it does the thinking on your subscription, Read gives it your articles and keeps the result.">
+  <div class="page-head">
+    <div class="wrap narrow">
+      <p class="kicker"><a href="/docs/">Docs</a></p>
+      <h1>No AI key? Use the assistant you already pay for.</h1>
+      <p class="lede">Read's own AI features need a key, paid by use. If you already pay for Claude or another assistant that speaks MCP, connect it to Read instead: it does the thinking on your subscription, and Read gives it your articles and keeps what it decides.</p>
+    </div>
+  </div>
+  <div class="wrap narrow prose">
+    <h2><Icon name="sparkles" size={20} /> How it works</h2>
+    <p>Read works without any AI: your five are chosen by your signals and rules, similar articles are found by their words, and the memory orders itself by what is closest. An AI makes some of this better: choosing with a sentence of yours, placing what you keep, answering questions.</p>
+    <p>With MCP the roles swap. Read sends nothing to an AI and needs no key. Your assistant asks Read for the candidates of today, your kept articles or your sources through its tools, decides, and writes the decision back: the five it picked with a reason each, the category of a kept article, a source to unfollow. You see the result in the app, as if Read had done it.</p>
+    <ul>
+      <li><strong>It costs nothing more</strong> than the subscription you already have.</li>
+      <li><strong>You choose when</strong>: the assistant works when you ask it, not on its own.</li>
+      <li><strong>What it reads goes to your assistant's provider</strong>, under that provider's terms, as with anything you show it.</li>
+    </ul>
+
+    <h2><Icon name="key-round" size={20} /> 1. Make a token</h2>
+    <p>In Read, open <strong>Settings → Tokens</strong>, give the token a name (such as "Claude") and copy it: it starts with <code>otr_</code> and is shown once. A token reads and orders your articles; it cannot change accounts, people, the AI or tokens.</p>
+
+    <h2><Icon name="bot" size={20} /> 2. Connect your assistant</h2>
+    <p>Read's MCP server is at <code>https://your-server/mcp</code>, with the token in the <code>Authorization</code> header.</p>
+    <h3>Claude Desktop</h3>
+    <p>Open <strong>Settings → Developer → Edit Config</strong> and add Read to <code>claude_desktop_config.json</code>. Claude Desktop reaches a server that wants a token through <a href="https://github.com/geelen/mcp-remote">mcp-remote</a>, which needs Node.js:</p>
+    <pre tabindex="0"><code>{`{
+  "mcpServers": {
+    "opentodoread": {
+      "command": "npx",
+      "args": ["-y", "mcp-remote", "https://your-server/mcp",
+               "--header", "Authorization:\${OTR_AUTH}"],
+      "env": { "OTR_AUTH": "Bearer otr_…" }
+    }
+  }
+}`}</code></pre>
+    <p>Restart Claude Desktop: Read's tools appear under the tools button of a new chat.</p>
+    <h3>Claude Code</h3>
+    <pre tabindex="0"><code>claude mcp add --transport http opentodoread https://your-server/mcp \
+  --header "Authorization: Bearer otr_…"</code></pre>
+    <h3>Any other client</h3>
+    <p>With the command line signed in (<code>otr login https://your-server otr_…</code>), <code>otr mcp</code> prints the settings for a client that takes an address and headers.</p>
+
+    <h2><Icon name="messages-square" size={20} /> 3. Ask</h2>
+    <p>Talk to your assistant as you would to a person who can see your Read. Some things to ask, and the tools it uses:</p>
+    <div class="table-scroll" role="region" aria-label="Things to ask, and the tools used" tabindex="0">
+      <table>
+        <thead><tr><th scope="col">You ask</th><th scope="col">Tools</th></tr></thead>
+        <tbody>{asks.map(([ask, tools]) => <tr><td>“{ask}”</td><td>{tools.split(', ').map((t) => <code>{t}</code>)}</td></tr>)}</tbody>
+      </table>
+    </div>
+    <p>The five your assistant picks stand for 16 hours, so ask again the next day. If you also set a prompt for your five (<strong>Settings → Your five</strong>), the assistant reads it with <code>get_pick_prompt</code> and follows it.</p>
+
+    <h2><Icon name="lock" size={20} /> On the public demo</h2>
+    <p>The demo has no tokens. Run Read on your own server (<a href="/run/">Run it</a>) to connect an assistant.</p>
+
+    <p><a class="link-arrow" href="/agents/">Read and your agents: every tool and command <Icon name="arrow-right" size={16} /></a></p>
+  </div>
+</Base>
