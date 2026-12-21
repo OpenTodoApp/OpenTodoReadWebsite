@@ -6,6 +6,7 @@ import Icon from '../../components/Icon.astro';
 import Shot from '../../components/Shot.astro';
 import { GROUPS } from '../../lib/features';
 import { SITE } from '../../lib/site';
+import { routeHref } from '../../lib/openapi';
 const count = GROUPS.reduce((n, g) => n + g.features.length, 0);
 const rows = [['api', 'API'], ['mcp', 'MCP'], ['cli', 'CLI']] as const;
 ---
@@ -16,7 +17,7 @@ const rows = [['api', 'API'], ['mcp', 'MCP'], ['cli', 'CLI']] as const;
       <h1>Everything Read does.</h1>
       <p class="lede">Every screen below is the real app. And every feature is also in the REST API, the MCP server and the <code>otr</code> command line, so an agent or a script can do what you do.</p>
       <ul class="feat-promise" aria-label="Every feature, three more ways">
-        <li><Icon name="link-2" size={18} /><span><strong>REST API</strong> with a token</span></li>
+        <li><Icon name="link-2" size={18} /><span><a href="/docs/api/"><strong>REST API</strong></a> with a token</span></li>
         <li><Icon name="bot" size={18} /><span><strong>MCP</strong> at <code>/mcp</code></span></li>
         <li><Icon name="terminal" size={18} /><span><strong>CLI</strong>: <code>otr</code></span></li>
       </ul>
@@ -42,7 +43,7 @@ const rows = [['api', 'API'], ['mcp', 'MCP'], ['cli', 'CLI']] as const;
                 ? <p class="feat-only"><Icon name="lock" size={16} /><span>{f.access.only}</span></p>
                 : <dl class="feat-access">
                     {rows.map(([k, label]) => f.access[k] && (
-                      <div><dt>{label}</dt><dd>{f.access[k]!.map((x) => <code>{x}</code>)}</dd></div>
+                      <div><dt>{label}</dt><dd>{f.access[k]!.map((x) => { const href = k === 'api' ? routeHref(x) : undefined; return href ? <a href={href}><code>{x}</code></a> : <code>{x}</code>; })}</dd></div>
                     ))}
                   </dl>}
             </div>
