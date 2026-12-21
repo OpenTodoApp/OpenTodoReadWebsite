@@ -62,10 +62,18 @@ export const GROUPS: Group[] = [
     features: [
       { id: 'opentodo', title: 'Read, then do, in OpenTodo', text: 'Link your own OpenTodo and choose what goes (later, your five, what you keep, or one article with a button), in what shape (a task per article, or a digest a day or a week) and where. Done there is read here, and back.', shot: 'f-set-opentodo', alt: 'Settings, OpenTodo: three steps and the address and token of your OpenTodo',
         access: { api: ['GET /api/v1/opentodo', 'PUT /api/v1/opentodo/choices', 'POST /api/v1/items/{id}/opentodo', 'POST /api/v1/opentodo/sync'], mcp: ['opentodo_link', 'send_to_opentodo', 'set_opentodo_choices', 'sync_opentodo'], cli: ['otr opentodo', 'otr opentodo ID', 'otr opentodo -sync'] } },
+      { id: 'claude', title: 'Read in Claude', text: 'A plugin for Claude Code connects your Read and adds three commands: your five of today, what you know about a subject, and the care of your sources. For any other agent, two skills say which tool to use and what never to do.',
+        terminal: `/plugin marketplace add OpenTodoApp/OpenTodoRead
+/plugin install opentodo-read@opentodo-read
+
+/opentodo-read:today     your five, read, keep or correct them
+/opentodo-read:know      what you already know about a subject
+/opentodo-read:sources   broken, quiet, never opened: what to fix`,
+        access: { mcp: ['skills/opentodo-read-mcp'], cli: ['otr skill', 'otr skill -mcp'] } },
       { id: 'ai', title: 'Your AI, or none at all', text: 'Anthropic, OpenAI, Gemini, or a model on your network with Ollama. Try it before you save it. Without one, Read compares words itself; with an embedding model, it compares meaning.', shot: 'f-set-ai', alt: 'Settings, AI: provider, model, key with Try it, and the embedding model',
         access: { only: 'Set up by the owner in the app: an agent can use the AI, never change it or read the key. No key? Your assistant over MCP can do the thinking instead.' } },
       { id: 'agents', title: 'Tokens for agents and scripts', text: 'A token reads and orders your articles for the otr command line, scripts and AI agents over MCP. It cannot change accounts, people, the AI or tokens.', shot: 'f-set-tokens', alt: 'Settings, Tokens: a token named laptop and a field to make a new one',
-        access: { only: 'Made by a person in the app. Then: the REST API with a Bearer token, the MCP server at /mcp, and otr login.' } },
+        access: { only: 'Made by a person in the app. Then: the REST API with a Bearer token, the MCP server at /mcp, otr login, and the Claude Code plugin with its skills (Docs › Read in Claude).' } },
       { id: 'people', title: 'Alone, or with people', text: 'Invite people with a link that works once, for a week. Everyone has their own sources, five and memory on the same server.', shot: 'f-set-people', alt: 'Settings, People: the members and a button to make an invite link',
         access: { only: 'People and invites are changed by a person in the app, never by a token.' } },
     ],

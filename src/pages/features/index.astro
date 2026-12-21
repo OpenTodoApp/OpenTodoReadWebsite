@@ -49,7 +49,7 @@ const rows = [['api', 'API'], ['mcp', 'MCP'], ['cli', 'CLI']] as const;
             </div>
             {f.shot
               ? <figure class="feat-shot"><Shot name={f.shot} alt={f.alt!} widths={[640, 960, 1280, 1920]} sizes={f.tall ? '(min-width: 1024px) 420px, 100vw' : '(min-width: 1024px) 680px, 100vw'} /></figure>
-              : <figure class="feat-term"><pre tabindex="0" aria-label={`${f.title} in a terminal`}><code>{f.terminal}</code></pre><figcaption>Output of the command line with sample articles, shortened. In the app, this screen is coming.</figcaption></figure>}
+              : <figure class="feat-term"><pre tabindex="0" aria-label={`${f.title} in a terminal`}><code>{f.terminal}</code></pre><figcaption><a href="/docs/claude/">Install and use</a></figcaption></figure>}
           </article>
         ))}
       </div>
