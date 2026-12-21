@@ -1,6 +1,6 @@
 ---
 title: "OpenTodo Read is in beta"
-summary: Read is now in beta. What it is, the idea behind it, and how it will work with OpenTodo. Not a feed reader with more features, but a way to follow a lot and read a little, well.
+summary: Read is now in beta. What it is, the idea behind it, and how it works with OpenTodo. Not a feed reader with more features, but a way to follow a lot and read a little, well.
 publishedAt: 2026-12-21T16:30:00Z
 author: raffaele
 category: releases
@@ -34,13 +34,13 @@ Read is not an aggregator with an AI summary on top. The AI is optional and your
 
 Read is the third app of the [OpenTodo ecosystem](/ecosystem/), next to [OpenTodo](https://open-todo.app) and [OpenTodoFamily](https://open-todo.app/get/family/). Same look, same way to run (one container on your own server), same promises, open source under the AGPL.
 
-And soon, the two will talk to each other. Some articles are not for now: they are a thing to try, a decision to make, a weekend read. Link your own OpenTodo and you choose:
+And now the two talk to each other. Some articles are not for now: they are a thing to try, a decision to make, a weekend read. Link your own OpenTodo in Settings › OpenTodo and you choose:
 
 - **what goes**: what you put off for later, your five of today, what you keep, or one article with a button;
 - **in what shape**: a task per article, due when it comes back, or one digest a day or a week with a checklist of links;
 - **where it lands**: the project and labels, and whether links open the article in Read or the original.
 
-Done in OpenTodo is read in Read, and read in Read is done in OpenTodo. It is being built now and will be in the app shortly.
+Done in OpenTodo is read in Read, and read in Read is done in OpenTodo. It is all on the API, MCP and `otr opentodo` too.
 
 ## For agents too
 

@@ -68,7 +68,7 @@ export const AUTHORS = {
   raffaele: { name: 'Raffaele Pizzari', url: 'https://pixari.dev' },
 } as const;
 
-/** Read ↔ OpenTodo (OpenTodoRead PR 37). Until it is on the app's main branch the site says "Coming soon". */
-export const OPENTODO_LINK_SHIPPED = false;
+/** Read ↔ OpenTodo (OpenTodoRead PR 37). On the app's main branch since 2026-12-21; false makes the site say "Coming soon". */
+export const OPENTODO_LINK_SHIPPED = true;
 /** The newest post the hero points to. */
 export const BETA_POST = '/blog/read-is-in-beta/';
