@@ -45,7 +45,7 @@ export const ECOSYSTEM = [
     id: 'read',
     name: 'OpenTodo Read',
     what: 'Reading',
-    line: 'Everything you follow, five a day, and a memory for what matters.',
+    line: 'A long-term memory for what you follow, with an AI that reads first.',
     href: '/',
     demo: 'https://demo-read.open-todo.app',
     repo: 'https://github.com/OpenTodoApp/OpenTodoRead',

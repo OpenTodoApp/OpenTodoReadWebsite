@@ -18,12 +18,6 @@ const vs = [
   { old: 'Open it to find out', icon: 'inbox', title: 'Decide before you open', text: 'Later, skip or keep straight from the list, with a key or a swipe. Later comes back when you said.' },
   { old: 'Read, then gone', icon: 'library', title: 'A memory that orders itself', text: 'Keep an article and its full text stays for good, with your highlights and notes, in the right category, found again by search, followed up when something new arrives.' },
 ] as const;
-const ideas = [
-  { n: '01', title: 'Fewer, chosen well.', text: 'Five a day, picked from everything that came in. The rest is still there when you want it, never as a debt.' },
-  { n: '02', title: 'A day that ends.', text: 'When the five are done, Read asks: done, or keep going? Stopping is not falling behind.' },
-  { n: '03', title: 'You correct, it chooses.', text: 'You do not scroll and pick. A thumb, a weight, a rule of yours: Read learns what you want more or less of.' },
-  { n: '04', title: 'What matters stays.', text: 'Reading is for remembering. Keep the full text with your highlights and notes, and find it again years later.' },
-] as const;
 const sends = [
   { title: 'What goes', text: 'What you put off for later, your five of today, what you keep, or one article with a button.' },
   { title: 'In what shape', text: 'A task per article, due when it comes back, or one digest a day or a week with a checklist of links.' },
@@ -36,13 +30,26 @@ const promises = [
   { icon: 'rss', title: 'Your sources: OPML in and out' },
   { icon: 'git-branch', title: 'Open source, AGPL-3.0' },
 ] as const;
+// The opening: Read is a long-term memory, with an AI that reads first (pixari chose A, 2026-12-21).
+const hero = {
+  h1: 'Read less. <span class="accent">Remember more.</span>',
+  lede: 'Read is a long-term memory for what you follow. It fetches your sources, lets an AI of your choice pick the few articles worth your time and say why, and keeps what matters for good: the full text, your highlights and notes, ordered by itself and ready to answer “what do I know about…?” Open source, on your own server, like OpenTodo.',
+  ideaTitle: 'Reading is for remembering.',
+  ideaLede: 'A feed reader shows you what is new, then forgets it. Read is built to add up: what you keep becomes a memory that grows with you, and an AI works on it with you, never instead of you.',
+  ideas: [
+    { n: '01', title: 'The AI reads first.', text: 'Your AI with your key, or your own assistant over MCP, goes through what came in and picks a few, each with its reason.' },
+    { n: '02', title: 'You correct, it learns.', text: 'A thumb, a weight, a rule, a sentence about what matters to you. You never scroll and pick.' },
+    { n: '03', title: 'Keep, and it stays.', text: 'The full text, for good, with your highlights and notes, placed beside what you kept before.' },
+    { n: '04', title: 'Ask what you know.', text: 'Search it, browse it, or ask it what you already know about a subject, and hear when something new follows it up.' },
+  ],
+};
 ---
-<Base title="OpenTodo Read: everything you follow, down to five" bareTitle description="OpenTodo Read fetches everything you follow, picks five articles a day and keeps what matters for good. Free and open source, on your own server, from the makers of OpenTodo.">
+<Base title="OpenTodo Read: read less, remember more" bareTitle description="OpenTodo Read is a long-term memory for what you follow: an AI of your choice picks the few articles worth your time, and what you keep stays for good, with your highlights and notes. Free and open source, on your own server, from the makers of OpenTodo.">
   <section class="lp-hero" aria-labelledby="hero-title">
     <div class="wrap lp-hero-text">
       <a class="eco-pill" href="/ecosystem/"><Mark app="opentodo" size={18} /><span>An app of the <strong>OpenTodo</strong> ecosystem</span><Icon name="arrow-right" size={14} /></a>
-      <h1 id="hero-title">Everything you follow, <span class="accent">down to five.</span></h1>
-      <p class="lp-lede">Read is not another feed reader. It reads hundreds of sources for you, chooses five articles a day and says why, then keeps what matters in a memory that orders itself. Open source, on your own server, like OpenTodo.</p>
+      <h1 id="hero-title" set:html={hero.h1} />
+      <p class="lp-lede">{hero.lede}</p>
       <div class="cta-row lp-ctas">
         <a class="btn btn-primary btn-large" href={SITE.demo}>Try the demo <Icon name="arrow-right" size={18} /></a>
         <a class="btn btn-secondary btn-large" href="/run/">Run it yourself</a>
@@ -70,10 +77,10 @@ const promises = [
   <section class="lp-idea" id="idea" aria-labelledby="idea-title">
     <div class="wrap">
       <p class="lp-kicker">The idea</p>
-      <h2 id="idea-title">More to read is not more to know.</h2>
-      <p class="lp-idea-lede">Read started from a feeling everyone who follows too much knows: you open a reader with two hundred sources, feel buried, read whatever comes first, and keep nothing. Read is built the other way round.</p>
+      <h2 id="idea-title">{hero.ideaTitle}</h2>
+      <p class="lp-idea-lede">{hero.ideaLede}</p>
       <ol class="lp-ideas">
-        {ideas.map((i) => <li><span class="lp-idea-n" aria-hidden="true">{i.n}</span><h3>{i.title}</h3><p>{i.text}</p></li>)}
+        {hero.ideas.map((i) => <li><span class="lp-idea-n" aria-hidden="true">{i.n}</span><h3>{i.title}</h3><p>{i.text}</p></li>)}
       </ol>
       <p class="lp-idea-foot">Your rules, your server, your AI or none at all. And everything the app does, an agent can do too.</p>
     </div>
@@ -82,7 +89,7 @@ const promises = [
   <section class="lp-sec" id="five" aria-labelledby="day-title">
     <div class="wrap">
       <h2 id="day-title">Not another feed reader.</h2>
-      <p class="lp-intro">Two hundred sources is a container you can never empty. Read turns it into a short list that ends, and a memory that lasts.</p>
+      <p class="lp-intro">However many sources you follow, Read turns them into a short list that ends, and a memory that lasts.</p>
       <div class="vs">
         <div class="vs-row vs-head" aria-hidden="true"><div>A feed reader</div><div>OpenTodo Read</div></div>
         {vs.map((v) => (
@@ -106,7 +113,7 @@ const promises = [
           <dd>Move a signal up, down or off. A thumb on a pick teaches it which sources you want more or less of.</dd>
           <dt>Or tell it in a sentence</dt>
           <dd>With an AI you choose, write what matters to you and what to leave out; it reads that each morning.</dd>
-          <dt>Two hundred sources, cared for</dt>
+          <dt>Sources, cared for</dt>
           <dd>See which sources are broken, gone quiet, or never opened, change many at once, and preview a source before you follow it.</dd>
         </dl>
       </div>

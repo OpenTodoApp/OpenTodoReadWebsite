@@ -52,10 +52,12 @@ One a day, the newest 7 kept, in /data/backups on the server.
 $ opentodoread restore read-20261221-195620.tar.gz`,
         more: { href: 'https://github.com/OpenTodoApp/OpenTodoRead/blob/main/docs/backups.md', label: 'How backups work' },
         access: { api: ['GET /api/v1/backups', 'POST /api/v1/backups'], mcp: ['list_backups', 'make_backup'], cli: ['otr backups', 'otr backup'] } },
+      { id: 'statistics', title: 'What your reading adds up to', text: 'Every article of the period as a dot: arrived, opened, kept. When you read, which sources you open and which you never do, how your memory grows, what the AI costs. A few insights on top, found by plain rules, not by an AI. Only numbers are kept, never what you searched or asked.', shot: 'f-stats', alt: 'Statistics: 33 arrived, 17 opened, 7 kept, a dot for every article, an insight about when you read, and when you read by hour and day',
+        access: { api: ['GET /api/v1/stats', 'PUT /api/v1/stats/prices'], mcp: ['reading_stats', 'set_ai_prices'], cli: ['otr stats', 'otr stats -prices MODEL=IN:OUT'] } },
     ],
   },
   {
-    id: 'follow', title: 'Follow', line: 'Two hundred sources, cared for.',
+    id: 'follow', title: 'Follow', line: 'A few sources or hundreds, cared for.',
     features: [
       { id: 'sources', title: 'Sources, with care', text: 'How much each source writes and how much of it you read. Which are broken, gone quiet, never opened, or loved. Change many at once.', shot: 'f-sources', alt: 'The sources page: four tiles for broken, never read, gone quiet and loved, then the list of sources',
         access: { api: ['GET /api/v1/sources', 'POST /api/v1/sources/bulk'], mcp: ['list_sources', 'source_care', 'change_sources'], cli: ['otr sources', 'otr sources -care GROUP'] } },
@@ -86,6 +88,16 @@ $ opentodoread restore read-20261221-195620.tar.gz`,
         access: { mcp: ['skills/opentodo-read-mcp'], cli: ['otr skill', 'otr skill -mcp'] } },
       { id: 'ai', title: 'Your AI, or none at all', text: 'Anthropic, OpenAI, Gemini, or a model on your network with Ollama. Try it before you save it. Without one, Read compares words itself; with an embedding model, it compares meaning.', shot: 'f-set-ai', alt: 'Settings, AI: provider, model, key with Try it, and the analysis of new articles',
         access: { only: 'Set up by you in the app: an agent can use the AI, never change it or read the key. No key? Your assistant over MCP can do the thinking instead.' } },
+      { id: 'health', title: 'A server you can watch', text: 'For whoever runs it: /readyz for an uptime monitor, /metrics for Prometheus with a token of its own, traces to your OpenTelemetry collector, a request log, and ready-made alerts and a Grafana dashboard. No metric or log line names an article, a search or a person.',
+        terminal: `$ otr health
+ready: version 0.2.0, up 26h3m0s, 96.4 MB of memory
+requests: 4210, 0 failed; half within 6 ms, 95% within 71 ms
+database: 412.0 MB (log 4.1 MB), 51230 articles, 256 kept
+sources: 183, 1 failing, 0 due
+  k3n…  Old Blog: the server answered 404 (12 times)
+search, articles: 51230 in 88412 vectors, 33.6 MB`,
+        more: { href: 'https://github.com/OpenTodoApp/OpenTodoRead/blob/main/docs/observability.md', label: 'Watching the server' },
+        access: { api: ['GET /api/v1/health'], mcp: ['server_health'], cli: ['otr health'] } },
       { id: 'agents', title: 'Tokens for agents and scripts', text: 'A token reads and orders your articles for the otr command line, scripts and AI agents over MCP. It cannot change your account, the AI or tokens.', shot: 'f-set-tokens', alt: 'Settings, Tokens: a token named laptop and a field to make a new one',
         access: { only: 'Made by a person in the app. Then: the REST API with a Bearer token, the MCP server at /mcp, otr login, and the Claude Code plugin with its skills (Docs › Read in Claude).' } },
     ],
