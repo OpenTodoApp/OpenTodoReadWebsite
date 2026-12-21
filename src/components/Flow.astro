@@ -28,7 +28,7 @@ const five = [
 ---
 <div class="flow" role="img" aria-label="Hundreds of articles from your sources flow in; Read chooses five for today, each with its reason; what matters is kept in your memory with your highlights.">
   <div class="flow-col flow-in" aria-hidden="true">
-    <p class="flow-head"><Icon name="rss" size={14} />In: 200 sources</p>
+    <p class="flow-head"><Icon name="rss" size={14} />In: what you follow</p>
     <div class="flow-stream">
       <ul class="flow-track">
         {[...stream, ...stream].map(([c, s, t]) => <li><i style={`--c:${c}`}></i><span class="flow-src">{s}</span><span class="flow-t">{t}</span></li>)}
