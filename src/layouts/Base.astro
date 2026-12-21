@@ -45,6 +45,7 @@ const graph = {
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="preload" href="/fonts/InterVariable-latin.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="sitemap" href="/sitemap-index.xml" />
+    <link rel="alternate" type="application/rss+xml" title="OpenTodo Read blog" href="/blog/feed.xml" />
     <!-- Analytics (Umami, self-hosted, no cookies): this website only; the app never loads analytics. -->
     <script is:inline defer src={SITE.analytics.src} data-website-id={SITE.analytics.websiteId} data-exclude-hash="true"></script>
     <script type="application/ld+json" set:html={JSON.stringify(graph).replace(/</g, '\\u003c')} />

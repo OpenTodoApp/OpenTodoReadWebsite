@@ -1,0 +1,39 @@
+---
+// One post.
+import { render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import { SITE } from '../../lib/site';
+import { CATEGORY_LABELS, authorOf, formatDate, isoDate, publishedPosts, readingMinutes, type Post } from '../../lib/blog';
+
+export async function getStaticPaths() {
+  return (await publishedPosts()).map((post) => ({ params: { slug: post.id }, props: { post } }));
+}
+const { post } = Astro.props as { post: Post };
+const d = post.data;
+const { Content } = await render(post);
+const author = authorOf(post);
+const ld = { '@context': 'https://schema.org', '@type': 'BlogPosting', headline: d.title, description: d.summary, datePublished: isoDate(d.publishedAt), author: { '@type': 'Person', name: author.name, url: author.url }, mainEntityOfPage: `${SITE.url}/blog/${post.id}/` };
+---
+<Base title={d.title} description={d.summary}>
+  <link slot="head" rel="alternate" type="application/rss+xml" title="OpenTodo Read blog" href="/blog/feed.xml" />
+  <script slot="head" type="application/ld+json" set:html={JSON.stringify(ld).replace(/</g, '\\u003c')} />
+  <article>
+    <header class="post-head">
+      <div class="wrap">
+        <p class="post-byline">
+          <a href="/blog/">{CATEGORY_LABELS[d.category]}</a>
+          <time datetime={isoDate(d.publishedAt)}>{formatDate(d.publishedAt)}</time>
+          <span>{readingMinutes(post.body)} min read</span>
+        </p>
+        <h1>{d.title}</h1>
+        <p class="lede">{d.summary}</p>
+      </div>
+    </header>
+    <div class="post-body">
+      <div class="wrap">
+        <div class="prose post-prose"><Content /></div>
+        <footer class="post-author"><p>Written by <a href={author.url}>{author.name}</a>.</p><p><a href="/blog/">All posts</a> · <a href="/blog/feed.xml">RSS</a></p></footer>
+      </div>
+    </div>
+  </article>
+</Base>

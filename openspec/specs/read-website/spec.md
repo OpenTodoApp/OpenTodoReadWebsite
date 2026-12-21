@@ -24,11 +24,25 @@ The home page SHALL show what makes Read different from a feed reader before any
 - **THEN** the stream of articles stands still and the five are shown at once
 
 ### Requirement: Pages of the site
-The site SHALL have a home page (`/`), Run it (`/run/`), For agents (`/agents/`), Ecosystem (`/ecosystem/`) and a 404 page. The header SHALL link them and Try the demo (`https://demo-read.open-todo.app`), the only primary button in it. Below 768 px the links SHALL sit in a menu that opens without JavaScript.
+The site SHALL have a home page (`/`), Run it (`/run/`), For agents (`/agents/`), Blog (`/blog/`), Ecosystem (`/ecosystem/`), Support (`/support/`) and a 404 page. The header SHALL link them and Try the demo (`https://demo-read.open-todo.app`), the only primary button in it. Below 768 px the links SHALL sit in a menu that opens without JavaScript.
 
 #### Scenario: The menu without JavaScript
 - **WHEN** a visitor at 360 px with JavaScript off opens the menu
 - **THEN** the links to every page are shown
+
+### Requirement: Blog
+The site SHALL have a blog like OpenTodo's website: one folder per post in `src/content/blog/<slug>/index.md`, a list at `/blog/` (newest first, drafts and future posts hidden) and an RSS feed at `/blog/feed.xml`, linked from every page.
+
+#### Scenario: A new post
+- **WHEN** a post is merged with `publishedAt` no later than the build day
+- **THEN** it is listed on `/blog/`, has its own page and is in the feed
+
+### Requirement: Support
+The site SHALL have a Support page and, in the footer of every page, the ecosystem's community links (Buy me a coffee, GitHub Sponsors, Merch, Discord, X, RSS), drawn by the site with nothing loaded from those services. Support goes to the whole OpenTodo ecosystem; the maintainer's promises and costs SHALL be linked on OpenTodo's support page, not restated.
+
+#### Scenario: Help without money
+- **WHEN** a visitor reads the Support page
+- **THEN** it shows ways to help besides money: a star, telling a friend, reporting a bug, a pull request, Discord
 
 ### Requirement: Honest about the app
 Every statement about what Read does SHALL match the app's main branch (its README, docs and code). Work not built yet SHALL say "Planned". Screenshots SHALL be taken from the running app with sample feeds, in light and dark, and the page SHALL show the one that matches the visitor's colour scheme.

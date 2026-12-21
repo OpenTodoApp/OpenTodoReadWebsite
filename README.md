@@ -42,6 +42,11 @@ GitHub Actions runs them, OpenSpec validation and a build of the image on every 
   the one that matches the visitor's colour scheme, as AVIF and WebP.
 - `scripts/shots.mjs`: screenshots of this site for a pull request (`shots/`, 390 and 1280 px, light and dark).
   `scripts/og.mjs`: draws `public/og.png`, the link preview.
+- `src/content/blog/<slug>/index.md`: one folder per blog post, images beside it; the folder name is the address. The
+  front matter is in `src/content.config.ts` (title, summary, publishedAt, author, category, draft). A post shows once
+  `publishedAt` is no later than the build day; the feed is `/blog/feed.xml`.
+- `src/pages/support/`: how to help; the buttons (`CoffeeButton`, `SponsorButton`, `DiscordButton`) are drawn by the
+  site, as on OpenTodo's website.
 
 ### New screenshots of the app
 
