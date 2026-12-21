@@ -1,0 +1,19 @@
+---
+// The family bar: one thin line above the header on every page, naming the three apps of the
+// OpenTodo family with their marks, Read marked as the one you are on. The same bar would sit on
+// every family site; it is the first thing that says Read belongs to OpenTodo.
+import Mark from './Mark.astro';
+import Icon from './Icon.astro';
+import { FAMILY } from '../lib/site';
+---
+<nav class="family-bar" aria-label="The OpenTodo family">
+  <div class="wrap family-bar-inner">
+    <span class="family-bar-label">The OpenTodo family</span>
+    <ul>
+      {FAMILY.map((a) => (
+        <li><a href={a.href} aria-current={a.id === 'read' ? 'page' : undefined}><Mark app={a.id} size={15} /><span>{a.id === 'opentodo' ? 'OpenTodo' : a.id === 'family' ? 'Family' : 'Read'}</span></a></li>
+      ))}
+    </ul>
+    <a class="family-bar-more" href="/family/">How they fit <Icon name="arrow-right" size={14} /></a>
+  </div>
+</nav>

@@ -1,0 +1,37 @@
+import { test, expect } from '@playwright/test';
+import AxeBuilder from '@axe-core/playwright';
+
+// Every page, at 360 and 1280 px, in light and dark: no serious or critical axe violation (WCAG 2.2 AA),
+// no horizontal scroll, no error in the console (which includes anything the CSP refuses).
+const pages = ['/', '/run/', '/agents/', '/family/', '/404.html'];
+for (const scheme of ['light', 'dark'] as const) {
+  for (const width of [360, 1280]) {
+    test.describe(`${scheme} ${width}px`, () => {
+      test.use({ colorScheme: scheme, viewport: { width, height: 800 } });
+      for (const path of pages) {
+        test(path, async ({ page }) => {
+          const errors: string[] = [];
+          page.on('console', (m) => m.type() === 'error' && errors.push(m.text()));
+          page.on('pageerror', (e) => errors.push(e.message));
+          await page.goto(path);
+          await page.emulateMedia({ reducedMotion: 'reduce' });
+          const axe = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21aa', 'wcag22aa']).analyze();
+          const bad = axe.violations.filter((v) => v.impact === 'serious' || v.impact === 'critical');
+          expect(bad.map((v) => `${v.id}: ${v.nodes.map((n) => n.target.join(' ')).join(', ')}`)).toEqual([]);
+          const scroll = await page.evaluate(() => document.documentElement.scrollWidth - innerWidth);
+          expect(scroll, 'horizontal scroll').toBeLessThanOrEqual(0);
+          expect(errors).toEqual([]);
+        });
+      }
+    });
+  }
+}
+
+test('the menu opens without JavaScript', async ({ browser }) => {
+  const ctx = await browser.newContext({ javaScriptEnabled: false, viewport: { width: 360, height: 800 } });
+  const page = await ctx.newPage();
+  await page.goto('/');
+  await page.locator('.nav-menu summary').click();
+  await expect(page.locator('.menu-panel a', { hasText: 'Run it' })).toBeVisible();
+  await ctx.close();
+});

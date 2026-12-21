@@ -1,0 +1,49 @@
+---
+// For agents: tokens, the REST API, the MCP server and the otr CLI. Facts from the app's README.md
+// and its MCP tool list (internal/server/mcp.go).
+import Base from '../../layouts/Base.astro';
+import Icon from '../../components/Icon.astro';
+import { SITE } from '../../lib/site';
+const tools = [
+  ['Your five', 'get_today, pick_today, today_candidates, correct_pick, how_five_are_chosen, weigh_signals, set_pick_prompt'],
+  ['Reading', 'list_articles, read_article, mark_read, read_later, save_articles, similar_articles, label_articles'],
+  ['Memory', 'keep_articles, search_memory, read_kept, list_categories, place_kept, order_memory, related_kept, memory_echoes'],
+  ['Sources and order', 'list_sources, source_care, preview_source, change_sources, add_rule, watch, watcher_news, list_entities'],
+];
+---
+<Base title="Read and your agents" description="Everything OpenTodo Read does is also in its REST API, its MCP server and the otr command line, with a token that reads and orders your articles.">
+  <div class="page-head">
+    <div class="wrap narrow">
+      <p class="kicker">For agents</p>
+      <h1>Everything the app does, an agent can do.</h1>
+      <p class="lede">The same rule as OpenTodo: every feature of Read is in the API, the MCP server and the command line. Ask Claude for your five, keep what it found, search your memory from the terminal.</p>
+    </div>
+  </div>
+  <div class="wrap narrow prose">
+    <h2><Icon name="key-round" size={20} /> A token</h2>
+    <p>Make one in <strong>Settings → Tokens</strong>. It reads and orders your articles: sources, articles, marking, saving, rules, questions, your five, the memory. It cannot change accounts, people, the AI or tokens.</p>
+
+    <h2><Icon name="bot" size={20} /> MCP</h2>
+    <p>The server speaks MCP at <code>/mcp</code> (Streamable HTTP), with the token in the header. With Claude Code:</p>
+    <pre tabindex="0"><code>claude mcp add --transport http opentodoread https://your-server/mcp \
+  --header "Authorization: Bearer otr_…"</code></pre>
+    <dl class="tool-list">
+      {tools.map(([g, t]) => <><dt>{g}</dt><dd>{t.split(', ').map((x) => <code>{x}</code>)}</dd></>)}
+    </dl>
+
+    <h2><Icon name="terminal" size={20} /> The command line</h2>
+    <pre tabindex="0"><code>go install github.com/OpenTodoApp/OpenTodoRead/cmd/otr@latest
+otr login https://your-server otr_…
+otr today                    # your five
+otr read 42                  # read one
+otr keep 42 -category Technology/Databases
+otr memory sqlite            # search what you kept
+otr ask "what was said about SQLite?"</code></pre>
+    <p><code>otr help</code> lists the rest: sources and their care, rules, watchers, echoes, the five’s signals.</p>
+
+    <h2><Icon name="link-2" size={20} /> REST</h2>
+    <p>The app’s own API, under <code>/api/v1/</code>, with <code>Authorization: Bearer otr_…</code>.</p>
+
+    <p><a class="link-arrow" href={SITE.repo}>The source, with the full list <Icon name="arrow-right" size={16} /></a></p>
+  </div>
+</Base>
