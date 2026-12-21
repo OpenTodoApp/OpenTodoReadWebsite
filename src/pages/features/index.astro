@@ -1,0 +1,67 @@
+---
+// /features/: every feature of Read on the app's main branch, grouped, each with a real screen and
+// how to reach it from the REST API, MCP and the otr command line (src/lib/features.ts).
+import Base from '../../layouts/Base.astro';
+import Icon from '../../components/Icon.astro';
+import Shot from '../../components/Shot.astro';
+import { GROUPS } from '../../lib/features';
+import { SITE } from '../../lib/site';
+const count = GROUPS.reduce((n, g) => n + g.features.length, 0);
+const rows = [['api', 'API'], ['mcp', 'MCP'], ['cli', 'CLI']] as const;
+---
+<Base title="Features of OpenTodo Read" description={`Everything OpenTodo Read does, ${count} features with a real screen each, and how to reach each one from the REST API, the MCP server and the otr command line.`}>
+  <div class="page-head feat-head">
+    <div class="wrap">
+      <p class="kicker">Features</p>
+      <h1>Everything Read does.</h1>
+      <p class="lede">Every screen below is the real app. And every feature is also in the REST API, the MCP server and the <code>otr</code> command line, so an agent or a script can do what you do.</p>
+      <ul class="feat-promise" aria-label="Every feature, three more ways">
+        <li><Icon name="link-2" size={18} /><span><strong>REST API</strong> with a token</span></li>
+        <li><Icon name="bot" size={18} /><span><strong>MCP</strong> at <code>/mcp</code></span></li>
+        <li><Icon name="terminal" size={18} /><span><strong>CLI</strong>: <code>otr</code></span></li>
+      </ul>
+      <nav class="feat-jump" aria-label="Groups of features">
+        {GROUPS.map((g) => <a href={`#${g.id}`}>{g.title} <span>{g.features.length}</span></a>)}
+      </nav>
+    </div>
+  </div>
+
+  {GROUPS.map((g, gi) => (
+    <section class:list={['feat-group', { 'lp-band': gi % 2 === 1 }]} id={g.id} aria-labelledby={`${g.id}-title`}>
+      <div class="wrap">
+        <header class="feat-group-head">
+          <h2 id={`${g.id}-title`}>{g.title}</h2>
+          <p>{g.line}</p>
+        </header>
+        {g.features.map((f, i) => (
+          <article class:list={['feat', { 'feat-flip': i % 2 === 1, 'feat-tall': f.tall }]} id={f.id} aria-labelledby={`${f.id}-title`}>
+            <div class="feat-text">
+              <h3 id={`${f.id}-title`}><a href={`#${f.id}`}>{f.title}</a></h3>
+              <p>{f.text}</p>
+              {f.access.only
+                ? <p class="feat-only"><Icon name="lock" size={16} /><span>{f.access.only}</span></p>
+                : <dl class="feat-access">
+                    {rows.map(([k, label]) => f.access[k] && (
+                      <div><dt>{label}</dt><dd>{f.access[k]!.map((x) => <code>{x}</code>)}</dd></div>
+                    ))}
+                  </dl>}
+            </div>
+            <figure class="feat-shot">
+              <Shot name={f.shot} alt={f.alt} widths={[640, 960, 1280, 1920]} sizes={f.tall ? '(min-width: 1024px) 420px, 100vw' : '(min-width: 1024px) 680px, 100vw'} />
+            </figure>
+          </article>
+        ))}
+      </div>
+    </section>
+  ))}
+
+  <section class="lp-end" aria-labelledby="end-title">
+    <div class="wrap">
+      <h2 id="end-title">See it with your own sources.</h2>
+      <div class="cta-row center lp-ctas">
+        <a class="btn btn-primary btn-large" href={SITE.demo}>Try the demo <Icon name="arrow-right" size={18} /></a>
+        <a class="btn btn-secondary btn-large" href="/agents/">Read and your agents</a>
+      </div>
+    </div>
+  </section>
+</Base>
