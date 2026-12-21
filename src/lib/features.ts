@@ -35,21 +35,8 @@ export const GROUPS: Group[] = [
         access: { api: ['POST /api/v1/memory', 'GET /api/v1/memory'], mcp: ['keep_articles', 'search_memory', 'read_kept', 'list_categories'], cli: ['otr keep ID', 'otr memory WORDS', 'otr kept ID', 'otr categories'] } },
       { id: 'marks', title: 'Highlights and notes', text: 'Select a passage to highlight it, add a note to it or to the whole article. They stay with the text and are searched with it.', shot: 'memory-1280', alt: 'A kept article with a highlighted passage and a note beside it',
         access: { api: ['POST /api/v1/memory/{id}/marks', 'PATCH /api/v1/marks/{id}'], mcp: ['read_kept'], cli: ['otr kept ID'] } },
-      { id: 'know', title: 'What do I know about…?', text: 'Ask your memory about a subject: what you kept on it and when, your own highlights and notes first, and what is new about it since. With an AI, also a short answer in your words.',
-        terminal: `$ otr know "full text"
-About "full text" you kept 2, with 2 highlights and 1 notes,
-from 21 Dec 2026 to 21 Dec 2026.
-
-Your words:
-  “A year of keeping full text taught me what actually
-   comes back.” (What I learned keeping every article for a year)
-    Try it for the reading list of the side project.
-  “FTS5 covers more than most apps need.”
-   (Full-text search without a search server)
-
-Kept:
-  6  Technology/Software   Field Notes      What I learned keeping…
-  3  Technology/Databases  Database Weekly  Full-text search without…`,
+      { id: 'know', title: 'What do I know about…?', text: 'Ask your memory about a subject: what you kept on it and when, your own highlights and notes first, and what is new about it since. With an AI, also a short answer from what you kept. Inside an article, Read tells you what you already know about it.',
+        shot: 'f-know', alt: 'What do I know about full text: the highlights and notes first, then what was kept and what is new about it',
         access: { api: ['POST /api/v1/memory/ask', 'GET /api/v1/items/{id}/known'], mcp: ['what_do_i_know', 'known_of_article'], cli: ['otr know SUBJECT', 'otr know -ai SUBJECT'] } },
       { id: 'order', title: 'It orders itself', text: 'What you keep goes beside what is closest to it, by your rules or by the AI. Read links kept things to each other, and tells you when a new article follows one up.', shot: 'f-memory', alt: 'Kept articles placed in categories such as Technology, Databases',
         access: { api: ['POST /api/v1/memory/order', 'GET /api/v1/memory/echoes', 'GET /api/v1/memory/{id}/related'], mcp: ['order_memory', 'memory_echoes', 'related_kept', 'place_kept'], cli: ['otr order', 'otr echoes', 'otr place ID'] } },
