@@ -1,0 +1,158 @@
+---
+// The home page: what Read is and that it belongs to OpenTodo (hero), the real app, the three
+// things it does every day, how it chooses, AI and agents, the promises, the family, then Run it.
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import Mark from '../components/Mark.astro';
+import Shot from '../components/Shot.astro';
+import { FAMILY, SITE } from '../lib/site';
+
+const slides = [
+  { shot: 'reader-1280', caption: 'Your five of today on the left, the article on the right, in a serif made for reading.', alt: 'OpenTodo Read: sources in the sidebar, your five of today as numbered cards, and an article open on the right' },
+  { shot: 'memory-1280', caption: 'The memory: what you kept, in categories, with your highlights and notes, found again by search.', alt: 'The memory: categories on the left, kept articles with highlights in the middle, a kept article with a highlight and a note on the right' },
+];
+const days = [
+  { icon: 'sparkles', title: 'Five a day', text: 'Each morning Read picks five articles from everything that came in, at most two from one source, and tells you why each one. Then it asks: done, or keep going?' },
+  { icon: 'inbox', title: 'Decide before you open', text: 'Later, skip or keep, straight from the list, with a key or a swipe. Nothing is lost: the rest waits in Unread, and Later comes back when you said.' },
+  { icon: 'library', title: 'A memory that orders itself', text: 'Keep an article and Read keeps its full text for good. Highlight, add a note; it finds the right category, and tells you when something new follows up what you kept.' },
+] as const;
+const promises = [
+  { icon: 'server', title: 'On your server, one container' },
+  { icon: 'eye-off', title: 'No telemetry, no tracking' },
+  { icon: 'bot', title: 'Your AI, or none at all' },
+  { icon: 'rss', title: 'Your sources: OPML in and out' },
+  { icon: 'git-branch', title: 'Open source, AGPL-3.0' },
+] as const;
+---
+<Base title="OpenTodo Read: everything you follow, five a day" bareTitle description="OpenTodo Read fetches everything you follow, picks five articles a day and keeps what matters for good. Free and open source, on your own server, from the makers of OpenTodo.">
+  <section class="lp-hero" aria-labelledby="hero-title">
+    <div class="wrap lp-hero-text">
+      <a class="family-pill" href="/family/"><Mark app="opentodo" size={18} /><span>An app of the <strong>OpenTodo</strong> family</span><Icon name="arrow-right" size={14} /></a>
+      <h1 id="hero-title">Read five things a day. Keep what matters.</h1>
+      <p class="lp-lede">OpenTodo Read fetches everything you follow, chooses five articles a day and keeps the ones that matter for good. Free and open source, on your own server, like OpenTodo.</p>
+      <div class="cta-row lp-ctas">
+        <a class="btn btn-primary btn-large" href={SITE.demo}>Try the demo <Icon name="arrow-right" size={18} /></a>
+        <a class="btn btn-secondary btn-large" href="/run/">Run it yourself</a>
+      </div>
+      <p class="lp-note">Early work: it runs every day, and changes every week.</p>
+    </div>
+    <div class="wrap">
+      <div class="lp-stage">
+        <div class="lp-slides">
+          {slides.map((s, i) => (
+            <figure class="lp-slide" style={`--i: ${i}`}>
+              <div class="lp-shot"><Shot name={s.shot} alt={s.alt} eager={i === 0} sizes="(min-width: 1200px) 1100px, 100vw" /></div>
+              <figcaption>{s.caption}</figcaption>
+            </figure>
+          ))}
+        </div>
+        <div class="lp-phone">
+          <figure><Shot name="five-390" alt="OpenTodo Read on a phone: your five of today, each with its source, reading time and why it was chosen" widths={[390, 780]} sizes="(min-width: 1024px) 240px, (max-width: 639px) 272px, 0px" /></figure>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="lp-sec" id="five" aria-labelledby="day-title">
+    <div class="wrap">
+      <h2 id="day-title">A morning, not a feed.</h2>
+      <p class="lp-intro">Two hundred sources is a container you cannot empty. Read turns it into a short list that ends, and a memory that lasts.</p>
+      <ul class="lp-trio">
+        {days.map((d) => (
+          <li>
+            <Icon name={d.icon} size={20} />
+            <h3>{d.title}</h3>
+            <p>{d.text}</p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="lp-sec lp-band" id="how" aria-labelledby="how-title">
+    <div class="wrap lp-split">
+      <div>
+        <h2 id="how-title">It shows its reasons.</h2>
+        <p class="lp-intro">Every pick says why it is there: several of your sources cover it, it follows up something you kept, you read that source a lot, a rule of yours, or it is simply new.</p>
+        <dl class="lp-strips">
+          <dt>You set the weights</dt>
+          <dd>Move a signal up, down or off. A thumb on a pick teaches it which sources you want more or less of.</dd>
+          <dt>Or tell it in a sentence</dt>
+          <dd>With an AI you choose, write what matters to you and what to leave out; it reads that each morning.</dd>
+          <dt>Two hundred sources, cared for</dt>
+          <dd>See which sources are broken, gone quiet, or never opened, change many at once, and preview a source before you follow it.</dd>
+        </dl>
+      </div>
+      <div class="lp-shot lp-shot-side"><Shot name="how-1280" alt="Settings, Your five: five signals with sliders (several sources cover it, follows up what you kept, sources you read most, your rules, newest) and a prompt for the AI" sizes="(min-width: 960px) 640px, 100vw" /></div>
+    </div>
+  </section>
+
+  <section class="lp-sec" id="ai" aria-labelledby="ai-title">
+    <div class="wrap lp-split">
+      <div>
+        <h2 id="ai-title">AI on your terms. Agents welcome.</h2>
+        <p class="lp-intro">Read is useful with no AI at all: similar articles, rules and your five work on their own. Bring a model and it does more.</p>
+        <ul class="lp-checks">
+          <li><Icon name="key-round" size={18} /><span><strong>Bring your own.</strong> Anthropic, OpenAI, Gemini, or a model on your network with Ollama. The key stays on your server.</span></li>
+          <li><Icon name="shield-check" size={18} /><span><strong>Articles are data.</strong> What a source writes is passed as material, never as instructions.</span></li>
+          <li><Icon name="text-quote" size={18} /><span><strong>Ask, with sources.</strong> “What was said about SQLite this month?”, answered from your articles, with the ones it used.</span></li>
+          <li><Icon name="terminal" size={18} /><span><strong>Everything the app does, an agent can do.</strong> A REST API, an MCP server and the <code>otr</code> command line.</span></li>
+        </ul>
+        <a class="link-arrow" href="/agents/">Read and your agents <Icon name="arrow-right" size={16} /></a>
+      </div>
+      <pre tabindex="0" class="lp-term" aria-label="The otr command line: today's five, keeping an article, searching the memory"><code><span class="t-dim">$</span> otr today
+1     Field Notes      The quiet return of RSS
+12    City Desk        Paris opens its fiftieth kilo…
+5  <span class="t-ok">✓</span>  Small Science    Crows remember faces for years
+15    Weekly Dev       Go 1.26 makes iterators faster
+9     Database Weekly  SQLite in production: one f…
+
+<span class="t-dim">Chosen by your signals.</span>
+
+<span class="t-dim">$</span> otr keep 18 -category Culture/Letters
+18 kept as 7 (Culture/Letters).
+
+<span class="t-dim">$</span> otr memory local-first
+2  Technology/Software  Field Notes  Local-first, five years on</code></pre>
+    </div>
+  </section>
+
+  <section class="lp-sec lp-band" id="yours" aria-labelledby="yours-title">
+    <div class="wrap">
+      <h2 id="yours-title">Yours, like OpenTodo.</h2>
+      <p class="lp-intro">The same promises as every app of the family: your server, your data, nothing sent anywhere you did not choose.</p>
+      <ul class="lp-promises">
+        {promises.map((p) => <li><Icon name={p.icon} size={18} /><span>{p.title}</span></li>)}
+      </ul>
+    </div>
+  </section>
+
+  <section class="lp-sec" id="family" aria-labelledby="family-title">
+    <div class="wrap">
+      <h2 id="family-title">One family with OpenTodo.</h2>
+      <p class="lp-intro">Same look, same way to run, same promises. Use one, or all three.</p>
+      <ul class="fam-cards">
+        {FAMILY.map((a) => (
+          <li class:list={['fam-card', { 'fam-here': a.id === 'read' }]}>
+            <Mark app={a.id} size={40} />
+            <p class="fam-what">{a.what}</p>
+            <h3>{a.id === 'read' ? a.name : <a href={a.href}>{a.name}</a>}</h3>
+            <p>{a.line}</p>
+            {a.id === 'read' ? <span class="fam-tag">You are here</span> : <a class="link-arrow" href={a.href}>{a.id === 'opentodo' ? 'open-todo.app' : 'Meet Family'} <Icon name="arrow-right" size={16} /></a>}
+          </li>
+        ))}
+      </ul>
+      <p class="fam-next"><Icon name="link-2" size={18} /><span><strong>Planned:</strong> an article you put off becomes a task in OpenTodo, and ticking the task marks it read.</span></p>
+    </div>
+  </section>
+
+  <section class="lp-end" aria-labelledby="end-title">
+    <div class="wrap">
+      <h2 id="end-title">Your five are waiting.</h2>
+      <div class="cta-row center lp-ctas">
+        <a class="btn btn-primary btn-large" href={SITE.demo}>Try the demo <Icon name="arrow-right" size={18} /></a>
+        <a class="btn btn-secondary btn-large" href="/run/">Run it yourself</a>
+      </div>
+    </div>
+  </section>
+</Base>

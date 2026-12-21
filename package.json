@@ -1,0 +1,32 @@
+{
+  "name": "opentodo-read-website",
+  "private": true,
+  "type": "module",
+  "version": "0.0.0",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "check": "astro check",
+    "check:dist": "node scripts/check-dist.mjs dist",
+    "serve": "node scripts/serve.mjs 4321",
+    "test:browser": "playwright test",
+    "shots": "node scripts/shots.mjs"
+  },
+  "dependencies": {
+    "astro": "7.3.8"
+  },
+  "devDependencies": {
+    "@astrojs/check": "0.9.10",
+    "@astrojs/sitemap": "3.7.4",
+    "@axe-core/playwright": "4.11.0",
+    "@playwright/test": "1.56.1",
+    "@types/node": "22.19.1",
+    "node-html-parser": "7.0.1",
+    "playwright-core": "1.56.1",
+    "sharp": "0.35.5",
+    "typescript": "5.9.3"
+  }
+}

@@ -1,0 +1,49 @@
+# read-website Specification
+
+## Purpose
+The public website of OpenTodo Read at read.open-todo.app: what Read does, how to run it, how agents use it, and that it is an app of the OpenTodo family.
+
+## Requirements
+
+### Requirement: Read is visibly part of the OpenTodo family
+Every page SHALL open with the family bar, above the header: the marks and names of OpenTodo, Family and Read, Read marked as the current one, each linking to its own website, and a link to the family page. The header SHALL name the app "OpenTodo Read". The home page hero SHALL carry a link "An app of the OpenTodo family" with OpenTodo's mark, and a section with the three apps. The site SHALL use OpenTodo's design tokens, its Inter font and its icon set, so it looks like OpenTodo's website.
+
+#### Scenario: A visitor on a phone
+- **WHEN** a visitor opens any page at 360 px wide without JavaScript
+- **THEN** the family bar shows the three apps with their marks in one line, Read marked as current, and each links to its site
+
+#### Scenario: From Read to OpenTodo
+- **WHEN** a visitor wants to know what OpenTodo is
+- **THEN** the family bar, the home page's family section, the family page and the footer each link to open-todo.app
+
+### Requirement: Pages of the site
+The site SHALL have a home page (`/`), Run it (`/run/`), For agents (`/agents/`), The family (`/family/`) and a 404 page. The header SHALL link them and Try the demo (`https://demo-read.open-todo.app`), the only primary button in it. Below 768 px the links SHALL sit in a menu that opens without JavaScript.
+
+#### Scenario: The menu without JavaScript
+- **WHEN** a visitor at 360 px with JavaScript off opens the menu
+- **THEN** the links to every page are shown
+
+### Requirement: Honest about the app
+Every statement about what Read does SHALL match the app's main branch (its README, docs and code). Work not built yet SHALL say "Planned". Screenshots SHALL be taken from the running app with sample feeds, in light and dark, and the page SHALL show the one that matches the visitor's colour scheme.
+
+#### Scenario: The link with OpenTodo
+- **WHEN** a page mentions that an article put off becomes a task in OpenTodo
+- **THEN** it is marked "Planned", because the app does not do it yet
+
+#### Scenario: Dark mode
+- **WHEN** a visitor's system is in dark mode
+- **THEN** the screenshots of the app are the dark ones
+
+### Requirement: Fast, private and accessible
+Pages SHALL be static, load no script, font or image from another origin and carry no analytics or cookies. Every page SHALL have one `<h1>`, a title, a description, a canonical link and a social image, and SHALL pass axe (WCAG 2.2 AA, no serious or critical violation) in light and dark at 360 and 1280 px without horizontal scroll.
+
+#### Scenario: Checks on a pull request
+- **WHEN** a pull request changes the site
+- **THEN** CI builds it, runs `astro check`, `npm run check:dist` and the browser checks, and fails on any of the above
+
+### Requirement: Deployed with Coolify
+The repository SHALL build to one nginx image from its `Dockerfile`, listening on port 80, needing no variables, with the security headers of `nginx.conf`. Coolify SHALL deploy it at https://read.open-todo.app.
+
+#### Scenario: A new deploy
+- **WHEN** a change is merged to main
+- **THEN** Coolify builds the Dockerfile and serves the new pages at read.open-todo.app

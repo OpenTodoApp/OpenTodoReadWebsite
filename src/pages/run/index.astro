@@ -1,0 +1,64 @@
+---
+// Run it: one container, three ways to start it (Docker, Compose, Coolify), the variables, the AI,
+// backups. Facts from the app's README.md and docs/coolify.md.
+import Base from '../../layouts/Base.astro';
+import Icon from '../../components/Icon.astro';
+import { SITE } from '../../lib/site';
+const vars = [
+  ['OTR_PUBLIC_URL', 'http://localhost:8080', 'The address people open. Changes from any other address are refused.'],
+  ['OTR_DATA_DIR', '/data', 'Where the database is.'],
+  ['OTR_ADDR', ':8080', 'Where the server listens.'],
+  ['OTR_SETUP_CODE', 'in the log', 'The code that makes the owner’s account, 12 characters or more. Without it, a new one is in the log at each start.'],
+  ['OTR_ALLOW_PRIVATE', 'false', '`true` lets the server read feeds on its own network, such as a home server’s.'],
+  ['OTR_DEMO', 'false', '`true` on a public demo: a sandbox per visitor, a fixed list of feeds, a pretend AI.'],
+];
+const code = (s: string) => s.replace(/`([^`]+)`/g, '<code>$1</code>');
+---
+<Base title="Run it yourself" description="OpenTodo Read is one container with its database inside: start it with Docker, Docker Compose or Coolify, the same way as OpenTodo.">
+  <div class="page-head">
+    <div class="wrap narrow">
+      <p class="kicker">Run it</p>
+      <h1>One container, on your server.</h1>
+      <p class="lede">Read is a Go server with SQLite and the app inside, like OpenTodo. No other service, no required variable, nothing sent anywhere but the sources and the AI you choose.</p>
+    </div>
+  </div>
+  <div class="wrap narrow prose run">
+    <ol class="run-steps">
+      <li>
+        <h2><Icon name="terminal" size={20} />With Docker</h2>
+        <pre tabindex="0"><code>git clone {SITE.repo}
+cd OpenTodoRead
+docker build -t opentodoread .
+docker run -p 8080:8080 -v read:/data opentodoread</code></pre>
+        <p>Open <code>http://localhost:8080</code>. With Docker Compose, <code>docker compose up -d</code> serves it on <code>http://localhost:8082</code>.</p>
+      </li>
+      <li>
+        <h2><Icon name="server" size={20} />With Coolify</h2>
+        <p>Add a <strong>Public Repository</strong> with <code>{SITE.repo}</code> on <code>main</code>, choose the build pack <strong>Docker Compose</strong> with <code>/coolify.yaml</code>, give it your domain and deploy. The public demo runs this way.</p>
+        <p><a class="link-arrow" href={SITE.coolify}>The Coolify guide, step by step <Icon name="arrow-right" size={16} /></a></p>
+      </li>
+      <li>
+        <h2><Icon name="user-round" size={20} />Make your account</h2>
+        <p>The first time, the log prints a code (<code>code=</code>). Open the address, enter it with your name, email address and a password: that is the owner’s account. Invite others from <strong>Settings → People</strong>; each person has their own sources, five and memory.</p>
+      </li>
+    </ol>
+
+    <h2>Variables</h2>
+    <p>All optional.</p>
+    <div class="table-scroll" tabindex="0" role="region" aria-label="Variables"><table>
+      <thead><tr><th>Variable</th><th>Default</th><th>What it does</th></tr></thead>
+      <tbody>{vars.map(([n, d, t]) => <tr><td><code>{n}</code></td><td><code>{d}</code></td><td set:html={code(t)} /></tr>)}</tbody>
+    </table></div>
+
+    <h2>The AI, if you want one</h2>
+    <p>The owner sets it up in <strong>Settings → AI</strong>: Anthropic, OpenAI, Google Gemini, Ollama, or any server that speaks the OpenAI chat completions protocol. The key stays on your server and is never shown again. Articles go to the provider only when someone asks a question, a summary or a rule, and what they contain is passed as material, never as instructions. Everyone on the server uses the owner’s AI, at most 20 requests a minute each.</p>
+    <p>For Ollama in Docker, the address is usually <code>http://host.docker.internal:11434/v1</code>, not <code>localhost</code>.</p>
+
+    <h2>Back up</h2>
+    <p>Everything is in one SQLite database in the data volume (<code>read</code> above, <code>read-data</code> on Coolify). Stop the container while you copy it.</p>
+
+    <div class="callout">
+      <p><strong>Already run OpenTodo?</strong> Read sits next to it the same way: its own container, its own domain, the same habits. It keeps its own data and does not need an OpenTodo server.</p>
+    </div>
+  </div>
+</Base>

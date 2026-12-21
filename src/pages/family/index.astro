@@ -1,0 +1,54 @@
+---
+// The OpenTodo family: the three apps, what they share, and how they connect.
+import Base from '../../layouts/Base.astro';
+import Icon from '../../components/Icon.astro';
+import Mark from '../../components/Mark.astro';
+import { FAMILY } from '../../lib/site';
+const shared = [
+  { icon: 'layers', title: 'One look', text: 'The same design tokens, type and icons. Read’s colours are OpenTodo’s, so moving between the apps feels like one place.' },
+  { icon: 'server', title: 'One way to run', text: 'A Go server with SQLite and the app inside, one container, deployed with Docker or Coolify. No required variable.' },
+  { icon: 'eye-off', title: 'The same promises', text: 'No telemetry, no third-party calls you did not choose, your data on your server. AGPL-3.0.' },
+  { icon: 'bot', title: 'Open to agents', text: 'An API, an MCP server and a command line on every app, with tokens that cannot touch accounts.' },
+] as const;
+---
+<Base title="The OpenTodo family" description="OpenTodo, OpenTodoFamily and OpenTodo Read: three apps you host yourself, with one look, one way to run and the same promises.">
+  <div class="page-head">
+    <div class="wrap">
+      <p class="kicker">The family</p>
+      <h1>Three apps, one way of working.</h1>
+      <p class="lede">OpenTodo is where it started: tasks you own. Family brings it home. Read is for what you follow. Each stands on its own; together they are one family.</p>
+    </div>
+  </div>
+  <div class="wrap">
+    <ul class="fam-cards">
+      {FAMILY.map((a) => (
+        <li class:list={['fam-card', { 'fam-here': a.id === 'read' }]}>
+          <Mark app={a.id} size={44} />
+          <p class="fam-what">{a.what}</p>
+          <h2>{a.name}</h2>
+          <p>{a.line}</p>
+          <p class="fam-links">
+            {a.id === 'read' ? <span class="fam-tag">This site</span> : <a href={a.href}>Website</a>}
+            <a href={a.demo}>Demo</a>
+            <a href={a.repo}>Source</a>
+          </p>
+        </li>
+      ))}
+    </ul>
+  </div>
+  <section class="lp-sec" aria-labelledby="shared-title">
+    <div class="wrap">
+      <h2 id="shared-title">What they share</h2>
+      <ul class="lp-trio lp-quad">
+        {shared.map((s) => <li><Icon name={s.icon} size={20} /><h3>{s.title}</h3><p>{s.text}</p></li>)}
+      </ul>
+    </div>
+  </section>
+  <section class="lp-sec lp-band" aria-labelledby="connect-title">
+    <div class="wrap">
+      <h2 id="connect-title">How they connect</h2>
+      <p class="lp-intro"><strong>Family</strong> lives in a workspace of your OpenTodo server: it needs OpenTodo 1.18 or later. <strong>Read</strong> keeps its own data and runs without OpenTodo.</p>
+      <p class="fam-next"><Icon name="link-2" size={18} /><span><strong>Planned for Read:</strong> an article you put off becomes a task in OpenTodo, and ticking the task marks the article read.</span></p>
+    </div>
+  </section>
+</Base>
