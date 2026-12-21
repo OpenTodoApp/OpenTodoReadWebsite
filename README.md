@@ -3,7 +3,7 @@
   <br>OpenTodo Read website
 </h1>
 
-<p align="center">The website of <a href="https://github.com/OpenTodoApp/OpenTodoRead">OpenTodo Read</a>, the reader of the <a href="https://open-todo.app">OpenTodo</a> family.<br>
+<p align="center">The website of <a href="https://github.com/OpenTodoApp/OpenTodoRead">OpenTodo Read</a>, the reader of the <a href="https://open-todo.app">OpenTodo</a> ecosystem.<br>
 Live at <a href="https://read.open-todo.app">read.open-todo.app</a>; the demo runs at <a href="https://demo-read.open-todo.app">demo-read.open-todo.app</a>.</p>
 
 It is built with [Astro](https://astro.build) to static files and served by nginx, like
@@ -33,9 +33,9 @@ GitHub Actions runs them, OpenSpec validation and a build of the image on every 
 
 ## Where things are
 
-- `src/lib/site.ts`: every address, and the three apps of the family.
-- `src/components/FamilyBar.astro`: the line above the header that names the family on every page; `Mark.astro`: the
-  family's marks, inline so they follow light and dark.
+- `src/lib/site.ts`: every address, and the three apps of the ecosystem.
+- `src/components/EcosystemBar.astro`: the line above the header that names the ecosystem on every page; `Mark.astro`: the
+  ecosystem's marks, inline so they follow light and dark.
 - `src/styles/tokens.css`: OpenTodo's design tokens, as Read's app carries them. `site.css`: OpenTodo website's styles,
   then Read's own.
 - `src/assets/shots/`: screenshots of the real app, `<name>-light.png` and `<name>-dark.png` (2x). `Shot.astro` shows

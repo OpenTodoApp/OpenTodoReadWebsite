@@ -1,20 +1,20 @@
 # read-website Specification
 
 ## Purpose
-The public website of OpenTodo Read at read.open-todo.app: what Read does, how to run it, how agents use it, and that it is an app of the OpenTodo family.
+The public website of OpenTodo Read at read.open-todo.app: what Read does, how to run it, how agents use it, and that it is an app of the OpenTodo ecosystem.
 
 ## Requirements
 
-### Requirement: Read is visibly part of the OpenTodo family
-Every page SHALL open with the family bar, above the header: the marks and names of OpenTodo, Family and Read, Read marked as the current one, each linking to its own website, and a link to the family page. The header SHALL name the app "OpenTodo Read". The home page hero SHALL carry a link "An app of the OpenTodo family" with OpenTodo's mark, and a section with the three apps. The site SHALL use OpenTodo's design tokens, its Inter font and its icon set, so it looks like OpenTodo's website.
+### Requirement: Read is visibly part of the OpenTodo ecosystem
+Every page SHALL open with the ecosystem bar, above the header: the marks and names of OpenTodo, Family and Read, Read marked as the current one, each linking to its own website, and a link to the family page. The header SHALL name the app "OpenTodo Read". The home page hero SHALL carry a link "An app of the OpenTodo ecosystem" with OpenTodo's mark, and a section with the three apps. The site SHALL use OpenTodo's design tokens, its Inter font and its icon set, so it looks like OpenTodo's website.
 
 #### Scenario: A visitor on a phone
 - **WHEN** a visitor opens any page at 360 px wide without JavaScript
-- **THEN** the family bar shows the three apps with their marks in one line, Read marked as current, and each links to its site
+- **THEN** the ecosystem bar shows the three apps with their marks in one line, Read marked as current, and each links to its site
 
 #### Scenario: From Read to OpenTodo
 - **WHEN** a visitor wants to know what OpenTodo is
-- **THEN** the family bar, the home page's family section, the family page and the footer each link to open-todo.app
+- **THEN** the ecosystem bar, the home page's ecosystem section, the ecosystem page and the footer each link to open-todo.app
 
 ### Requirement: The idea before the screens
 The home page SHALL show what makes Read different from a feed reader before any screenshot: under the hero, one picture of the flow (what you follow streams in, five are chosen each with its reason, what matters is kept in the memory), and a section "Not another feed reader" that sets what a feed reader does against what Read does. The picture SHALL be plain HTML and CSS, stand still for visitors who prefer less motion, and stack vertically below 960 px.
@@ -24,7 +24,7 @@ The home page SHALL show what makes Read different from a feed reader before any
 - **THEN** the stream of articles stands still and the five are shown at once
 
 ### Requirement: Pages of the site
-The site SHALL have a home page (`/`), Run it (`/run/`), For agents (`/agents/`), The family (`/family/`) and a 404 page. The header SHALL link them and Try the demo (`https://demo-read.open-todo.app`), the only primary button in it. Below 768 px the links SHALL sit in a menu that opens without JavaScript.
+The site SHALL have a home page (`/`), Run it (`/run/`), For agents (`/agents/`), Ecosystem (`/ecosystem/`) and a 404 page. The header SHALL link them and Try the demo (`https://demo-read.open-todo.app`), the only primary button in it. Below 768 px the links SHALL sit in a menu that opens without JavaScript.
 
 #### Scenario: The menu without JavaScript
 - **WHEN** a visitor at 360 px with JavaScript off opens the menu

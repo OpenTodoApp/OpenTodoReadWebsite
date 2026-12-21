@@ -1,9 +1,9 @@
 ---
-// The layout every page shares: the family bar, header, footer, skip link, light and dark from
+// The layout every page shares: the ecosystem bar, header, footer, skip link, light and dark from
 // OpenTodo's tokens, and what search engines and link previews read.
 import '../styles/tokens.css';
 import '../styles/site.css';
-import FamilyBar from '../components/FamilyBar.astro';
+import EcosystemBar from '../components/EcosystemBar.astro';
 import SiteHeader from '../components/SiteHeader.astro';
 import SiteFooter from '../components/SiteFooter.astro';
 import { SITE } from '../lib/site';
@@ -51,7 +51,7 @@ const graph = {
   </head>
   <body>
     <a class="skip" href="#main">Skip to content</a>
-    <FamilyBar />
+    <EcosystemBar />
     <SiteHeader />
     <main id="main" tabindex="-1">
       <slot />

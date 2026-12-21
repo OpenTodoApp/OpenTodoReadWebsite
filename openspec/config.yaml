@@ -4,13 +4,13 @@ schema: spec-driven
 # repository. Discoverable facts belong in AGENTS.md and README.md.
 context: |
   This repository is the public website of OpenTodo Read (https://github.com/OpenTodoApp/OpenTodoRead),
-  a self-hosted reader of the OpenTodo family: it fetches what a person follows, picks five
+  a self-hosted reader of the OpenTodo ecosystem: it fetches what a person follows, picks five
   articles a day and keeps what matters in a memory. The site lives at https://read.open-todo.app
   and is deployed with Coolify. It follows OpenTodo's website (OpenTodoApp/OpenTodoWebsite) in
   look, structure and rules; when in doubt, do what that site does.
   Principles every change must respect:
-  - One family: every page says that Read belongs to OpenTodo (the family bar, the marks, the
-    tokens and type of OpenTodo), and links the other apps of the family.
+  - One ecosystem: every page says that Read belongs to OpenTodo (the ecosystem bar, the marks, the
+    tokens and type of OpenTodo), and links the other apps of the ecosystem.
   - Honest: describe only what the app's main branch does; what is planned says "Planned".
     Screenshots are taken from the real app (scripts/shots in the app with sample feeds),
     never drawn.

@@ -1,12 +1,12 @@
 ---
 // The home page: what Read is and that it belongs to OpenTodo (hero), the real app, the three
-// things it does every day, how it chooses, AI and agents, the promises, the family, then Run it.
+// things it does every day, how it chooses, AI and agents, the promises, the ecosystem, then Run it.
 import Base from '../layouts/Base.astro';
 import Icon from '../components/Icon.astro';
 import Mark from '../components/Mark.astro';
 import Shot from '../components/Shot.astro';
 import Flow from '../components/Flow.astro';
-import { FAMILY, SITE } from '../lib/site';
+import { ECOSYSTEM, SITE } from '../lib/site';
 
 const slides = [
   { shot: 'reader-1280', caption: 'Your five of today on the left, the article on the right, in a serif made for reading.', alt: 'OpenTodo Read: sources in the sidebar, your five of today as numbered cards, and an article open on the right' },
@@ -29,7 +29,7 @@ const promises = [
 <Base title="OpenTodo Read: everything you follow, down to five" bareTitle description="OpenTodo Read fetches everything you follow, picks five articles a day and keeps what matters for good. Free and open source, on your own server, from the makers of OpenTodo.">
   <section class="lp-hero" aria-labelledby="hero-title">
     <div class="wrap lp-hero-text">
-      <a class="family-pill" href="/family/"><Mark app="opentodo" size={18} /><span>An app of the <strong>OpenTodo</strong> family</span><Icon name="arrow-right" size={14} /></a>
+      <a class="eco-pill" href="/ecosystem/"><Mark app="opentodo" size={18} /><span>An app of the <strong>OpenTodo</strong> ecosystem</span><Icon name="arrow-right" size={14} /></a>
       <h1 id="hero-title">Everything you follow, <span class="accent">down to five.</span></h1>
       <p class="lp-lede">Read is not another feed reader. It reads hundreds of sources for you, chooses five articles a day and says why, then keeps what matters in a memory that orders itself. Open source, on your own server, like OpenTodo.</p>
       <div class="cta-row lp-ctas">
@@ -123,29 +123,29 @@ const promises = [
   <section class="lp-sec lp-band" id="yours" aria-labelledby="yours-title">
     <div class="wrap">
       <h2 id="yours-title">Yours, like OpenTodo.</h2>
-      <p class="lp-intro">The same promises as every app of the family: your server, your data, nothing sent anywhere you did not choose.</p>
+      <p class="lp-intro">The same promises as every app of the ecosystem: your server, your data, nothing sent anywhere you did not choose.</p>
       <ul class="lp-promises">
         {promises.map((p) => <li><Icon name={p.icon} size={18} /><span>{p.title}</span></li>)}
       </ul>
     </div>
   </section>
 
-  <section class="lp-sec" id="family" aria-labelledby="family-title">
+  <section class="lp-sec" id="ecosystem" aria-labelledby="ecosystem-title">
     <div class="wrap">
-      <h2 id="family-title">One family with OpenTodo.</h2>
+      <h2 id="ecosystem-title">One ecosystem with OpenTodo.</h2>
       <p class="lp-intro">Same look, same way to run, same promises. Use one, or all three.</p>
-      <ul class="fam-cards">
-        {FAMILY.map((a) => (
-          <li class:list={['fam-card', { 'fam-here': a.id === 'read' }]}>
+      <ul class="eco-cards">
+        {ECOSYSTEM.map((a) => (
+          <li class:list={['eco-card', { 'eco-here': a.id === 'read' }]}>
             <Mark app={a.id} size={40} />
-            <p class="fam-what">{a.what}</p>
+            <p class="eco-what">{a.what}</p>
             <h3>{a.id === 'read' ? a.name : <a href={a.href}>{a.name}</a>}</h3>
             <p>{a.line}</p>
-            {a.id === 'read' ? <span class="fam-tag">You are here</span> : <a class="link-arrow" href={a.href}>{a.id === 'opentodo' ? 'open-todo.app' : 'Meet Family'} <Icon name="arrow-right" size={16} /></a>}
+            {a.id === 'read' ? <span class="eco-tag">You are here</span> : <a class="link-arrow" href={a.href}>{a.id === 'opentodo' ? 'open-todo.app' : 'Meet Family'} <Icon name="arrow-right" size={16} /></a>}
           </li>
         ))}
       </ul>
-      <p class="fam-next"><Icon name="link-2" size={18} /><span><strong>Planned:</strong> an article you put off becomes a task in OpenTodo, and ticking the task marks it read.</span></p>
+      <p class="eco-next"><Icon name="link-2" size={18} /><span><strong>Planned:</strong> an article you put off becomes a task in OpenTodo, and ticking the task marks it read.</span></p>
     </div>
   </section>
 
