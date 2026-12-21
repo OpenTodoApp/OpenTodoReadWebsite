@@ -3,7 +3,7 @@
 import Base from '../../layouts/Base.astro';
 import Icon from '../../components/Icon.astro';
 import Mark from '../../components/Mark.astro';
-import { ECOSYSTEM } from '../../lib/site';
+import { ECOSYSTEM, OPENTODO_LINK_SHIPPED } from '../../lib/site';
 const shared = [
   { icon: 'layers', title: 'One look', text: 'The same design tokens, type and icons. Read’s colours are OpenTodo’s, so moving between the apps feels like one place.' },
   { icon: 'server', title: 'One way to run', text: 'A Go server with SQLite and the app inside, one container, deployed with Docker or Coolify. No required variable.' },
@@ -48,7 +48,7 @@ const shared = [
     <div class="wrap">
       <h2 id="connect-title">How they connect</h2>
       <p class="lp-intro"><strong>Family</strong> lives in a workspace of your OpenTodo server: it needs OpenTodo 1.18 or later. <strong>Read</strong> keeps its own data and runs without OpenTodo.</p>
-      <p class="eco-next"><Icon name="link-2" size={18} /><span><strong>Planned for Read:</strong> an article you put off becomes a task in OpenTodo, and ticking the task marks the article read.</span></p>
+      <p class="eco-next"><Icon name="link-2" size={18} /><span><strong>{OPENTODO_LINK_SHIPPED ? 'Read and OpenTodo:' : 'Coming soon for Read:'}</strong> link your own OpenTodo and what you put off, your five or what you keep becomes a task, one per article or a daily or weekly digest. Done in OpenTodo is read in Read, and back. <a href="/#opentodo">How it works</a></span></p>
     </div>
   </section>
 </Base>

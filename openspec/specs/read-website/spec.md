@@ -23,6 +23,20 @@ The home page SHALL show what makes Read different from a feed reader before any
 - **WHEN** a visitor with reduced motion opens the home page
 - **THEN** the stream of articles stands still and the five are shown at once
 
+### Requirement: The philosophy
+The home page SHALL say the idea behind Read in its own section, right after the screens of the hero: fewer articles chosen well, a day that ends, you correct and it chooses, what matters stays; with your rules, your server and an optional AI. It SHALL read the same in light and dark (a dark band in both).
+
+#### Scenario: Reading the idea
+- **WHEN** a visitor scrolls past the hero
+- **THEN** the next section names the four ideas before any list of features
+
+### Requirement: Read and OpenTodo
+The home page SHALL show how Read works with OpenTodo: what goes, in what shape, where it lands, and that done on one side is done on the other. Until the app's main branch has it, the section and the Ecosystem page SHALL say "Coming soon" (`OPENTODO_LINK_SHIPPED` in `src/lib/site.ts`).
+
+#### Scenario: Not built yet
+- **WHEN** the link with OpenTodo is not on the app's main branch
+- **THEN** every mention of it says "Coming soon"
+
 ### Requirement: Pages of the site
 The site SHALL have a home page (`/`), Run it (`/run/`), For agents (`/agents/`), Blog (`/blog/`), Ecosystem (`/ecosystem/`), Support (`/support/`) and a 404 page. The header SHALL link them and Try the demo (`https://demo-read.open-todo.app`), the only primary button in it. Below 768 px the links SHALL sit in a menu that opens without JavaScript.
 
@@ -45,11 +59,7 @@ The site SHALL have a Support page and, in the footer of every page, the ecosyst
 - **THEN** it shows ways to help besides money: a star, telling a friend, reporting a bug, a pull request, Discord
 
 ### Requirement: Honest about the app
-Every statement about what Read does SHALL match the app's main branch (its README, docs and code). Work not built yet SHALL say "Planned". Screenshots SHALL be taken from the running app with sample feeds, in light and dark, and the page SHALL show the one that matches the visitor's colour scheme.
-
-#### Scenario: The link with OpenTodo
-- **WHEN** a page mentions that an article put off becomes a task in OpenTodo
-- **THEN** it is marked "Planned", because the app does not do it yet
+Every statement about what Read does SHALL match the app's main branch (its README, docs and code). Work not built yet SHALL say "Planned" or "Coming soon". Screenshots SHALL be taken from the running app with sample feeds, in light and dark, and the page SHALL show the one that matches the visitor's colour scheme.
 
 #### Scenario: Dark mode
 - **WHEN** a visitor's system is in dark mode

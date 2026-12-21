@@ -6,7 +6,7 @@ import Icon from '../components/Icon.astro';
 import Mark from '../components/Mark.astro';
 import Shot from '../components/Shot.astro';
 import Flow from '../components/Flow.astro';
-import { ECOSYSTEM, SITE } from '../lib/site';
+import { BETA_POST, ECOSYSTEM, OPENTODO_LINK_SHIPPED, SITE } from '../lib/site';
 
 const slides = [
   { shot: 'reader-1280', caption: 'Your five of today on the left, the article on the right, in a serif made for reading.', alt: 'OpenTodo Read: sources in the sidebar, your five of today as numbered cards, and an article open on the right' },
@@ -17,6 +17,17 @@ const vs = [
   { old: 'Newest first, for everyone', icon: 'list-checks', title: 'Chosen for you, with reasons', text: 'Several sources cover it, it follows up what you kept, you read that source, a rule of yours. Every pick says which, and a thumb teaches it.' },
   { old: 'Open it to find out', icon: 'inbox', title: 'Decide before you open', text: 'Later, skip or keep straight from the list, with a key or a swipe. Later comes back when you said.' },
   { old: 'Read, then gone', icon: 'library', title: 'A memory that orders itself', text: 'Keep an article and its full text stays for good, with your highlights and notes, in the right category, found again by search, followed up when something new arrives.' },
+] as const;
+const ideas = [
+  { n: '01', title: 'Fewer, chosen well.', text: 'Five a day, picked from everything that came in. The rest is still there when you want it, never as a debt.' },
+  { n: '02', title: 'A day that ends.', text: 'When the five are done, Read asks: done, or keep going? Stopping is not falling behind.' },
+  { n: '03', title: 'You correct, it chooses.', text: 'You do not scroll and pick. A thumb, a weight, a rule of yours: Read learns what you want more or less of.' },
+  { n: '04', title: 'What matters stays.', text: 'Reading is for remembering. Keep the full text with your highlights and notes, and find it again years later.' },
+] as const;
+const sends = [
+  { title: 'What goes', text: 'What you put off for later, your five of today, what you keep, or one article with a button.' },
+  { title: 'In what shape', text: 'A task per article, due when it comes back, or one digest a day or a week with a checklist of links.' },
+  { title: 'Where it lands', text: 'The project and labels you choose. Links open the article in Read, or the original.' },
 ] as const;
 const promises = [
   { icon: 'server', title: 'On your server, one container' },
@@ -36,7 +47,7 @@ const promises = [
         <a class="btn btn-primary btn-large" href={SITE.demo}>Try the demo <Icon name="arrow-right" size={18} /></a>
         <a class="btn btn-secondary btn-large" href="/run/">Run it yourself</a>
       </div>
-      <p class="lp-note">Early work: it runs every day, and changes every week.</p>
+      <p class="lp-note"><a class="beta-pill" href={BETA_POST}><span>Beta</span>Read is in beta: what it is and why <Icon name="arrow-right" size={14} /></a></p>
     </div>
     <div class="wrap"><Flow /></div>
     <div class="wrap">
@@ -53,6 +64,18 @@ const promises = [
           <figure><Shot name="five-390" alt="OpenTodo Read on a phone: your five of today, each with its source, reading time and why it was chosen" widths={[390, 780]} sizes="(min-width: 1024px) 240px, (max-width: 639px) 272px, 0px" /></figure>
         </div>
       </div>
+    </div>
+  </section>
+
+  <section class="lp-idea" id="idea" aria-labelledby="idea-title">
+    <div class="wrap">
+      <p class="lp-kicker">The idea</p>
+      <h2 id="idea-title">More to read is not more to know.</h2>
+      <p class="lp-idea-lede">Read started from a feeling everyone who follows too much knows: you open a reader with two hundred sources, feel buried, read whatever comes first, and keep nothing. Read is built the other way round.</p>
+      <ol class="lp-ideas">
+        {ideas.map((i) => <li><span class="lp-idea-n" aria-hidden="true">{i.n}</span><h3>{i.title}</h3><p>{i.text}</p></li>)}
+      </ol>
+      <p class="lp-idea-foot">Your rules, your server, your AI or none at all. And everything the app does, an agent can do too.</p>
     </div>
   </section>
 
@@ -130,7 +153,38 @@ const promises = [
     </div>
   </section>
 
-  <section class="lp-sec" id="ecosystem" aria-labelledby="ecosystem-title">
+  <section class="lp-sec" id="opentodo" aria-labelledby="ot-title">
+    <div class="wrap lp-ot">
+      <div>
+        <p class="lp-kicker">{OPENTODO_LINK_SHIPPED ? 'Read and OpenTodo' : 'Coming soon · Read and OpenTodo'}</p>
+        <h2 id="ot-title">Read, then do. In OpenTodo.</h2>
+        <p class="lp-intro">Some articles are not for now: they are a thing to try, a decision to make, a weekend read. Link your own OpenTodo and they land among your tasks. Done there is read here, and read here is done there.</p>
+        <ul class="ot-sends">
+          {sends.map((x) => <li><h3>{x.title}</h3><p>{x.text}</p></li>)}
+        </ul>
+        <p class="ot-agents"><Icon name="terminal" size={16} /><span>In the app's settings, and on the API, MCP and <code>otr opentodo</code>.</span></p>
+      </div>
+      <div class="ot-bridge" role="img" aria-label="An article put off until Saturday in Read becomes a task due Saturday in OpenTodo; completing the task marks the article read in Read.">
+        <div class="ot-card ot-read">
+          <p class="ot-app"><Mark app="read" size={16} /> Read</p>
+          <p class="ot-src">Small Science · 6 min</p>
+          <p class="ot-title">Crows remember faces for years</p>
+          <p class="ot-chip"><Icon name="clock" size={13} /> Later: Saturday</p>
+        </div>
+        <div class="ot-arrows" aria-hidden="true">
+          <span class="ot-arrow ot-forth">becomes a task <Icon name="arrow-right" size={14} /></span>
+          <span class="ot-arrow ot-back"><Icon name="arrow-left" size={14} /> done is read</span>
+        </div>
+        <div class="ot-card ot-todo">
+          <p class="ot-app"><Mark app="opentodo" size={16} /> OpenTodo</p>
+          <p class="ot-task"><span class="ot-box" aria-hidden="true"></span><span class="ot-title">Crows remember faces for years</span></p>
+          <p class="ot-meta"><span class="ot-due">Sat</span><span class="ot-label">#reading</span><span class="ot-link"><Icon name="link-2" size={12} /> read.example.org</span></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="lp-sec lp-band" id="ecosystem" aria-labelledby="ecosystem-title">
     <div class="wrap">
       <h2 id="ecosystem-title">One ecosystem with OpenTodo.</h2>
       <p class="lp-intro">Same look, same way to run, same promises. Use one, or all three.</p>
@@ -145,7 +199,6 @@ const promises = [
           </li>
         ))}
       </ul>
-      <p class="eco-next"><Icon name="link-2" size={18} /><span><strong>Planned:</strong> an article you put off becomes a task in OpenTodo, and ticking the task marks it read.</span></p>
     </div>
   </section>
 
