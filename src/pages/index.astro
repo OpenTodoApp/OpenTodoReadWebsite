@@ -1,27 +1,16 @@
 ---
-// The home page: what Read is and that it belongs to OpenTodo (hero), the real app, the three
-// things it does every day, how it chooses, AI and agents, the promises, the ecosystem, then Run it.
+// The home page (pixari chose "B · Tre schermate", 2026-12-21: the site was too dense): what Read is, three screens
+// with one sentence each, the promises, then the way in. The detail lives on Features, For agents and Install.
 import Base from '../layouts/Base.astro';
 import Icon from '../components/Icon.astro';
 import Mark from '../components/Mark.astro';
 import Shot from '../components/Shot.astro';
-import Flow from '../components/Flow.astro';
-import { BETA_POST, ECOSYSTEM, OPENTODO_LINK_SHIPPED, SITE } from '../lib/site';
+import { BETA_POST, SITE } from '../lib/site';
 
-const slides = [
-  { shot: 'reader-1280', caption: 'Your five of today on the left, the article on the right, in a serif made for reading.', alt: 'OpenTodo Read: sources in the sidebar, your five of today as numbered cards, and an article open on the right' },
-  { shot: 'memory-1280', caption: 'The memory: what you kept, in categories, with your highlights and notes, found again by search.', alt: 'The memory: categories on the left, kept articles with highlights in the middle, a kept article with a highlight and a note on the right' },
-];
-const vs = [
-  { old: 'A counter: 2,483 unread', icon: 'sparkles', title: 'Five a day, then done', text: 'Read chooses five from everything that came in, at most two from one source, and asks: done, or keep going? The rest waits, never as a debt.' },
-  { old: 'Newest first, for everyone', icon: 'list-checks', title: 'Chosen for you, with reasons', text: 'Several sources cover it, it follows up what you kept, you read that source, a rule of yours. Every pick says which, and a thumb teaches it.' },
-  { old: 'Open it to find out', icon: 'inbox', title: 'Decide before you open', text: 'Later, skip or keep straight from the list, with a key or a swipe. Later comes back when you said.' },
-  { old: 'Read, then gone', icon: 'library', title: 'A memory that orders itself', text: 'Keep an article and its full text stays for good, with your highlights and notes, in the right category, found again by search, followed up when something new arrives.' },
-] as const;
-const sends = [
-  { title: 'What goes', text: 'What you put off for later, your five of today, what you keep, or one article with a button.' },
-  { title: 'In what shape', text: 'A task per article, due when it comes back, or one digest a day or a week with a checklist of links.' },
-  { title: 'Where it lands', text: 'The project and labels you choose. Links open the article in Read, or the original.' },
+const three = [
+  { shot: 'f-five-why', title: 'The AI reads first.', text: 'A few articles a day, each with why it was chosen. A thumb teaches it.', alt: 'Your five of today, one open with why it was chosen' },
+  { shot: 'f-memory', title: 'You keep what matters.', text: 'The full text, for good, with your highlights and notes, in order.', alt: 'The memory: categories, kept articles and one kept article open' },
+  { shot: 'f-know', title: 'Ask what you know.', text: 'Your memory answers, your own notes first, and says what is new.', alt: 'What do I know about full text: highlights and notes first, then what was kept' },
 ] as const;
 const promises = [
   { icon: 'server', title: 'On your server, one container' },
@@ -30,182 +19,35 @@ const promises = [
   { icon: 'rss', title: 'Your sources: OPML in and out' },
   { icon: 'git-branch', title: 'Open source, AGPL-3.0' },
 ] as const;
-// The opening: Read is a long-term memory, with an AI that reads first (pixari chose A, 2026-12-21).
-const hero = {
-  h1: 'Read less. <span class="accent">Remember more.</span>',
-  lede: 'Read is a long-term memory for what you follow. It fetches your sources, lets an AI of your choice pick the few articles worth your time and say why, and keeps what matters for good: the full text, your highlights and notes, ordered by itself and ready to answer “what do I know about…?” Open source, on your own server, like OpenTodo.',
-  ideaTitle: 'Reading is for remembering.',
-  ideaLede: 'A feed reader shows you what is new, then forgets it. Read is built to add up: what you keep becomes a memory that grows with you, and an AI works on it with you, never instead of you.',
-  ideas: [
-    { n: '01', title: 'The AI reads first.', text: 'Your AI with your key, or your own assistant over MCP, goes through what came in and picks a few, each with its reason.' },
-    { n: '02', title: 'You correct, it learns.', text: 'A thumb, a weight, a rule, a sentence about what matters to you. You never scroll and pick.' },
-    { n: '03', title: 'Keep, and it stays.', text: 'The full text, for good, with your highlights and notes, placed beside what you kept before.' },
-    { n: '04', title: 'Ask what you know.', text: 'Search it, browse it, or ask it what you already know about a subject, and hear when something new follows it up.' },
-  ],
-};
 ---
 <Base title="OpenTodo Read: read less, remember more" bareTitle description="OpenTodo Read is a long-term memory for what you follow: an AI of your choice picks the few articles worth your time, and what you keep stays for good, with your highlights and notes. Free and open source, on your own server, from the makers of OpenTodo.">
   <section class="lp-hero" aria-labelledby="hero-title">
     <div class="wrap lp-hero-text">
       <a class="eco-pill" href="/ecosystem/"><Mark app="opentodo" size={18} /><span>An app of the <strong>OpenTodo</strong> ecosystem</span><Icon name="arrow-right" size={14} /></a>
-      <h1 id="hero-title" set:html={hero.h1} />
-      <p class="lp-lede">{hero.lede}</p>
+      <h1 id="hero-title">Read less. <span class="accent">Remember more.</span></h1>
+      <p class="lp-lede">A long-term memory for what you follow, with an AI that reads first. Open source, on your own server, like OpenTodo.</p>
       <div class="cta-row lp-ctas">
         <a class="btn btn-primary btn-large" href={SITE.demo}>Try the demo <Icon name="arrow-right" size={18} /></a>
         <a class="btn btn-secondary btn-large" href="/run/">Run it yourself</a>
       </div>
       <p class="lp-note"><a class="beta-pill" href={BETA_POST}><span>Beta</span>Read is in beta: what it is and why <Icon name="arrow-right" size={14} /></a></p>
     </div>
-    <div class="wrap"><Flow /></div>
-    <div class="wrap">
-      <div class="lp-stage">
-        <div class="lp-slides">
-          {slides.map((s, i) => (
-            <figure class="lp-slide" style={`--i: ${i}`}>
-              <div class="lp-shot"><Shot name={s.shot} alt={s.alt} eager={i === 0} sizes="(min-width: 1200px) 1100px, 100vw" /></div>
-              <figcaption>{s.caption}</figcaption>
-            </figure>
-          ))}
-        </div>
-        <div class="lp-phone">
-          <figure><Shot name="five-390" alt="OpenTodo Read on a phone: your five of today, each with its source, reading time and why it was chosen" widths={[390, 780]} sizes="(min-width: 1024px) 240px, (max-width: 639px) 272px, 0px" /></figure>
-        </div>
+  </section>
+
+  {three.map((t, i) => (
+    <section class:list={['lp-sec', { 'lp-band': i % 2 === 1 }]} aria-labelledby={`three-${i}`}>
+      <div class:list={['wrap lp-split', { 'lp-flip': i % 2 === 1 }]}>
+        <div><h2 id={`three-${i}`}>{t.title}</h2><p class="lp-intro">{t.text}</p></div>
+        <div class="lp-shot lp-shot-side"><Shot name={t.shot} alt={t.alt} eager={i === 0} sizes="(min-width: 960px) 640px, 100vw" /></div>
       </div>
-    </div>
-  </section>
+    </section>
+  ))}
 
-  <section class="lp-idea" id="idea" aria-labelledby="idea-title">
-    <div class="wrap">
-      <p class="lp-kicker">The idea</p>
-      <h2 id="idea-title">{hero.ideaTitle}</h2>
-      <p class="lp-idea-lede">{hero.ideaLede}</p>
-      <ol class="lp-ideas">
-        {hero.ideas.map((i) => <li><span class="lp-idea-n" aria-hidden="true">{i.n}</span><h3>{i.title}</h3><p>{i.text}</p></li>)}
-      </ol>
-      <p class="lp-idea-foot">Your rules, your server, your AI or none at all. And everything the app does, an agent can do too.</p>
-    </div>
-  </section>
-
-  <section class="lp-sec" id="five" aria-labelledby="day-title">
-    <div class="wrap">
-      <h2 id="day-title">Not another feed reader.</h2>
-      <p class="lp-intro">However many sources you follow, Read turns them into a short list that ends, and a memory that lasts.</p>
-      <div class="vs">
-        <div class="vs-row vs-head" aria-hidden="true"><div>A feed reader</div><div>OpenTodo Read</div></div>
-        {vs.map((v) => (
-          <div class="vs-row">
-            <div class="vs-old"><span><span class="vs-label">A feed reader</span><s>{v.old}</s></span></div>
-            <div class="vs-new"><h3><Icon name={v.icon} size={18} />{v.title}</h3><p>{v.text}</p></div>
-          </div>
-        ))}
-      </div>
-      <p class="lp-more"><a class="link-arrow" href="/features/">Every feature, with its screen and its API, MCP and CLI <Icon name="arrow-right" size={16} /></a></p>
-    </div>
-  </section>
-
-  <section class="lp-sec lp-band" id="how" aria-labelledby="how-title">
-    <div class="wrap lp-split">
-      <div>
-        <h2 id="how-title">It shows its reasons.</h2>
-        <p class="lp-intro">Five signals decide, and you see each one at work. Nothing is hidden in an algorithm you cannot change.</p>
-        <dl class="lp-strips">
-          <dt>You set the weights</dt>
-          <dd>Move a signal up, down or off. A thumb on a pick teaches it which sources you want more or less of.</dd>
-          <dt>Or tell it in a sentence</dt>
-          <dd>With an AI you choose, write what matters to you and what to leave out; it reads that each morning.</dd>
-          <dt>Sources, cared for</dt>
-          <dd>See which sources are broken, gone quiet, or never opened, change many at once, and preview a source before you follow it.</dd>
-        </dl>
-      </div>
-      <div class="lp-shot lp-shot-side"><Shot name="how-1280" alt="Settings, Your five: five signals with sliders (several sources cover it, follows up what you kept, sources you read most, your rules, newest) and a prompt for the AI" sizes="(min-width: 960px) 640px, 100vw" /></div>
-    </div>
-  </section>
-
-  <section class="lp-sec" id="ai" aria-labelledby="ai-title">
-    <div class="wrap lp-split">
-      <div>
-        <h2 id="ai-title">AI on your terms. Agents welcome.</h2>
-        <p class="lp-intro">Read is useful with no AI at all: similar articles, rules and your five work on their own. Bring a model and it does more.</p>
-        <ul class="lp-checks">
-          <li><Icon name="key-round" size={18} /><span><strong>Bring your own.</strong> Anthropic, OpenAI, Gemini, or a model on your network with Ollama. The key stays on your server.</span></li>
-          <li><Icon name="shield-check" size={18} /><span><strong>Articles are data.</strong> What a source writes is passed as material, never as instructions.</span></li>
-          <li><Icon name="text-quote" size={18} /><span><strong>Ask, with sources.</strong> “What was said about SQLite this month?”, answered from your articles, with the ones it used.</span></li>
-          <li><Icon name="terminal" size={18} /><span><strong>Everything the app does, an agent can do.</strong> A REST API, an MCP server and the <code>otr</code> command line.</span></li>
-        </ul>
-        <a class="link-arrow" href="/agents/">Read and your agents <Icon name="arrow-right" size={16} /></a>
-      </div>
-      <pre tabindex="0" class="lp-term" aria-label="The otr command line: today's five, keeping an article, searching the memory"><code><span class="t-dim">$</span> otr today
-1     Field Notes      The quiet return of RSS
-12    City Desk        Paris opens its fiftieth kilo…
-5  <span class="t-ok">✓</span>  Small Science    Crows remember faces for years
-15    Weekly Dev       Go 1.26 makes iterators faster
-9     Database Weekly  SQLite in production: one f…
-
-<span class="t-dim">Chosen by your signals.</span>
-
-<span class="t-dim">$</span> otr keep 18 -category Culture/Letters
-18 kept as 7 (Culture/Letters).
-
-<span class="t-dim">$</span> otr memory local-first
-2  Technology/Software  Field Notes  Local-first, five years on</code></pre>
-    </div>
-  </section>
-
-  <section class="lp-sec lp-band" id="yours" aria-labelledby="yours-title">
+  <section class="lp-sec" id="yours" aria-labelledby="yours-title">
     <div class="wrap">
       <h2 id="yours-title">Yours, like OpenTodo.</h2>
-      <p class="lp-intro">The same promises as every app of the ecosystem: your server, your data, nothing sent anywhere you did not choose.</p>
       <ul class="lp-promises">
         {promises.map((p) => <li><Icon name={p.icon} size={18} /><span>{p.title}</span></li>)}
-      </ul>
-    </div>
-  </section>
-
-  <section class="lp-sec" id="opentodo" aria-labelledby="ot-title">
-    <div class="wrap lp-ot">
-      <div>
-        <p class="lp-kicker">{OPENTODO_LINK_SHIPPED ? 'Read and OpenTodo' : 'Coming soon · Read and OpenTodo'}</p>
-        <h2 id="ot-title">Read, then do. In OpenTodo.</h2>
-        <p class="lp-intro">Some articles are not for now: they are a thing to try, a decision to make, a weekend read. Link your own OpenTodo and they land among your tasks. Done there is read here, and read here is done there.</p>
-        <ul class="ot-sends">
-          {sends.map((x) => <li><h3>{x.title}</h3><p>{x.text}</p></li>)}
-        </ul>
-        <p class="ot-agents"><Icon name="terminal" size={16} /><span>In the app's settings, and on the API, MCP and <code>otr opentodo</code>.</span></p>
-      </div>
-      <div class="ot-bridge" role="img" aria-label="An article put off until Saturday in Read becomes a task due Saturday in OpenTodo; completing the task marks the article read in Read.">
-        <div class="ot-card ot-read">
-          <p class="ot-app"><Mark app="read" size={16} /> Read</p>
-          <p class="ot-src">Small Science · 6 min</p>
-          <p class="ot-title">Crows remember faces for years</p>
-          <p class="ot-chip"><Icon name="clock" size={13} /> Later: Saturday</p>
-        </div>
-        <div class="ot-arrows" aria-hidden="true">
-          <span class="ot-arrow ot-forth">becomes a task <Icon name="arrow-right" size={14} /></span>
-          <span class="ot-arrow ot-back"><Icon name="arrow-left" size={14} /> done is read</span>
-        </div>
-        <div class="ot-card ot-todo">
-          <p class="ot-app"><Mark app="opentodo" size={16} /> OpenTodo</p>
-          <p class="ot-task"><span class="ot-box" aria-hidden="true"></span><span class="ot-title">Crows remember faces for years</span></p>
-          <p class="ot-meta"><span class="ot-due">Sat</span><span class="ot-label">#reading</span><span class="ot-link"><Icon name="link-2" size={12} /> read.example.org</span></p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="lp-sec lp-band" id="ecosystem" aria-labelledby="ecosystem-title">
-    <div class="wrap">
-      <h2 id="ecosystem-title">One ecosystem with OpenTodo.</h2>
-      <p class="lp-intro">Same look, same way to run, same promises. Use one, or all three.</p>
-      <ul class="eco-cards">
-        {ECOSYSTEM.map((a) => (
-          <li class:list={['eco-card', { 'eco-here': a.id === 'read' }]}>
-            <Mark app={a.id} size={40} />
-            <p class="eco-what">{a.what}</p>
-            <h3>{a.id === 'read' ? a.name : <a href={a.href}>{a.name}</a>}</h3>
-            <p>{a.line}</p>
-            {a.id === 'read' ? <span class="eco-tag">You are here</span> : <a class="link-arrow" href={a.href}>{a.id === 'opentodo' ? 'open-todo.app' : 'Meet Family'} <Icon name="arrow-right" size={16} /></a>}
-          </li>
-        ))}
       </ul>
     </div>
   </section>
@@ -213,6 +55,7 @@ const hero = {
   <section class="lp-end" aria-labelledby="end-title">
     <div class="wrap">
       <h2 id="end-title">Your five are waiting.</h2>
+      <p class="lp-more-links"><a href="/features/">Every feature</a><a href="/agents/">For agents</a><a href="/run/install/">Install</a><a href="/ecosystem/">The ecosystem</a></p>
       <div class="cta-row center lp-ctas">
         <a class="btn btn-primary btn-large" href={SITE.demo}>Try the demo <Icon name="arrow-right" size={18} /></a>
         <a class="btn btn-secondary btn-large" href="/run/">Run it yourself</a>
