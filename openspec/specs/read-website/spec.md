@@ -16,6 +16,13 @@ Every page SHALL open with the family bar, above the header: the marks and names
 - **WHEN** a visitor wants to know what OpenTodo is
 - **THEN** the family bar, the home page's family section, the family page and the footer each link to open-todo.app
 
+### Requirement: The idea before the screens
+The home page SHALL show what makes Read different from a feed reader before any screenshot: under the hero, one picture of the flow (what you follow streams in, five are chosen each with its reason, what matters is kept in the memory), and a section "Not another feed reader" that sets what a feed reader does against what Read does. The picture SHALL be plain HTML and CSS, stand still for visitors who prefer less motion, and stack vertically below 960 px.
+
+#### Scenario: A visitor who prefers less motion
+- **WHEN** a visitor with reduced motion opens the home page
+- **THEN** the stream of articles stands still and the five are shown at once
+
 ### Requirement: Pages of the site
 The site SHALL have a home page (`/`), Run it (`/run/`), For agents (`/agents/`), The family (`/family/`) and a 404 page. The header SHALL link them and Try the demo (`https://demo-read.open-todo.app`), the only primary button in it. Below 768 px the links SHALL sit in a menu that opens without JavaScript.
 

@@ -5,16 +5,18 @@ import Base from '../layouts/Base.astro';
 import Icon from '../components/Icon.astro';
 import Mark from '../components/Mark.astro';
 import Shot from '../components/Shot.astro';
+import Flow from '../components/Flow.astro';
 import { FAMILY, SITE } from '../lib/site';
 
 const slides = [
   { shot: 'reader-1280', caption: 'Your five of today on the left, the article on the right, in a serif made for reading.', alt: 'OpenTodo Read: sources in the sidebar, your five of today as numbered cards, and an article open on the right' },
   { shot: 'memory-1280', caption: 'The memory: what you kept, in categories, with your highlights and notes, found again by search.', alt: 'The memory: categories on the left, kept articles with highlights in the middle, a kept article with a highlight and a note on the right' },
 ];
-const days = [
-  { icon: 'sparkles', title: 'Five a day', text: 'Each morning Read picks five articles from everything that came in, at most two from one source, and tells you why each one. Then it asks: done, or keep going?' },
-  { icon: 'inbox', title: 'Decide before you open', text: 'Later, skip or keep, straight from the list, with a key or a swipe. Nothing is lost: the rest waits in Unread, and Later comes back when you said.' },
-  { icon: 'library', title: 'A memory that orders itself', text: 'Keep an article and Read keeps its full text for good. Highlight, add a note; it finds the right category, and tells you when something new follows up what you kept.' },
+const vs = [
+  { old: 'A counter: 2,483 unread', icon: 'sparkles', title: 'Five a day, then done', text: 'Read chooses five from everything that came in, at most two from one source, and asks: done, or keep going? The rest waits, never as a debt.' },
+  { old: 'Newest first, for everyone', icon: 'list-checks', title: 'Chosen for you, with reasons', text: 'Several sources cover it, it follows up what you kept, you read that source, a rule of yours. Every pick says which, and a thumb teaches it.' },
+  { old: 'Open it to find out', icon: 'inbox', title: 'Decide before you open', text: 'Later, skip or keep straight from the list, with a key or a swipe. Later comes back when you said.' },
+  { old: 'Read, then gone', icon: 'library', title: 'A memory that orders itself', text: 'Keep an article and its full text stays for good, with your highlights and notes, in the right category, found again by search, followed up when something new arrives.' },
 ] as const;
 const promises = [
   { icon: 'server', title: 'On your server, one container' },
@@ -24,18 +26,19 @@ const promises = [
   { icon: 'git-branch', title: 'Open source, AGPL-3.0' },
 ] as const;
 ---
-<Base title="OpenTodo Read: everything you follow, five a day" bareTitle description="OpenTodo Read fetches everything you follow, picks five articles a day and keeps what matters for good. Free and open source, on your own server, from the makers of OpenTodo.">
+<Base title="OpenTodo Read: everything you follow, down to five" bareTitle description="OpenTodo Read fetches everything you follow, picks five articles a day and keeps what matters for good. Free and open source, on your own server, from the makers of OpenTodo.">
   <section class="lp-hero" aria-labelledby="hero-title">
     <div class="wrap lp-hero-text">
       <a class="family-pill" href="/family/"><Mark app="opentodo" size={18} /><span>An app of the <strong>OpenTodo</strong> family</span><Icon name="arrow-right" size={14} /></a>
-      <h1 id="hero-title">Read five things a day. Keep what matters.</h1>
-      <p class="lp-lede">OpenTodo Read fetches everything you follow, chooses five articles a day and keeps the ones that matter for good. Free and open source, on your own server, like OpenTodo.</p>
+      <h1 id="hero-title">Everything you follow, <span class="accent">down to five.</span></h1>
+      <p class="lp-lede">Read is not another feed reader. It reads hundreds of sources for you, chooses five articles a day and says why, then keeps what matters in a memory that orders itself. Open source, on your own server, like OpenTodo.</p>
       <div class="cta-row lp-ctas">
         <a class="btn btn-primary btn-large" href={SITE.demo}>Try the demo <Icon name="arrow-right" size={18} /></a>
         <a class="btn btn-secondary btn-large" href="/run/">Run it yourself</a>
       </div>
       <p class="lp-note">Early work: it runs every day, and changes every week.</p>
     </div>
+    <div class="wrap"><Flow /></div>
     <div class="wrap">
       <div class="lp-stage">
         <div class="lp-slides">
@@ -55,17 +58,17 @@ const promises = [
 
   <section class="lp-sec" id="five" aria-labelledby="day-title">
     <div class="wrap">
-      <h2 id="day-title">A morning, not a feed.</h2>
-      <p class="lp-intro">Two hundred sources is a container you cannot empty. Read turns it into a short list that ends, and a memory that lasts.</p>
-      <ul class="lp-trio">
-        {days.map((d) => (
-          <li>
-            <Icon name={d.icon} size={20} />
-            <h3>{d.title}</h3>
-            <p>{d.text}</p>
-          </li>
+      <h2 id="day-title">Not another feed reader.</h2>
+      <p class="lp-intro">Two hundred sources is a container you can never empty. Read turns it into a short list that ends, and a memory that lasts.</p>
+      <div class="vs">
+        <div class="vs-row vs-head" aria-hidden="true"><div>A feed reader</div><div>OpenTodo Read</div></div>
+        {vs.map((v) => (
+          <div class="vs-row">
+            <div class="vs-old"><span><span class="vs-label">A feed reader</span><s>{v.old}</s></span></div>
+            <div class="vs-new"><h3><Icon name={v.icon} size={18} />{v.title}</h3><p>{v.text}</p></div>
+          </div>
         ))}
-      </ul>
+      </div>
     </div>
   </section>
 
@@ -73,7 +76,7 @@ const promises = [
     <div class="wrap lp-split">
       <div>
         <h2 id="how-title">It shows its reasons.</h2>
-        <p class="lp-intro">Every pick says why it is there: several of your sources cover it, it follows up something you kept, you read that source a lot, a rule of yours, or it is simply new.</p>
+        <p class="lp-intro">Five signals decide, and you see each one at work. Nothing is hidden in an algorithm you cannot change.</p>
         <dl class="lp-strips">
           <dt>You set the weights</dt>
           <dd>Move a signal up, down or off. A thumb on a pick teaches it which sources you want more or less of.</dd>

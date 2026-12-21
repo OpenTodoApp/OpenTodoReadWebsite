@@ -1,0 +1,61 @@
+---
+// The idea in one picture (the hero): what you follow flows in, five are chosen with their
+// reasons, what matters is kept. Plain HTML and CSS: the stream moves slowly, and stands still
+// for visitors who prefer less motion. The sources and titles are made up, as in the screenshots.
+import Icon from './Icon.astro';
+
+const stream = [
+  ['#7c3aed', 'Field Notes', 'The quiet return of RSS'],
+  ['#ea580c', 'Weekly Dev', 'The case for boring technology, again'],
+  ['#16a34a', 'City Desk', 'The night trains are back, and full'],
+  ['#d97706', 'Small Science', 'Why the deep sea is greener than we thought'],
+  ['#0891b2', 'Database Weekly', 'Postgres 19 adds faster vacuum'],
+  ['#dc2626', 'The Long View', 'What a library keeps, and why'],
+  ['#7c3aed', 'Field Notes', 'Designing software that knows when to stop'],
+  ['#ea580c', 'Weekly Dev', 'MCP servers, one year later'],
+  ['#16a34a', 'City Desk', 'How Utrecht built a bike park for 12,000'],
+  ['#d97706', 'Small Science', 'Sleep cleans the brain, but not as we thought'],
+  ['#0891b2', 'Database Weekly', 'Full-text search without a search server'],
+  ['#dc2626', 'The Long View', 'The people who still write letters'],
+];
+const five = [
+  ['City Desk', 'Paris opens its fiftieth kilometre of river swimming', 'newspaper', '4 sources cover it'],
+  ['Database Weekly', 'SQLite in production: one file, no server', 'library', 'Follows up what you kept'],
+  ['Small Science', 'Crows remember faces for years', 'heart', 'You read it often'],
+  ['Weekly Dev', 'Go 1.26 makes iterators faster', 'list-checks', 'Your rule: Go'],
+  ['Field Notes', 'The quiet return of RSS', 'clock', 'Just out'],
+] as const;
+---
+<div class="flow" role="img" aria-label="Hundreds of articles from your sources flow in; Read chooses five for today, each with its reason; what matters is kept in your memory with your highlights.">
+  <div class="flow-col flow-in" aria-hidden="true">
+    <p class="flow-head"><Icon name="rss" size={14} />In: 200 sources</p>
+    <div class="flow-stream">
+      <ul class="flow-track">
+        {[...stream, ...stream].map(([c, s, t]) => <li><i style={`--c:${c}`}></i><span class="flow-src">{s}</span><span class="flow-t">{t}</span></li>)}
+      </ul>
+    </div>
+  </div>
+  <div class="flow-arrow" aria-hidden="true"><span>chosen</span><Icon name="arrow-right" size={16} /></div>
+  <div class="flow-col flow-five" aria-hidden="true">
+    <p class="flow-head flow-serif">Your five of today</p>
+    <ol>
+      {five.map(([s, t, icon, why], i) => (
+        <li style={`--d:${i}`}>
+          <span class="flow-n">{i + 1}</span>
+          <span class="flow-body"><span class="flow-src">{s}</span><span class="flow-title">{t}</span><span class="flow-why"><Icon name={icon} size={12} />{why}</span></span>
+        </li>
+      ))}
+    </ol>
+  </div>
+  <div class="flow-arrow" aria-hidden="true"><span>kept</span><Icon name="arrow-right" size={16} /></div>
+  <div class="flow-col flow-kept" aria-hidden="true">
+    <p class="flow-head"><Icon name="library" size={14} />Memory</p>
+    <div class="flow-card">
+      <p class="flow-path"><Icon name="folder" size={12} />Technology › Databases</p>
+      <p class="flow-title">SQLite in production: one file, no server</p>
+      <p class="flow-quote"><mark>A single file, transactions you can trust</mark>, and nothing to page you at night.</p>
+      <p class="flow-note"><Icon name="pencil" size={12} />Try it for the side project</p>
+    </div>
+    <p class="flow-echo"><Icon name="sparkles" size={12} />Kept for good. Found again by search, and followed up when something new comes.</p>
+  </div>
+</div>
