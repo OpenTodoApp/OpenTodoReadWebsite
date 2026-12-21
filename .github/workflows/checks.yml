@@ -49,5 +49,5 @@ jobs:
           docker run -d --name site -p 8080:80 read-website
           for i in $(seq 1 20); do curl -fs http://127.0.0.1:8080/ >/dev/null && break; sleep 1; done
           curl -fsI http://127.0.0.1:8080/ | grep -i "content-security-policy"
-          curl -fs http://127.0.0.1:8080/ | grep -q "OpenTodo family"
+          curl -fs http://127.0.0.1:8080/ | grep -q "OpenTodo ecosystem"
           test "$(curl -s -o /dev/null -w '%{http_code}' http://127.0.0.1:8080/nope/)" = 404
