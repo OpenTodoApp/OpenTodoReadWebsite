@@ -1,0 +1,93 @@
+---
+// /docs/api/: the REST API of the app's main branch, rendered at build time from its OpenAPI
+// description (src/data/openapi.json). As OpenTodo's website: an index, one page per group with the
+// groups as a rail from 900 px (a disclosure below), and the shared schemas. Plain HTML, no script.
+import Base from '../../../layouts/Base.astro';
+import Icon from '../../../components/Icon.astro';
+import { api, anchorOf, inline } from '../../../lib/openapi';
+import { SITE } from '../../../lib/site';
+import Fields from '../../../components/api/Fields.astro';
+import BodyTable from '../../../components/api/BodyTable.astro';
+
+export function getStaticPaths() {
+  return [
+    { params: { slug: undefined } },
+    ...api.groups.map((g) => ({ params: { slug: g.slug } })),
+    { params: { slug: 'schemas' } },
+  ];
+}
+
+const { slug } = Astro.params;
+const a = api;
+const group = slug && slug !== 'schemas' ? a.groups.find((g) => g.slug === slug) : undefined;
+const isSchemas = slug === 'schemas';
+const count = a.groups.reduce((n, g) => n + g.operations.length, 0);
+const title = group ? `${group.name}: API reference` : isSchemas ? 'Schemas: API reference' : 'API reference';
+const description = group
+  ? `The ${group.name} routes of the OpenTodo Read REST API: methods, paths, authentication, request and response fields.`
+  : isSchemas ? 'The shared schemas of the OpenTodo Read REST API and their fields.'
+  : `Every route of the OpenTodo Read REST API, ${count} in all, generated from its OpenAPI description.`;
+const schemaHref = (name: string) => `/docs/api/schemas/#${name.toLowerCase()}`;
+const schemaNames = new Set(a.schemas.map((s) => s.name));
+const railItems = [...a.groups.map((g) => ({ name: g.name, href: `/docs/api/${g.slug}/`, current: g === group })), { name: 'Schemas', href: '/docs/api/schemas/', current: isSchemas }];
+---
+<Base title={title} description={description}>
+  <section class="page-head tech-head">
+    <div class="wrap">
+      <p class="breadcrumb"><a href="/docs/">Docs</a> / {group || isSchemas ? <><a href="/docs/api/">API reference</a> / {group ? group.name : 'Schemas'}</> : 'API reference'}</p>
+      <h1>{group ? group.name : isSchemas ? 'Schemas' : 'API reference'}</h1>
+      {!group && !isSchemas && (
+        <p class="lede">Every route of the REST API under <code>/api/v1/</code>, generated from its <a href={`${SITE.repo}/blob/main/docs/openapi.json`}>OpenAPI description</a>. Your server serves the same file at <code>/api/v1/openapi.json</code>, without signing in. Send a token from <strong>Settings → Tokens</strong> as <code>Authorization: Bearer otr_…</code>. Agents may prefer <a href="/agents/">MCP</a>.</p>
+      )}
+      {group && group.description && <p class="lede" set:html={inline(group.description)} />}
+    </div>
+  </section>
+
+  <div class="wrap api-layout">
+    <nav class="api-rail" aria-label="API reference groups">
+      <details class="api-rail-fold">
+        <summary>All groups</summary>
+        <ul>{railItems.map((r) => <li><a href={r.href} aria-current={r.current ? 'page' : undefined}>{r.name}</a></li>)}</ul>
+      </details>
+      <ul class="api-rail-list">{railItems.map((r) => <li><a href={r.href} aria-current={r.current ? 'page' : undefined}>{r.name}</a></li>)}</ul>
+    </nav>
+    <div class="tech-body api-ref">
+      {group && (
+        <ul class="api-routes" aria-label="Routes in this group">
+          {group.operations.map((o) => <li><a href={`#${anchorOf(o)}`}><span class="api-method">{o.method}</span> <code>{o.path}</code></a></li>)}
+        </ul>
+      )}
+      {!group && !isSchemas && (
+        <>
+          <div class="api-facts">
+            <p><Icon name="lock" size={18} /><span>Bodies are JSON and unknown fields are refused. Every error is <code>{'{"error":{"code","message"}}'}</code>: rely on the code.</span></p>
+            <p><Icon name="shield-check" size={18} /><span>Routes that change accounts, people, the AI or tokens take a person's session, never a token.</span></p>
+          </div>
+          <ul class="api-groups">
+            {a.groups.map((g) => <li><a href={`/docs/api/${g.slug}/`}>{g.name}</a> <span class="meta">{g.operations.length} {g.operations.length === 1 ? 'route' : 'routes'}</span></li>)}
+            <li><a href="/docs/api/schemas/">Schemas</a> <span class="meta">{a.schemas.length} shared</span></li>
+          </ul>
+        </>
+      )}
+
+      {group && group.operations.map((o) => (
+        <section class="api-op" id={anchorOf(o)}>
+          <h2><span class="api-method">{o.method}</span> <code>{o.path}</code></h2>
+          <p>{o.summary && <><strong>{o.summary}</strong> · </>}{o.deprecated && <><em>deprecated</em> · </>}<span class="meta">{o.auth}</span></p>
+          {o.description && <p set:html={inline(o.description)} />}
+          {o.params.length > 0 && <Fields title="Parameters" fields={o.params} schemaNames={schemaNames} schemaHref={schemaHref} />}
+          {o.request && <BodyTable title="Request body" body={o.request} schemaNames={schemaNames} schemaHref={schemaHref} />}
+          {o.responses.map((r) => r.body ? <BodyTable title={`Response ${r.status}`} body={r.body} schemaNames={schemaNames} schemaHref={schemaHref} /> : <p class="meta">Response {r.status}: {r.description}</p>)}
+        </section>
+      ))}
+
+      {isSchemas && a.schemas.map((s) => (
+        <section class="api-op" id={s.name.toLowerCase()}>
+          <h2>{s.name}</h2>
+          {s.description && <p set:html={inline(s.description)} />}
+          {s.fields.length > 0 && <Fields title="Fields" fields={s.fields} schemaNames={schemaNames} schemaHref={schemaHref} />}
+        </section>
+      ))}
+    </div>
+  </div>
+</Base>

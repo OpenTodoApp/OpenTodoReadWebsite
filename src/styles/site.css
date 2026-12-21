@@ -693,3 +693,46 @@ a.btn-sponsor, a.btn-sponsor:hover, a.btn-sponsor:visited { color: #24292f; text
 .table-scroll td, .table-scroll th { text-align: left; vertical-align: top; padding: 0.6rem 0.75rem; border-bottom: 1px solid var(--line); }
 .docs-callout { display: flex; gap: 0.6rem; align-items: flex-start; padding: 0.9rem 1.1rem; border-radius: var(--radius); background: var(--sel); color: var(--text); }
 .docs-callout .icon { flex: none; margin-top: 0.2em; color: var(--accent-text); }
+
+/* ------------------------------------------------------------ API reference (as OpenTodo's website) */
+.breadcrumb { font-size: 0.9375rem; margin-bottom: 1rem; color: var(--muted); }
+.breadcrumb a { color: var(--muted); }
+.page-head.tech-head { padding-block: clamp(2rem, 1.5rem + 2vw, 3.5rem) 0.5rem; }
+.tech-body { padding-bottom: clamp(2.5rem, 2rem + 2vw, 4rem); }
+.api-facts { display: grid; gap: 0.5rem; margin-bottom: 1.5rem; }
+.api-facts p { display: flex; gap: 0.5rem; align-items: flex-start; margin: 0; color: var(--text); }
+.api-facts .icon { flex: none; margin-top: 0.2em; color: var(--accent-text); }
+.api-groups { list-style: none; padding: 0; columns: 2 16rem; }
+.api-groups li { padding: 0.25rem 0; }
+.api-op { border-top: 1px solid var(--line); padding: 1.5rem 0; scroll-margin-top: 1rem; }
+.api-op h2 { font-size: 1.125rem; overflow-wrap: anywhere; margin: 0 0 0.5rem; }
+.api-op :is(h2, h3, h4, p, li, dd) { text-wrap: wrap; }
+.api-method { display: inline-block; margin-right: 0.5rem; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.8125rem; font-weight: 700; color: var(--accent-text); }
+.api-table { overflow-x: auto; margin: 0.75rem 0; }
+.api-table table { border-collapse: collapse; width: 100%; font-size: 0.9375rem; }
+.api-table caption { text-align: left; font-weight: 600; padding-bottom: 0.25rem; }
+.api-table th, .api-table td { text-align: left; vertical-align: top; padding: 0.375rem 0.5rem; border-bottom: 1px solid var(--line); }
+.api-table th[scope="row"] { font-weight: 400; white-space: nowrap; }
+.api-req { color: var(--muted); font-size: 0.8125rem; }
+.api-layout { display: grid; gap: 1.5rem; grid-template-columns: minmax(0, 1fr); }
+.api-rail ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.15rem; }
+.api-rail a { display: block; padding: 0.3rem 0.5rem; border-radius: var(--radius-sm); color: var(--muted); text-decoration: none; min-height: 24px; font-size: 0.9375rem; }
+.api-rail a:hover { color: var(--strong); }
+.api-rail a[aria-current="page"] { color: var(--strong); background: var(--sel); font-weight: 600; }
+.api-rail-list { display: none !important; }
+.api-rail-fold summary { cursor: pointer; font-weight: 600; padding: 0.4rem 0; }
+.api-routes { list-style: none; margin: 0 0 1.5rem; padding: 0; border-top: 1px solid var(--line); }
+.api-routes li { border-bottom: 1px solid var(--line); }
+.api-routes a { display: flex; gap: 0.6rem; align-items: baseline; padding: 0.45rem 0; text-decoration: none; color: var(--text); overflow-wrap: anywhere; }
+.api-routes code { font-size: 0.875rem; }
+@media (min-width: 900px) {
+  .api-layout { grid-template-columns: 14rem minmax(0, 1fr); align-items: start; }
+  .api-rail { position: sticky; top: 1rem; max-height: calc(100vh - 2rem); overflow: auto; }
+  .api-rail-fold { display: none; }
+  .api-rail-list { display: grid !important; }
+}
+.feat-access a { text-decoration: none; }
+.feat-access a:hover code { border-color: var(--accent); }
+.feat-term { margin: 0; }
+.feat-term pre { margin: 0; background: #0b1311; color: #d7e3de; border-color: rgb(255 255 255 / 0.08); font-size: 0.8125rem; line-height: 1.6; box-shadow: var(--pop-shadow); }
+.feat-term figcaption { margin-top: 0.6rem; font-size: 0.875rem; color: var(--muted); }

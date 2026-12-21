@@ -58,6 +58,13 @@ The Docs SHALL explain how to use Read without an AI key by connecting an assist
 - **WHEN** a visitor has no AI key and reads the page
 - **THEN** they can connect Claude Desktop with a token and ask for their five
 
+### Requirement: API reference
+The Docs SHALL include an API reference at `/docs/api/`, as OpenTodo's website does: built from the app's OpenAPI description (`src/data/openapi.json`, copied from the app's main branch by `npm run api:sync`), one page per group with every route, its authentication, parameters, request and response fields, and a page of shared schemas. Routes named on the Features page SHALL link to their entry.
+
+#### Scenario: A route on the Features page
+- **WHEN** a visitor follows `GET /api/v1/today` on the Features page
+- **THEN** it opens that route on the Your five page of the API reference
+
 ### Requirement: Blog
 The site SHALL have a blog like OpenTodo's website: one folder per post in `src/content/blog/<slug>/index.md`, a list at `/blog/` (newest first, drafts and future posts hidden) and an RSS feed at `/blog/feed.xml`, linked from every page.
 
