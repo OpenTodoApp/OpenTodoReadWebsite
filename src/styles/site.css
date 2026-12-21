@@ -764,3 +764,5 @@ a.btn-sponsor, a.btn-sponsor:hover, a.btn-sponsor:visited { color: #24292f; text
 .run-platforms a > span { display: grid; gap: 0.1rem; }
 .run-platforms strong { color: var(--strong); }
 .run-platforms a > span > span { color: var(--muted); font-size: 0.9375rem; }
+.lp-more-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.5rem 1.5rem; margin: 0 0 1.5rem; }
+.lp-flip > :first-child { order: 2; }

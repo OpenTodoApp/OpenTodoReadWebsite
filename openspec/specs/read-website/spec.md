@@ -16,26 +16,19 @@ Every page SHALL open with the ecosystem bar, above the header: the marks and na
 - **WHEN** a visitor wants to know what OpenTodo is
 - **THEN** the ecosystem bar, the home page's ecosystem section, the ecosystem page and the footer each link to open-todo.app
 
-### Requirement: The idea before the screens
-The home page SHALL show what makes Read different from a feed reader before any screenshot: under the hero, one picture of the flow (what you follow streams in, five are chosen each with its reason, what matters is kept in the memory), and a section "Not another feed reader" that sets what a feed reader does against what Read does. The picture SHALL be plain HTML and CSS, stand still for visitors who prefer less motion, and stack vertically below 960 px.
+### Requirement: A light home
+The home page SHALL stay light (pixari, 2026-12-21: the site was too dense): the opening (what Read is: a long-term memory for what you follow, with an AI that reads first), three screens of the app with one title and one sentence each (the AI reads first, you keep what matters, ask what you know), the promises, and the way in, with links to Features, For agents, Install and the ecosystem. Detail SHALL live on those pages, not on the home.
 
-#### Scenario: A visitor who prefers less motion
-- **WHEN** a visitor with reduced motion opens the home page
-- **THEN** the stream of articles stands still and the five are shown at once
-
-### Requirement: The philosophy
-The home page SHALL say the idea behind Read in its own section, right after the screens of the hero: fewer articles chosen well, a day that ends, you correct and it chooses, what matters stays; with your rules, your server and an optional AI. It SHALL read the same in light and dark (a dark band in both).
-
-#### Scenario: Reading the idea
-- **WHEN** a visitor scrolls past the hero
-- **THEN** the next section names the four ideas before any list of features
+#### Scenario: A first visit
+- **WHEN** a visitor opens the home page
+- **THEN** they see what Read is, three screens and how to try it, without long lists or tables
 
 ### Requirement: Read and OpenTodo
-The home page SHALL show how Read works with OpenTodo: what goes, in what shape, where it lands, and that done on one side is done on the other. Until the app's main branch has it, the section and the Ecosystem page SHALL say "Coming soon" (`OPENTODO_LINK_SHIPPED` in `src/lib/site.ts`).
+The Features page and the Ecosystem page SHALL show how Read works with OpenTodo: what goes, in what shape, and that done on one side is done on the other. Until the app's main branch has it, they SHALL say "Coming soon" (`OPENTODO_LINK_SHIPPED` in `src/lib/site.ts`).
 
 #### Scenario: Not built yet
-- **WHEN** the link with OpenTodo is not on the app's main branch
-- **THEN** every mention of it says "Coming soon"
+- **WHEN** `OPENTODO_LINK_SHIPPED` is false
+- **THEN** the Ecosystem page says "Coming soon for Read"
 
 ### Requirement: Pages of the site
 The site SHALL have a home page (`/`), Features (`/features/`), Docs (`/docs/`), Run it (`/run/`), For agents (`/agents/`), Blog (`/blog/`), Ecosystem (`/ecosystem/`), Support (`/support/`) and a 404 page. The header SHALL link them and Try the demo (`https://demo-read.open-todo.app`), the only primary button in it. Below 768 px the links SHALL sit in a menu that opens without JavaScript.
