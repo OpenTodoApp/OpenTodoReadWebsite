@@ -26,7 +26,7 @@ npm run serve      # serves dist/ like nginx, with its Content-Security-Policy, 
 | Command | What it fails on |
 | --- | --- |
 | `npm run check` | TypeScript and Astro errors. |
-| `npm run check:dist` | After a build: a page without a title, description, canonical link, social image or exactly one `<h1>`; an image without `alt`; a broken internal link or anchor; a script from another origin; an emoji used as an icon. |
+| `npm run check:dist` | After a build: a page without a title, description, canonical link, social image or exactly one `<h1>`; an image without `alt`; a broken internal link or anchor; a script from another origin than the site and its self-hosted Umami; an emoji used as an icon. |
 | `npm run test:browser` | After a build: serious or critical axe violations in light and dark at 360 and 1280 px, horizontal scroll, a console error (anything the CSP refuses), a menu that does not open without JavaScript. |
 
 GitHub Actions runs them, OpenSpec validation and a build of the image on every pull request and on main.

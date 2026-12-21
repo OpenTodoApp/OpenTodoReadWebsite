@@ -13,6 +13,8 @@ for (const scheme of ['light', 'dark'] as const) {
           const errors: string[] = [];
           page.on('console', (m) => m.type() === 'error' && errors.push(m.text()));
           page.on('pageerror', (e) => errors.push(e.message));
+          // The analytics script is answered here: a check is not a visit, and needs no network.
+          await page.route('https://analytics.pixari.dev/**', (r) => r.fulfill({ status: 200, contentType: 'text/javascript', body: '' }));
           await page.goto(path);
           await page.emulateMedia({ reducedMotion: 'reduce' });
           const axe = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21aa', 'wcag22aa']).analyze();
@@ -30,6 +32,7 @@ for (const scheme of ['light', 'dark'] as const) {
 test('the menu opens without JavaScript', async ({ browser }) => {
   const ctx = await browser.newContext({ javaScriptEnabled: false, viewport: { width: 360, height: 800 } });
   const page = await ctx.newPage();
+  await page.route('https://analytics.pixari.dev/**', (r) => r.fulfill({ status: 200, contentType: 'text/javascript', body: '' }));
   await page.goto('/');
   await page.locator('.nav-menu summary').click();
   await expect(page.locator('.menu-panel a', { hasText: 'Run it' })).toBeVisible();
