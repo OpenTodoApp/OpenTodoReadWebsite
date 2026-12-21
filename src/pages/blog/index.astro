@@ -1,0 +1,21 @@
+---
+// The blog: every published post, newest first, and its feed.
+import Base from '../../layouts/Base.astro';
+import Icon from '../../components/Icon.astro';
+import PostRow from '../../components/blog/PostRow.astro';
+import { publishedPosts } from '../../lib/blog';
+const posts = await publishedPosts();
+---
+<Base title="Blog" description="News, releases and ideas from OpenTodo Read, the reader of the OpenTodo ecosystem.">
+  <link slot="head" rel="alternate" type="application/rss+xml" title="OpenTodo Read blog" href="/blog/feed.xml" />
+  <div class="page-head">
+    <div class="wrap">
+      <p class="kicker">Blog</p>
+      <h1>News from Read.</h1>
+      <p class="lede">What changed, what is next, and why. <a class="link-arrow" href="/blog/feed.xml"><Icon name="rss" size={16} />RSS</a></p>
+    </div>
+  </div>
+  <div class="wrap blog-list">
+    <ol class="post-rows">{posts.map((p) => <PostRow post={p} />)}</ol>
+  </div>
+</Base>

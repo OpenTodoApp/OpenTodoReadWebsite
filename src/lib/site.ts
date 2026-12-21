@@ -10,6 +10,13 @@ export const SITE = {
   changelog: 'https://github.com/OpenTodoApp/OpenTodoRead/blob/main/CHANGELOG.md',
   security: 'https://github.com/OpenTodoApp/OpenTodoRead/blob/main/SECURITY.md',
   plan: 'https://github.com/OpenTodoApp/OpenTodoRead/blob/main/PLAN.md',
+  coffee: 'https://buymeacoffee.com/pixari',
+  sponsor: 'https://github.com/sponsors/pixari',
+  // Plain links, as on OpenTodo's website: nothing is loaded from these services.
+  merch: 'https://opentodo.myspreadshop.de',
+  discord: 'https://discord.gg/mmSsuCRduD',
+  x: 'https://x.com/opentodoapp',
+  openTodoSupport: 'https://open-todo.app/support/',
   /** Self-hosted Umami (no cookies), as OpenTodo's website: this website only; the app never loads analytics. */
   analytics: { src: 'https://analytics.pixari.dev/script.js', websiteId: 'ee8ecd5b-029d-4ed7-86e2-90f612bd350d' },
 };
@@ -52,5 +59,11 @@ export const NAV = [
   { href: '/#five', label: 'Features', match: '' },
   { href: '/run/', label: 'Run it', match: '/run/' },
   { href: '/agents/', label: 'For agents', match: '/agents/' },
+  { href: '/blog/', label: 'Blog', match: '/blog/' },
   { href: '/ecosystem/', label: 'Ecosystem', match: '/ecosystem/' },
 ];
+
+/** Who writes on the blog (as OpenTodo's website, src/content/authors.json). */
+export const AUTHORS = {
+  raffaele: { name: 'Raffaele Pizzari', url: 'https://pixari.dev' },
+} as const;

@@ -1,12 +1,23 @@
 ---
 // The footer: Read's name tied to the ecosystem, three short link groups, one line of licences.
 import Mark from './Mark.astro';
+import Icon from './Icon.astro';
 import { ECOSYSTEM, SITE } from '../lib/site';
+import type { IconName } from '../lib/icons';
 const year = new Date().getFullYear();
 const groups: [string, [string, string][]][] = [
-  ['Read', [['Features', '/#five'], ['Run it', '/run/'], ['For agents', '/agents/'], ['Try the demo', SITE.demo]]],
+  ['Read', [['Features', '/#five'], ['Run it', '/run/'], ['For agents', '/agents/'], ['Blog', '/blog/'], ['Try the demo', SITE.demo]]],
   ['Ecosystem', [...ECOSYSTEM.filter((a) => a.id !== 'read').map((a) => [a.name, a.href] as [string, string]), ['How they fit', '/ecosystem/']]],
-  ['Project', [['Source code', SITE.repo], ['Changelog', SITE.changelog], ['Plan', SITE.plan], ['Security', SITE.security]]],
+  ['Project', [['Support Read', '/support/'], ['Source code', SITE.repo], ['Changelog', SITE.changelog], ['Plan', SITE.plan], ['Security', SITE.security]]],
+];
+// Ways to help and follow, as on OpenTodo's website: plain links, nothing loaded from the services.
+const community: { label: string; href: string; icon: IconName }[] = [
+  { label: 'Buy me a coffee', href: SITE.coffee, icon: 'coffee' },
+  { label: 'Sponsor', href: SITE.sponsor, icon: 'heart' },
+  { label: 'Merch', href: SITE.merch, icon: 'shopping-cart' },
+  { label: 'Discord', href: SITE.discord, icon: 'messages-square' },
+  { label: 'X', href: SITE.x, icon: 'at-sign' },
+  { label: 'RSS', href: '/blog/feed.xml', icon: 'rss' },
 ];
 ---
 <footer class="site-footer">
@@ -24,6 +35,9 @@ const groups: [string, [string, string][]][] = [
         </nav>
       ))}
     </div>
+    <nav class="footer-community" aria-label="Community">
+      <ul>{community.map((c) => <li><a href={c.href}><Icon name={c.icon} size={16} />{c.label}</a></li>)}</ul>
+    </nav>
     <p class="footer-legal">
       <span>© {year} the OpenTodo contributors</span>
       <a href={`${SITE.repo}/blob/main/LICENSE`}>App AGPL-3.0</a>
