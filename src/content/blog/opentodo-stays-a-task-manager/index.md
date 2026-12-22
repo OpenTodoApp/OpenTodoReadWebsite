@@ -1,6 +1,6 @@
 ---
-title: "OpenTodo Read, a self-hosted feed reader"
-summary: It is a new app, separate from OpenTodo. Why I needed it, what it does and what is still missing.
+title: "New in the OpenTodo ecosystem: Read, a self-hosted feed reader"
+summary: Read is a separate app from OpenTodo. Why I needed it, what it does and what is still missing.
 publishedAt: 2026-12-22T17:05:00Z
 author: raffaele
 category: news
