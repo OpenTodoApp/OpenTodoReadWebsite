@@ -1,0 +1,98 @@
+{
+  "release": "0.4.0",
+  "recordedOn": "2026-12-22",
+  "files": [
+    {
+      "name": "a-morning-in-five.mp4",
+      "kind": "video",
+      "bytes": 5161793,
+      "sha256": "d9dbf4380da32f0b6c1359d2a38e988ce43e65c68192b2f27e2831b7f2976b15",
+      "duration": 36.1,
+      "cues": [
+        {
+          "from": 0,
+          "to": 2.2,
+          "text": "OpenTodo Read: 29 new articles. Read five."
+        },
+        {
+          "from": 2.2,
+          "to": 9.6,
+          "text": "Five a day. Each one says why it is here."
+        },
+        {
+          "from": 9.6,
+          "to": 16.45,
+          "text": "Read one. With the line you kept in April."
+        },
+        {
+          "from": 16.45,
+          "to": 23.4,
+          "text": "Not now? Say when. It comes back on its own."
+        },
+        {
+          "from": 23.4,
+          "to": 31.7,
+          "text": "Then stop. The day has an end. The rest can wait."
+        },
+        {
+          "from": 31.7,
+          "to": 35.7,
+          "text": "OpenTodo Read. A reader you host yourself. Open source. read.open-todo.app"
+        }
+      ],
+      "transcript": "OpenTodo Read: 29 new articles. Read five. Five a day. Each one says why it is here. On a laptop, the five articles of today. Under the pointer, the first one says that it follows up an article kept before. Read one. With the line you kept in April. The article on three winters with a heat pump opens, and above it is the line highlighted in April. Not now? Say when. It comes back on its own. The bread recipe is put off until the weekend and leaves the list. Then stop. The day has an end. The rest can wait. On a phone, the last article is read and kept. Then: Done for today, with 4 read, 4 minutes and 1 kept. OpenTodo Read. A reader you host yourself. Open source. read.open-todo.app"
+    },
+    {
+      "name": "a-morning-in-five.webm",
+      "kind": "video",
+      "bytes": 3069936,
+      "sha256": "683f8ffd1f61797ead21377d5e25221d185d5144a7fe9132972717cb61a1eff1",
+      "duration": 36.1,
+      "cues": [
+        {
+          "from": 0,
+          "to": 2.2,
+          "text": "OpenTodo Read: 29 new articles. Read five."
+        },
+        {
+          "from": 2.2,
+          "to": 9.6,
+          "text": "Five a day. Each one says why it is here."
+        },
+        {
+          "from": 9.6,
+          "to": 16.45,
+          "text": "Read one. With the line you kept in April."
+        },
+        {
+          "from": 16.45,
+          "to": 23.4,
+          "text": "Not now? Say when. It comes back on its own."
+        },
+        {
+          "from": 23.4,
+          "to": 31.7,
+          "text": "Then stop. The day has an end. The rest can wait."
+        },
+        {
+          "from": 31.7,
+          "to": 35.7,
+          "text": "OpenTodo Read. A reader you host yourself. Open source. read.open-todo.app"
+        }
+      ],
+      "transcript": "OpenTodo Read: 29 new articles. Read five. Five a day. Each one says why it is here. On a laptop, the five articles of today. Under the pointer, the first one says that it follows up an article kept before. Read one. With the line you kept in April. The article on three winters with a heat pump opens, and above it is the line highlighted in April. Not now? Say when. It comes back on its own. The bread recipe is put off until the weekend and leaves the list. Then stop. The day has an end. The rest can wait. On a phone, the last article is read and kept. Then: Done for today, with 4 read, 4 minutes and 1 kept. OpenTodo Read. A reader you host yourself. Open source. read.open-todo.app"
+    },
+    {
+      "name": "a-morning-in-five-poster.jpg",
+      "kind": "poster",
+      "bytes": 50372,
+      "sha256": "9ac482c777caf2f41379701aeaf6324dc6550dbb478bd2567585ac7b77e2fc3f"
+    },
+    {
+      "name": "a-morning-in-five.en.vtt",
+      "kind": "captions",
+      "bytes": 503,
+      "sha256": "209e92e6e21442697ba56edaa7d9332107df98c64809d33e80308f1f1f2311ac"
+    }
+  ]
+}
