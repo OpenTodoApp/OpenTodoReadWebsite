@@ -1,0 +1,22 @@
+---
+// A promo video, on a case of Learn or on a blog post (src/lib/media.ts): no sound, never on its own, not downloaded
+// before it is played, captions on, and its words under it for who does not play it.
+import { videoOf } from '../lib/media';
+interface Props { slug: string; title: string }
+const { slug, title } = Astro.props;
+const v = videoOf(slug);
+if (!v) throw new Error(`PromoVideo: no public/media/learn/${slug}/${slug}.media.json`);
+---
+<figure class="promo">
+  <video controls muted playsinline preload="none" poster={v.poster} width="1920" height="1080" aria-label={`Video: ${title}`}>
+    <source src={v.mp4} type="video/mp4" />
+    {v.webm && <source src={v.webm} type="video/webm" />}
+    <track kind="captions" srclang="en" label="English" src={v.captions} default />
+  </video>
+  <figcaption>
+    <details>
+      <summary>{Math.round(v.duration)} seconds, no sound. Read it instead</summary>
+      <p>{v.transcript}</p>
+    </details>
+  </figcaption>
+</figure>

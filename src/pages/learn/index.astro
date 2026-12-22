@@ -1,0 +1,32 @@
+---
+// /learn/: real cases, each with a picture. The features they use come second, on the case's page.
+import Base from '../../layouts/Base.astro';
+import Icon from '../../components/Icon.astro';
+import Shot from '../../components/Shot.astro';
+import { caseHref, cases } from '../../lib/learn';
+import { videoOf } from '../../lib/media';
+const all = await cases();
+---
+<Base title="Learn: OpenTodo Read in real life" description="What OpenTodo Read is good for, one real case at a time: a morning in five articles, finding what you read months ago, following one subject.">
+  <div class="page-head">
+    <div class="wrap">
+      <p class="kicker">Learn</p>
+      <h1>Read, in real life.</h1>
+    </div>
+  </div>
+  <div class="wrap learn-list">
+    <ul class="learn-cards">
+      {all.map((c, i) => {
+        const video = videoOf(c.id);
+        return (
+          <li class="learn-card">
+            <div class="learn-card-shot" style={`--focus: ${c.data.steps[0].focus}%`}><Shot name={c.data.steps[0].shot} alt="" eager={i === 0} widths={[640, 960, 1280, 1920]} sizes="(min-width: 960px) 650px, 170vw" /></div>
+            <h2><a href={caseHref(c)}>{c.data.title}</a></h2>
+            <p>{c.data.summary}</p>
+            {video && <p class="learn-card-meta"><Icon name="play" size={14} />{Math.round(video.duration)} second video</p>}
+          </li>
+        );
+      })}
+    </ul>
+  </div>
+</Base>

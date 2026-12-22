@@ -57,6 +57,7 @@ export type AppId = (typeof ECOSYSTEM)[number]['id'];
 /** The header's destinations. */
 export const NAV = [
   { href: '/features/', label: 'Features', match: '/features/' },
+  { href: '/learn/', label: 'Learn', match: '/learn/' },
   { href: '/run/', label: 'Run it', match: '/run/' },
   { href: '/agents/', label: 'For agents', match: '/agents/' },
   { href: '/docs/', label: 'Docs', match: '/docs/' },
