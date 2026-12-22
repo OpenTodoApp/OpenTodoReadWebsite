@@ -2,7 +2,7 @@
 order: 1
 title: A morning in five articles
 need: "I open my reader, see everything that came in, and close it again."
-summary: Twenty-nine articles came in since yesterday. Read five of them in five minutes, and stop without feeling behind.
+summary: Twenty-nine articles came in since yesterday. Start with five. The others stay in Everything, for whenever you want them.
 features: [five, why, later, how]
 steps:
   - title: Open Read. Five are waiting.
@@ -21,7 +21,7 @@ steps:
     focus: 31
     alt: The Later menu of an article, with tonight, tomorrow morning, at the weekend and when I have time
   - title: Stop. The day has an end.
-    text: After the fifth, Read says you are done. The rest is not lost, and it is not a debt. Five more are one button away, if you want them.
+    text: After the fifth, Read says you are done. The other articles stay in Everything, and you can open them by source or find them in search. Five more are one button away.
     shot: learn-end
     focus: 31
     alt: Done for today, with what was read and kept, and the buttons Enough for today and Five more
