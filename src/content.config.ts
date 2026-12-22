@@ -18,6 +18,12 @@ const blog = defineCollection({
   }),
 });
 
+// The app's guide, copied by npm run guide:sync: never edited here.
+const guide = defineCollection({
+  loader: glob({ pattern: '*.md', base: './src/content/guide' }),
+  schema: z.object({ title: z.string().min(1), order: z.number() }),
+});
+
 // Learn: one real case per file, told in steps with a picture of the app each. Its video, if there is one, is found by
 // the file's name (src/lib/media.ts). The body is "Good to know".
 const learn = defineCollection({
@@ -35,4 +41,4 @@ const learn = defineCollection({
   }),
 });
 
-export const collections = { blog, learn };
+export const collections = { blog, guide, learn };

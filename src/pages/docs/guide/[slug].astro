@@ -1,0 +1,25 @@
+---
+// One page of the guide. The app's question marks link here: keep the addresses.
+import { getCollection, render, type CollectionEntry } from 'astro:content';
+import Base from '../../../layouts/Base.astro';
+import { firstWords } from '../../../lib/guide';
+export async function getStaticPaths() {
+  const pages = (await getCollection('guide')).sort((a, b) => a.data.order - b.data.order);
+  return pages.map((page, i) => ({ params: { slug: page.id }, props: { page, next: pages[i + 1] } }));
+}
+type Props = { page: CollectionEntry<'guide'>; next?: CollectionEntry<'guide'> };
+const { page, next } = Astro.props as Props;
+const { Content } = await render(page);
+---
+<Base title={`${page.data.title} · Guide`} description={firstWords(page.body)}>
+  <div class="page-head">
+    <div class="wrap narrow">
+      <p class="kicker"><a href="/docs/guide/">Guide</a></p>
+      <h1>{page.data.title}</h1>
+    </div>
+  </div>
+  <div class="wrap narrow prose">
+    <Content />
+    {next && <p>Next: <a href={`/docs/guide/${next.id}/`}>{next.data.title}</a></p>}
+  </div>
+</Base>

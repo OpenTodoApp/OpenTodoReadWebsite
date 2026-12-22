@@ -87,6 +87,13 @@ The Docs SHALL have a page on Read in Claude, from the app's `docs/claude.md`: i
 - **WHEN** a visitor with Claude Code reads the page
 - **THEN** it gives the two commands to add the marketplace and install the plugin, and what the plugin asks for
 
+### Requirement: The guide
+The Docs SHALL have the app's guide at `/docs/guide/`, in English: one page for each of its pages at `/docs/guide/<page>/`, copied from `docs/guide` on the app's main branch by `npm run guide:sync` and never edited here. The app's question marks link to these addresses, so a page SHALL keep its address.
+
+#### Scenario: From the app
+- **WHEN** a person reading about routes in the app chooses to open the page on the website
+- **THEN** `/docs/guide/routes/` shows the same text, and its links lead to the other pages of the guide
+
 ### Requirement: API reference
 The Docs SHALL include an API reference at `/docs/api/`, as OpenTodo's website does: built from the app's OpenAPI description (`src/data/openapi.json`, copied from the app's main branch by `npm run api:sync`), one page per group with every route, its authentication, parameters, request and response fields, and a page of shared schemas. Routes named on the Features page SHALL link to their entry.
 
