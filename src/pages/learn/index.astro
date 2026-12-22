@@ -1,13 +1,18 @@
 ---
-// /learn/: real cases, each with a picture. The features they use come second, on the case's page.
+// /learn/: a tour of the app on video, then real cases, each with a picture. The features they use come second, on the case's page.
 import Base from '../../layouts/Base.astro';
 import Icon from '../../components/Icon.astro';
+import PromoVideo from '../../components/PromoVideo.astro';
 import Shot from '../../components/Shot.astro';
 import { caseHref, cases } from '../../lib/learn';
-import { videoOf } from '../../lib/media';
+import { videoObject, videoOf } from '../../lib/media';
 const all = await cases();
+const TOUR = 'a-tour-of-read';
+const description = 'What OpenTodo Read is good for: a tour of the app, then one real case at a time, from a decision that takes months to following one street.';
+const ld = { '@context': 'https://schema.org', ...videoObject(TOUR, 'A tour of OpenTodo Read', description) };
 ---
-<Base title="Learn: OpenTodo Read in real life" description="What OpenTodo Read is good for, one real case at a time: a morning in five articles, finding what you read months ago, following one subject.">
+<Base title="Learn: OpenTodo Read in real life" description={description}>
+  <script slot="head" type="application/ld+json" set:html={JSON.stringify(ld).replace(/</g, '\\u003c')} />
   <div class="page-head">
     <div class="wrap">
       <p class="kicker">Learn</p>
@@ -15,12 +20,13 @@ const all = await cases();
     </div>
   </div>
   <div class="wrap learn-list">
+    <PromoVideo slug={TOUR} title="A tour of OpenTodo Read" />
     <ul class="learn-cards">
-      {all.map((c, i) => {
+      {all.map((c) => {
         const video = videoOf(c.id);
         return (
           <li class="learn-card">
-            <div class="learn-card-shot" style={`--focus: ${c.data.steps[0].focus}%`}><Shot name={c.data.steps[0].shot} alt="" eager={i === 0} widths={[640, 960, 1280, 1920]} sizes="(min-width: 700px) 1000px, 170vw" /></div>
+            <div class="learn-card-shot" style={`--focus: ${c.data.steps[0].focus}%`}><Shot name={c.data.steps[0].shot} alt="" widths={[640, 960, 1280, 1920]} sizes="(min-width: 700px) 1000px, 170vw" /></div>
             <h2><a href={caseHref(c)}>{c.data.title}</a></h2>
             <p>{c.data.summary}</p>
             {video && <p class="learn-card-meta"><Icon name="play" size={14} />{Math.round(video.duration)} second video</p>}

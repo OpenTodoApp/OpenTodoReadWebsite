@@ -52,7 +52,7 @@ GitHub Actions runs them, OpenSpec validation and a build of the image on every 
 - `src/lib/features.ts`: every feature on `/features/`, with its screen and its API routes, MCP tools and `otr` commands.
 - `src/content/learn/<case>.md`: one real case each for `/learn/`, in steps with a picture. Its pictures are
   `src/assets/shots/learn-*`, its video, when there is one, `public/media/learn/<case>/` (`src/lib/media.ts` says which
-  files). A blog post shows one of the videos with `video: <case>` in its front matter.
+  files). `/learn/` opens with the tour, `a-tour-of-read`. A blog post shows one of the videos with `video: <case>` in its front matter.
 - `src/pages/support/`: how to help; the buttons (`CoffeeButton`, `SponsorButton`, `DiscordButton`) are drawn by the
   site, as on OpenTodo's website.
 
