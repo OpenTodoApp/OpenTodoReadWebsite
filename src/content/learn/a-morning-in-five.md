@@ -29,3 +29,4 @@ steps:
 - A thumb up or down on an article teaches Read what you want more or less of.
 - No AI is needed. With one, you can also write in a sentence what matters to you.
 - On a phone it is the same page: swipe right for later, left to skip.
+- More in the guide: [Your five](/docs/guide/five/).

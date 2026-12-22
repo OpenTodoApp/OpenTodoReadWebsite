@@ -38,7 +38,7 @@ After the five it tells you that you are done. If you have more time you can ask
 
 When an article is worth remembering, you keep it. The whole text stays on your server, with what you highlighted and your notes, even if the site takes it down. You can find it later without remembering the exact words.
 
-Lately I am playing with an idea I called routes. You start from a question and put the articles you kept in a line, in the order that makes sense to you. Where one contradicts the others, the line bends. I don't know yet if other people will find it useful. I'd like to know.
+Lately I am playing with an idea I called routes. You start from a question and put the articles you kept in a line, in the order that makes sense to you. Where one contradicts the others, the line bends ([here is an example](/learn/a-decision-that-takes-months/)). I don't know yet if other people will find it useful. I'd like to know.
 
 <figure>
   <picture>

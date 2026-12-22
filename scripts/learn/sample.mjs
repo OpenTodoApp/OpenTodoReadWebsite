@@ -132,18 +132,35 @@ export const KEPT = [
     'We collected nine quotes for the same old house. The cheapest was half of the dearest, and the difference was rarely the machine. It was the pipes, the electrics and the guess each installer made about the walls.',
     'Ask each of them for one thing: the heat loss of the house, room by room, in writing. Whoever cannot give it to you is guessing.',
   ], 'Home/Heating', []],
+  [132, 'warm-house', 'What a heat pump sounds like from next door', [
+    'At three metres ours is as loud as a fridge. At the neighbours’ fence, at night, with the wind behind it, you can hear it if you know it is there.',
+    'Where you put it matters more than which one you buy. Never in a corner: two walls make it twice as loud.',
+  ], 'Home/Heating', []],
   [118, 'plain-systems', 'Backups you have restored are the only ones you have', [
     'A backup is a promise. A restore is the proof. We restore one every first Monday of the month, on a machine that knows nothing, and we time it.',
   ], 'Work/Systems', [['A backup is a promise. A restore is the proof.', '']]],
   [84, 'slow-kitchen', 'One pot, three dinners', [
     'Cook the chickpeas once, on Sunday. On Monday they are a soup, on Tuesday a salad, and on Wednesday, crushed with lemon, something nobody recognises as leftovers.',
   ], 'Home/Cooking', []],
+  [55, 'harbour-post', 'City pays part of a new heating system', [
+    'From October the city pays a quarter of a new heating system in houses built before 1950. The request comes first, the work after: whoever has already started gets nothing.',
+  ], 'Home/Heating', []],
+  [47, 'warm-house', 'Insulate the attic before you buy anything', [
+    'Warm air goes up and out. In our house the attic floor took one weekend and a few hundred euros, and the heating we needed fell by a sixth. A smaller need means a smaller pump.',
+  ], 'Home/Heating', []],
   [39, 'the-long-view', 'The case for writing in the margins', [
     'A clean book is a book nobody has argued with. The notes in the margins are not about the book. They are a letter to the person who will open it in ten years, who is usually you.',
   ], 'Ideas/Reading', [['They are a letter to the person who will open it in ten years, who is usually you.', 'Why I started keeping notes.']]],
 ];
 
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;');
+/** A route through what was kept, a question that took months: [title, how it bears on the question, why it is there]. */
+export const ROUTE = [
+  ['Does an old house need new radiators for a heat pump?', 'supports', 'Six of our eight rooms stayed warm.'],
+  ['What a heat pump and a small server have in common', 'contradicts', 'The worst week costs more than we thought.'],
+  ['Quotes for a heat pump, and how to read them', 'deepens', 'Ask for the heat loss, room by room.'],
+];
+
 const slugOf = (title) => title.toLowerCase().replace(/[^a-z0-9]+/g, '-');
 /** Everything a source ever published: [hours ago, title, paragraphs]. */
 const published = (source) => [

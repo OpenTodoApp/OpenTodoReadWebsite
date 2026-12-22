@@ -771,7 +771,6 @@ a.btn-sponsor, a.btn-sponsor:hover, a.btn-sponsor:visited { color: #24292f; text
 .learn-list { padding-bottom: clamp(3.5rem, 2.5rem + 4vw, 6rem); }
 .learn-cards { list-style: none; margin: 1rem 0 0; padding: 0; display: grid; gap: 2.5rem 1.75rem; }
 @media (min-width: 700px) { .learn-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-@media (min-width: 960px) { .learn-cards { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 .learn-card { position: relative; }
 .learn-card-shot { aspect-ratio: 16 / 10; border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; background: var(--surface); transition: border-color 120ms; }
 .learn-card-shot img { display: block; width: 100%; height: 100%; transform: scale(1.7); transform-origin: var(--focus) 0; }
