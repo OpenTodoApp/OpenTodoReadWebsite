@@ -21,7 +21,7 @@ export const GROUPS: Group[] = [
     id: 'decide', title: 'Decide and read', line: 'Decide before you open, then read in peace.',
     features: [
       { id: 'later', title: 'Later, skip or keep, from the list', text: 'Read now, later, into a collection or skip, straight from the list, with a key or a swipe.', shot: 'f-later-menu', alt: 'The list of articles with the decision bar of one row and the Later menu open', tall: true,
-        access: { api: ['PATCH /api/v1/items/{id}', 'POST /api/v1/items/read'], mcp: ['read_later', 'mark_read', 'save_articles', 'label_articles'], cli: ['otr later ID -until tonight', 'otr mark ID', 'otr save ID', 'otr label NAME ID'] } },
+        access: { api: ['PATCH /api/v1/items/{id}', 'POST /api/v1/items/read', 'POST /api/v1/memory'], mcp: ['read_later', 'mark_read', 'keep_articles', 'label_articles'], cli: ['otr later ID -until tonight', 'otr mark ID', 'otr keep ID', 'otr label NAME ID'] } },
       { id: 'article', title: 'An article, in a serif made for reading', text: 'The article opens beside the list, clean, with similar articles from other sources below it.', shot: 'f-article', alt: 'An article open on the right, in a large serif, beside the five',
         access: { api: ['GET /api/v1/items/{id}', 'GET /api/v1/items/{id}/similar', 'POST /api/v1/items/{id}/summary'], mcp: ['read_article', 'similar_articles', 'summarize_article'], cli: ['otr read ID', 'otr summary ID'] } },
       { id: 'search', title: 'Search, and ask', text: 'Search everything you follow at once, or ask a question and get an answer from your articles.', shot: 'f-search', alt: 'A search for night trains in everything, with the article that matches', tall: true,
