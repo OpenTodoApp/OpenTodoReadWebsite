@@ -38,6 +38,8 @@ export const GROUPS: Group[] = [
       { id: 'know', title: 'What do I know about…?', text: 'Ask your memory what you know about a subject: your notes first, then what you kept and what is new.',
         shot: 'f-know', alt: 'What do I know about full text: the highlights and notes first, then what was kept and what is new about it',
         access: { api: ['POST /api/v1/memory/ask', 'GET /api/v1/items/{id}/known'], mcp: ['what_do_i_know', 'known_of_article'], cli: ['otr know SUBJECT', 'otr know -ai SUBJECT'] } },
+      { id: 'routes', title: 'Routes', text: 'String what you keep along a question or a subject; the line turns where an article contradicts it.', shot: 'learn-route-line', alt: 'A route about heat pumps: a line through three kept articles that turns at the one that contradicts, with others offered below',
+        access: { api: ['GET /api/v1/routes', 'POST /api/v1/routes', 'POST /api/v1/routes/{id}/steps'], mcp: ['list_routes', 'read_route', 'open_route', 'add_to_route'], cli: ['otr routes', 'otr routes -new TITLE', 'otr routes ID -add KEPT_ID'] } },
       { id: 'order', title: 'It orders itself', text: 'What you keep goes beside what is closest to it, and Read tells you when something new follows it up.', shot: 'f-memory', alt: 'Kept articles placed in categories such as Technology, Databases',
         access: { api: ['POST /api/v1/memory/order', 'GET /api/v1/memory/echoes', 'GET /api/v1/memory/{id}/related'], mcp: ['order_memory', 'memory_echoes', 'related_kept', 'place_kept'], cli: ['otr order', 'otr echoes', 'otr place ID'] } },
       { id: 'backups', title: 'A backup every day', text: 'A backup every day, one now with a command, and a restore that checks every file first.',

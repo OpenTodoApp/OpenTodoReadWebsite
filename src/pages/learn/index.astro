@@ -20,7 +20,7 @@ const all = await cases();
         const video = videoOf(c.id);
         return (
           <li class="learn-card">
-            <div class="learn-card-shot" style={`--focus: ${c.data.steps[0].focus}%`}><Shot name={c.data.steps[0].shot} alt="" eager={i === 0} widths={[640, 960, 1280, 1920]} sizes="(min-width: 960px) 650px, 170vw" /></div>
+            <div class="learn-card-shot" style={`--focus: ${c.data.steps[0].focus}%`}><Shot name={c.data.steps[0].shot} alt="" eager={i === 0} widths={[640, 960, 1280, 1920]} sizes="(min-width: 700px) 1000px, 170vw" /></div>
             <h2><a href={caseHref(c)}>{c.data.title}</a></h2>
             <p>{c.data.summary}</p>
             {video && <p class="learn-card-meta"><Icon name="play" size={14} />{Math.round(video.duration)} second video</p>}

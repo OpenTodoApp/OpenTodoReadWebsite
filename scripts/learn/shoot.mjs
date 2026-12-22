@@ -12,7 +12,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { DatabaseSync } from 'node:sqlite';
 import { chromium } from '@playwright/test';
-import { KEPT, SOURCES, answer } from './sample.mjs';
+import { KEPT, ROUTE, SOURCES, answer } from './sample.mjs';
 
 const bin = process.env.OTR_BIN;
 if (!bin) throw new Error('OTR_BIN: the path of the app to photograph (see the top of this file)');
@@ -80,25 +80,29 @@ async function seed(call, data) {
   for (const s of SOURCES) await call('POST', '/sources', { url: `${FEEDS}/${s.slug}/feed.xml`, folder: s.folder });
   const { items } = await call('GET', '/items?show=all&limit=100');
   const byTitle = (title) => items.find((i) => i.title === title) ?? (() => { throw new Error(`no article "${title}"`); })();
+  const kept = new Map();
   const db = new DatabaseSync(path.join(data, 'read.db'));
   db.exec('PRAGMA busy_timeout = 5000');
   for (const [days, , title, , category, marks] of KEPT) {
     const item = byTitle(title);
-    const { kept } = await call('POST', '/memory', { itemId: item.id, category });
-    for (const [quote, note] of marks) await call('POST', `/memory/${kept.id}/marks`, { quote, note });
+    const { kept: copy } = await call('POST', '/memory', { itemId: item.id, category });
+    for (const [quote, note] of marks) await call('POST', `/memory/${copy.id}/marks`, { quote, note });
     await call('PATCH', `/items/${item.id}`, { read: true });
+    kept.set(title, copy.id);
     // Only the day changes: the sample is kept today, and the case is about months ago.
     const at = Math.floor(Date.now() / 1000) - days * 86400;
-    db.prepare('UPDATE memory SET kept_at = ? WHERE id = ?').run(at, kept.id);
-    db.prepare('UPDATE marks SET created_at = ? WHERE memory_id = ?').run(at, kept.id);
+    db.prepare('UPDATE memory SET kept_at = ? WHERE id = ?').run(at, copy.id);
+    db.prepare('UPDATE marks SET created_at = ? WHERE memory_id = ?').run(at, copy.id);
   }
   db.close();
   await call('POST', '/memory/order');
+  const { route } = await call('POST', '/routes', { title: 'Is a heat pump right for our house?' });
+  for (const [title, bond, text] of ROUTE) await call('POST', `/routes/${route.id}/steps`, { keptId: kept.get(title), bond, text });
 }
 
 /** Plays each case's scene; `take` writes a picture of the window. */
 async function shoot(scheme, call, storageState) {
-  for (const [name, scene] of Object.entries({ five, find, watch, end })) {
+  for (const [name, scene] of Object.entries({ five, find, watch, route, end })) {
     if (only.length && !only.includes(name)) continue;
     const open = async () => {
       const context = await browser.newContext({ baseURL: APP, storageState, locale: 'en-US', colorScheme: scheme, viewport: { width: 1280, height: 800 }, deviceScaleFactor: 2, reducedMotion: 'reduce' });
@@ -152,6 +156,29 @@ async function watch(open) {
   await button('Edit watcher').click();
   await page.getByPlaceholder('https://ntfy.sh/').fill('https://ntfy.example.com/harbour-street');
   await take('tell');
+}
+
+/** A decision that takes months: a route through what was kept. */
+async function route(open) {
+  const { page, take, button } = await open();
+  await button('Routes').first().click();
+  await button(/^Is a heat pump right/).click();
+  await button(/^What a heat pump and a small server/).waitFor();
+  await take('line');
+  await button(/^What a heat pump and a small server/).click();
+  await take('turn');
+  await page.goto('/');
+  await button(/^Three winters/).first().click();
+  await button('Keep').click();
+  const card = button(/^Is a heat pump right/);
+  await card.waitFor();
+  await take('continue');
+  await card.click();
+  await page.goto('/routes');
+  await button(/^Is a heat pump right/).click();
+  await button('Walk it').click();
+  await button('The stop after').click();
+  await take('walk');
 }
 
 /** The five are read, one of them kept: last, because nothing is left to read after it. */
