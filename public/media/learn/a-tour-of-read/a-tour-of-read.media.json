@@ -1,0 +1,128 @@
+{
+  "release": "0.4.0",
+  "recordedOn": "2026-12-22",
+  "files": [
+    {
+      "name": "a-tour-of-read.mp4",
+      "kind": "video",
+      "bytes": 5286992,
+      "sha256": "889c0b038f3d17372f2f05c288dc843b88d8fccb7187503491f122a98ac607a8",
+      "duration": 56.8,
+      "cues": [
+        {
+          "from": 0,
+          "to": 6.9,
+          "text": "Everything. All you follow, in one list."
+        },
+        {
+          "from": 6.9,
+          "to": 14.3,
+          "text": "Read. Highlight the lines worth keeping."
+        },
+        {
+          "from": 14.3,
+          "to": 20.5,
+          "text": "Watchers. Follow a word across all your sources."
+        },
+        {
+          "from": 20.5,
+          "to": 27.3,
+          "text": "Later. Put an article off. It comes back when you say."
+        },
+        {
+          "from": 27.3,
+          "to": 34.6,
+          "text": "Today. Five to start with. The rest stays in Everything."
+        },
+        {
+          "from": 34.6,
+          "to": 40.917,
+          "text": "Memory. Find what you kept, months later."
+        },
+        {
+          "from": 40.917,
+          "to": 47.117,
+          "text": "Routes. Follow one question through what you kept."
+        },
+        {
+          "from": 47.117,
+          "to": 53.217,
+          "text": "On your phone. Swipe for later, tap to read."
+        },
+        {
+          "from": 53.217,
+          "to": 56.417,
+          "text": "OpenTodo Read. A reader you host yourself. Open source. read.open-todo.app"
+        }
+      ],
+      "transcript": "Everything. All you follow, in one list. The list of all new articles scrolls, then opens on one folder of sources. Read. Highlight the lines worth keeping. An article opens. Two sentences are selected and highlighted. Watchers. Follow a word across all your sources. The watcher Harbour Street lists two articles from two sources. One of them opens. Later. Put an article off. It comes back when you say. The bread recipe is put off until the weekend. It waits in Later. Today. Five to start with. The rest stays in Everything. Five articles, each with the reason why it is there. Then back to the full list. Memory. Find what you kept, months later. A search for heat pump finds the kept articles, then a page gathers the highlights, notes and articles about it. Routes. Follow one question through what you kept. The route \"Is a heat pump right for our house?\" goes from one kept article to the next. On your phone. Swipe for later, tap to read. On a phone, an article is swiped to later and another one opens. OpenTodo Read. A reader you host yourself. Open source. read.open-todo.app"
+    },
+    {
+      "name": "a-tour-of-read.webm",
+      "kind": "video",
+      "bytes": 4160669,
+      "sha256": "d8e1fcc713455f66a0086cf297c4bad9130d71e7b2007c87e75c8961262f0ece",
+      "duration": 56.8,
+      "cues": [
+        {
+          "from": 0,
+          "to": 6.9,
+          "text": "Everything. All you follow, in one list."
+        },
+        {
+          "from": 6.9,
+          "to": 14.3,
+          "text": "Read. Highlight the lines worth keeping."
+        },
+        {
+          "from": 14.3,
+          "to": 20.5,
+          "text": "Watchers. Follow a word across all your sources."
+        },
+        {
+          "from": 20.5,
+          "to": 27.3,
+          "text": "Later. Put an article off. It comes back when you say."
+        },
+        {
+          "from": 27.3,
+          "to": 34.6,
+          "text": "Today. Five to start with. The rest stays in Everything."
+        },
+        {
+          "from": 34.6,
+          "to": 40.917,
+          "text": "Memory. Find what you kept, months later."
+        },
+        {
+          "from": 40.917,
+          "to": 47.117,
+          "text": "Routes. Follow one question through what you kept."
+        },
+        {
+          "from": 47.117,
+          "to": 53.217,
+          "text": "On your phone. Swipe for later, tap to read."
+        },
+        {
+          "from": 53.217,
+          "to": 56.417,
+          "text": "OpenTodo Read. A reader you host yourself. Open source. read.open-todo.app"
+        }
+      ],
+      "transcript": "Everything. All you follow, in one list. The list of all new articles scrolls, then opens on one folder of sources. Read. Highlight the lines worth keeping. An article opens. Two sentences are selected and highlighted. Watchers. Follow a word across all your sources. The watcher Harbour Street lists two articles from two sources. One of them opens. Later. Put an article off. It comes back when you say. The bread recipe is put off until the weekend. It waits in Later. Today. Five to start with. The rest stays in Everything. Five articles, each with the reason why it is there. Then back to the full list. Memory. Find what you kept, months later. A search for heat pump finds the kept articles, then a page gathers the highlights, notes and articles about it. Routes. Follow one question through what you kept. The route \"Is a heat pump right for our house?\" goes from one kept article to the next. On your phone. Swipe for later, tap to read. On a phone, an article is swiped to later and another one opens. OpenTodo Read. A reader you host yourself. Open source. read.open-todo.app"
+    },
+    {
+      "name": "a-tour-of-read-poster.jpg",
+      "kind": "poster",
+      "bytes": 106098,
+      "sha256": "78f3c72573258fdf9945c65e22de5f6766c6ba9eb0593470882d22e891c1dbdb"
+    },
+    {
+      "name": "a-tour-of-read.en.vtt",
+      "kind": "captions",
+      "bytes": 760,
+      "sha256": "c77bdb14698d5ae73ff005483b0b537a6860b5b2efcd60001b18dbda0e2ef11f"
+    }
+  ]
+}
