@@ -16,4 +16,10 @@ const blog = defineCollection({
   }),
 });
 
-export const collections = { blog };
+// The app's guide, copied by npm run guide:sync: never edited here.
+const guide = defineCollection({
+  loader: glob({ pattern: '*.md', base: './src/content/guide' }),
+  schema: z.object({ title: z.string().min(1), order: z.number() }),
+});
+
+export const collections = { blog, guide };

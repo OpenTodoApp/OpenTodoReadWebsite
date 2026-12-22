@@ -47,6 +47,8 @@ GitHub Actions runs them, OpenSpec validation and a build of the image on every 
   `publishedAt` is no later than the build day; the feed is `/blog/feed.xml`.
 - `src/data/openapi.json`: Read's OpenAPI description, from which `/docs/api/` is built (`src/lib/openapi.ts`, ported from
   OpenTodo's website). Refresh it from the app's main branch with `npm run api:sync`.
+- `src/content/guide/`: the app's guide (`docs/guide` in its repository), shown at `/docs/guide/`, where the app's question
+  marks link. Never edit it here: refresh it with `npm run guide:sync`.
 - `src/lib/features.ts`: every feature on `/features/`, with its screen and its API routes, MCP tools and `otr` commands.
 - `src/pages/support/`: how to help; the buttons (`CoffeeButton`, `SponsorButton`, `DiscordButton`) are drawn by the
   site, as on OpenTodo's website.

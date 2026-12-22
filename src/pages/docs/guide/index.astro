@@ -1,0 +1,23 @@
+---
+// The guide: what each part of Read is for, from the app's docs/guide (npm run guide:sync).
+import { getCollection } from 'astro:content';
+import Base from '../../../layouts/Base.astro';
+import { firstWords } from '../../../lib/guide';
+const pages = (await getCollection('guide')).sort((a, b) => a.data.order - b.data.order);
+---
+<Base title="Guide" description="What each part of OpenTodo Read is for and how to use it: the five, the memory, routes, collections, sources, rules and the AI.">
+  <div class="page-head">
+    <div class="wrap">
+      <p class="kicker"><a href="/docs/">Docs</a></p>
+      <h1>Guide</h1>
+      <p class="lede">What each part of Read is for. The question mark beside a title in the app opens the same pages.</p>
+    </div>
+  </div>
+  <section class="lp-sec docs-sec">
+    <div class="wrap">
+      <ul class="docs-grid">
+        {pages.map((p) => <li><a href={`/docs/guide/${p.id}/`}><strong>{p.data.title}</strong><span>{firstWords(p.body)}</span></a></li>)}
+      </ul>
+    </div>
+  </section>
+</Base>
