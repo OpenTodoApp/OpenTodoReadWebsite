@@ -1,0 +1,165 @@
+// The pictures of Learn: starts a real OpenTodo Read on an empty folder, gives it the made-up sources of sample.mjs and
+// photographs the screens of each case, in light and dark, into src/assets/shots/learn-*.png (2x).
+//
+//   OTR_BIN=/path/to/opentodoread node scripts/learn/shoot.mjs [case ...]
+//
+// Build the app first, in OpenTodoRead: (cd web && npm ci && npm run build) && go build -o /tmp/opentodoread ./cmd/opentodoread
+// SERVE=1 leaves the app running after the seed, to look around or to film: the address and the sign-in are printed.
+import { spawn } from 'node:child_process';
+import fs from 'node:fs';
+import http from 'node:http';
+import os from 'node:os';
+import path from 'node:path';
+import { DatabaseSync } from 'node:sqlite';
+import { chromium } from '@playwright/test';
+import { KEPT, SOURCES, answer } from './sample.mjs';
+
+const bin = process.env.OTR_BIN;
+if (!bin) throw new Error('OTR_BIN: the path of the app to photograph (see the top of this file)');
+const FEEDS = 'http://127.0.0.1:4401';
+const APP = 'http://127.0.0.1:4402';
+const ACCOUNT = { name: 'Robin', email: 'robin@example.com', password: 'a long sample password', code: 'sample-setup-code' };
+const out = path.resolve('src/assets/shots');
+const only = process.argv.slice(2);
+
+const browser = await chromium.launch(process.env.CHROMIUM ? { executablePath: process.env.CHROMIUM } : {});
+const feeds = http.createServer((req, res) => {
+  const page = answer(req.url ?? '/', FEEDS);
+  if (!page) return void res.writeHead(404).end();
+  res.writeHead(200, { 'Content-Type': page.type }).end(page.body);
+}).listen(4401, '127.0.0.1');
+
+const until = async (what, ask) => {
+  for (let i = 0; i < 100; i++) {
+    const answer = await ask().catch(() => undefined);
+    if (answer) return answer;
+    await new Promise((r) => setTimeout(r, 200));
+  }
+  throw new Error(`waited 20 s for ${what}`);
+};
+
+try {
+  // A scene reads and puts off articles, so each scheme starts from an app of its own.
+  for (const scheme of process.env.SERVE ? ['light'] : ['light', 'dark']) await run(scheme);
+} finally {
+  await browser.close();
+  feeds.close();
+}
+
+async function run(scheme) {
+  const data = fs.mkdtempSync(path.join(os.tmpdir(), 'read-learn-'));
+  const app = spawn(bin, { stdio: ['ignore', 'ignore', 'inherit'], env: { PATH: process.env.PATH, HOME: data, OTR_DATA_DIR: data, OTR_ADDR: '127.0.0.1:4402', OTR_PUBLIC_URL: APP, OTR_ALLOW_PRIVATE: 'true', OTR_SETUP_CODE: ACCOUNT.code, OTR_BACKUPS: '0', OTR_LOG_LEVEL: 'error' } });
+  const stopped = new Promise((done) => app.once('exit', done));
+  try {
+    await until('the app', async () => (await fetch(`${APP}/readyz`)).ok);
+    const owner = await browser.newContext({ baseURL: APP, extraHTTPHeaders: { Origin: APP } });
+    const call = async (method, url, body) => {
+      const r = await owner.request.fetch(`/api/v1${url}`, { method, data: body });
+      if (!r.ok()) throw new Error(`${method} ${url}: ${r.status()} ${await r.text()}`);
+      return r.status() === 204 ? undefined : r.json().catch(() => undefined);
+    };
+    await call('POST', '/setup', ACCOUNT);
+    await seed(call, data);
+    if (process.env.SERVE) {
+      console.log(`${APP}  ${ACCOUNT.email}  ${ACCOUNT.password}  (Ctrl+C to stop)`);
+      await new Promise((stop) => process.once('SIGINT', stop));
+    } else {
+      await shoot(scheme, call, await owner.storageState());
+    }
+  } finally {
+    app.kill();
+    await stopped;
+    fs.rmSync(data, { recursive: true, force: true });
+  }
+}
+
+/** Follows the sources, keeps and highlights what was "read months ago", and leaves the last two days unread. */
+async function seed(call, data) {
+  await call('POST', '/watchers', { words: 'Harbour Street' });
+  await call('POST', '/rules', { words: ['database'], field: 'any', action: 'label', label: 'Databases' });
+  for (const s of SOURCES) await call('POST', '/sources', { url: `${FEEDS}/${s.slug}/feed.xml`, folder: s.folder });
+  const { items } = await call('GET', '/items?show=all&limit=100');
+  const byTitle = (title) => items.find((i) => i.title === title) ?? (() => { throw new Error(`no article "${title}"`); })();
+  const db = new DatabaseSync(path.join(data, 'read.db'));
+  db.exec('PRAGMA busy_timeout = 5000');
+  for (const [days, , title, , category, marks] of KEPT) {
+    const item = byTitle(title);
+    const { kept } = await call('POST', '/memory', { itemId: item.id, category });
+    for (const [quote, note] of marks) await call('POST', `/memory/${kept.id}/marks`, { quote, note });
+    await call('PATCH', `/items/${item.id}`, { read: true });
+    // Only the day changes: the sample is kept today, and the case is about months ago.
+    const at = Math.floor(Date.now() / 1000) - days * 86400;
+    db.prepare('UPDATE memory SET kept_at = ? WHERE id = ?').run(at, kept.id);
+    db.prepare('UPDATE marks SET created_at = ? WHERE memory_id = ?').run(at, kept.id);
+  }
+  db.close();
+  await call('POST', '/memory/order');
+}
+
+/** Plays each case's scene; `take` writes a picture of the window. */
+async function shoot(scheme, call, storageState) {
+  for (const [name, scene] of Object.entries({ five, find, watch, end })) {
+    if (only.length && !only.includes(name)) continue;
+    const open = async () => {
+      const context = await browser.newContext({ baseURL: APP, storageState, locale: 'en-US', colorScheme: scheme, viewport: { width: 1280, height: 800 }, deviceScaleFactor: 2, reducedMotion: 'reduce' });
+      const page = await context.newPage();
+      page.setDefaultTimeout(8000);
+      await page.goto('/');
+      const take = async (shot) => {
+        await page.waitForTimeout(600);
+        await page.screenshot({ path: path.join(out, `learn-${name}${shot && `-${shot}`}-${scheme}.png`) });
+      };
+      return { page, take, button: (label) => page.getByRole('button', { name: label }).filter({ visible: true }) };
+    };
+    await scene(open, call);
+  }
+}
+
+/** A morning in five articles. */
+async function five(open) {
+  const { page, take, button } = await open();
+  await take('list');
+  await button(/^Three winters/).first().click();
+  await take('article');
+  const row = page.locator('li', { hasText: 'A loaf that waits for you' }).first();
+  await row.hover();
+  await row.getByRole('button', { name: /^Later/ }).click();
+  await take('later');
+}
+
+/** You read it somewhere, months ago. */
+async function find(open) {
+  const { page, take, button } = await open();
+  await button('Memory').click();
+  await page.getByPlaceholder('Search texts, highlights and notes').fill('heat pump');
+  await button(/What do I know about/).waitFor();
+  await take('ask');
+  await button(/What do I know about/).click();
+  await page.getByText('Your words').waitFor();
+  await take('know');
+  await button(/^Does an old house need/).first().click();
+  await page.locator('mark').first().waitFor();
+  await take('open');
+}
+
+/** Follow one street, not the whole news. */
+async function watch(open) {
+  const { page, take, button } = await open();
+  await button(/^Harbour Street/).first().click();
+  await take('found');
+  await button(/^A cycle lane by the water/).first().click();
+  await take('read');
+  await button('Edit watcher').click();
+  await page.getByPlaceholder('https://ntfy.sh/').fill('https://ntfy.example.com/harbour-street');
+  await take('tell');
+}
+
+/** The five are read, one of them kept: last, because nothing is left to read after it. */
+async function end(open, call) {
+  const { page, take, button } = await open();
+  const { picks } = await call('GET', '/today');
+  for (const p of picks.filter((p) => !p.read)) await button(p.title).first().click();
+  await call('POST', '/memory', { itemId: picks[0].id });
+  await page.goto('/');
+  await take('');
+}

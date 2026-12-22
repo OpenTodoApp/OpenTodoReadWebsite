@@ -3,7 +3,7 @@ import AxeBuilder from '@axe-core/playwright';
 
 // Every page, at 360 and 1280 px, in light and dark: no serious or critical axe violation (WCAG 2.2 AA),
 // no horizontal scroll, no error in the console (which includes anything the CSP refuses).
-const pages = ['/', '/run/', '/run/install/', '/agents/', '/ecosystem/', '/features/', '/docs/', '/docs/agents-without-a-key/', '/docs/claude/', '/docs/api/', '/docs/api/your-five/', '/docs/api/mail/', '/docs/api/schemas/', '/blog/', '/blog/an-early-look/', '/blog/read-is-in-beta/', '/support/', '/404.html'];
+const pages = ['/', '/run/', '/run/install/', '/agents/', '/ecosystem/', '/features/', '/learn/', '/learn/a-morning-in-five/', '/learn/find-what-you-read/', '/learn/follow-one-street/', '/docs/', '/docs/agents-without-a-key/', '/docs/claude/', '/docs/api/', '/docs/api/your-five/', '/docs/api/mail/', '/docs/api/schemas/', '/blog/', '/blog/an-early-look/', '/blog/read-is-in-beta/', '/support/', '/404.html'];
 for (const scheme of ['light', 'dark'] as const) {
   for (const width of [360, 1280]) {
     test.describe(`${scheme} ${width}px`, () => {

@@ -48,6 +48,9 @@ GitHub Actions runs them, OpenSpec validation and a build of the image on every 
 - `src/data/openapi.json`: Read's OpenAPI description, from which `/docs/api/` is built (`src/lib/openapi.ts`, ported from
   OpenTodo's website). Refresh it from the app's main branch with `npm run api:sync`.
 - `src/lib/features.ts`: every feature on `/features/`, with its screen and its API routes, MCP tools and `otr` commands.
+- `src/content/learn/<case>.md`: one real case each for `/learn/`, in steps with a picture. Its pictures are
+  `src/assets/shots/learn-*`, its video, when there is one, `public/media/learn/<case>/` (`src/lib/media.ts` says which
+  files). A blog post shows one of the videos with `video: <case>` in its front matter.
 - `src/pages/support/`: how to help; the buttons (`CoffeeButton`, `SponsorButton`, `DiscordButton`) are drawn by the
   site, as on OpenTodo's website.
 
@@ -56,6 +59,13 @@ GitHub Actions runs them, OpenSpec validation and a build of the image on every 
 Run the app (`make run` in OpenTodoRead) with sample feeds, in English (`locale: en-US`), at 1280 x 800 and 390 x 844
 with `deviceScaleFactor: 2`, in light and dark. Use made-up sources, never real people. Replace the files in
 `src/assets/shots/` with the same names.
+
+The pictures of Learn are taken by a script, from sources made up in `scripts/learn/sample.mjs`:
+
+```bash
+OTR_BIN=/path/to/opentodoread node scripts/learn/shoot.mjs          # all of them, in about 30 seconds
+OTR_BIN=/path/to/opentodoread SERVE=1 node scripts/learn/shoot.mjs  # or only the app, ready to look at or to film
+```
 
 ## Deploy with Coolify
 

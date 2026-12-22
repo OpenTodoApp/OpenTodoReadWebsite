@@ -1,5 +1,5 @@
 // Checks the built site (dist/): every page has a title, a description, a canonical link, a social
-// image and exactly one <h1>; every image has alt; every internal link and anchor leads to a built page;
+// image and exactly one <h1>; every video is ours, small, captioned and waits to be played; every image has alt; every internal link and anchor leads to a built page;
 // no script comes from another origin but the self-hosted analytics; no emoji is used as an icon.
 import fs from 'node:fs';
 import path from 'node:path';
@@ -25,6 +25,17 @@ for (const [file, doc] of docs) {
   need(doc.querySelector('meta[property="og:image"]'), 'no social image');
   need(doc.querySelectorAll('h1').length === 1, `${doc.querySelectorAll('h1').length} <h1>`);
   for (const img of doc.querySelectorAll('img')) need(img.hasAttribute('alt'), `an image without alt (${img.getAttribute('src')})`);
+  for (const v of doc.querySelectorAll('video')) {
+    for (const a of ['controls', 'muted', 'playsinline']) need(v.hasAttribute(a), `a video without ${a}`);
+    need(!v.hasAttribute('autoplay') && v.getAttribute('preload') === 'none', 'a video that loads or plays on its own');
+    need(v.querySelector('track[kind=captions]'), 'a video without captions');
+    const files = [v.getAttribute('poster'), ...v.querySelectorAll('source, track').map((s) => s.getAttribute('src'))];
+    for (const src of files) {
+      const f = path.join(root, (src ?? '').split('?')[0]);
+      if (!src?.startsWith('/media/') || !fs.existsSync(f)) problems.push(`${at}: no video file ${src}`);
+      else need(fs.statSync(f).size <= 6 * 1024 * 1024, `${src} is larger than 6 MB`);
+    }
+  }
   for (const s of doc.querySelectorAll('script[src]')) need(s.getAttribute('src').startsWith('/') || s.getAttribute('src') === ANALYTICS, `a script from another origin (${s.getAttribute('src')})`);
   const text = doc.querySelector('body')?.textContent ?? '';
   need(!emoji.test(text.replace(/[✓→←↗©]/g, '')), 'an emoji in the text: use <Icon>');

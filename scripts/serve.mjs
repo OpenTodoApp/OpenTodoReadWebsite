@@ -6,7 +6,7 @@ import path from 'node:path';
 
 const port = Number(process.argv[2] ?? 4321);
 const root = path.resolve('dist');
-const MIME = { '.html': 'text/html; charset=utf-8', '.css': 'text/css', '.js': 'text/javascript', '.json': 'application/json', '.svg': 'image/svg+xml', '.png': 'image/png', '.webp': 'image/webp', '.avif': 'image/avif', '.jpg': 'image/jpeg', '.woff2': 'font/woff2', '.xml': 'application/xml', '.txt': 'text/plain' };
+const MIME = { '.html': 'text/html; charset=utf-8', '.css': 'text/css', '.js': 'text/javascript', '.json': 'application/json', '.svg': 'image/svg+xml', '.png': 'image/png', '.webp': 'image/webp', '.avif': 'image/avif', '.jpg': 'image/jpeg', '.woff2': 'font/woff2', '.mp4': 'video/mp4', '.webm': 'video/webm', '.vtt': 'text/vtt', '.xml': 'application/xml', '.txt': 'text/plain' };
 const nginx = fs.readFileSync(new URL('../nginx.conf', import.meta.url), 'utf8');
 const csp = /Content-Security-Policy "([^"]+)"/.exec(nginx)?.[1];
 if (!csp) throw new Error('serve: no Content-Security-Policy in nginx.conf');

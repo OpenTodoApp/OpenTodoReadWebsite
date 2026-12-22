@@ -6,7 +6,7 @@ import { ECOSYSTEM, SITE } from '../lib/site';
 import type { IconName } from '../lib/icons';
 const year = new Date().getFullYear();
 const groups: [string, [string, string][]][] = [
-  ['Read', [['Features', '/features/'], ['Run it', '/run/'], ['Install', '/run/install/'], ['For agents', '/agents/'], ['Docs', '/docs/'], ['Blog', '/blog/'], ['Try the demo', SITE.demo]]],
+  ['Read', [['Features', '/features/'], ['Learn', '/learn/'], ['Run it', '/run/'], ['Install', '/run/install/'], ['For agents', '/agents/'], ['Docs', '/docs/'], ['Blog', '/blog/'], ['Try the demo', SITE.demo]]],
   ['Ecosystem', [...ECOSYSTEM.filter((a) => a.id !== 'read').map((a) => [a.name, a.href] as [string, string]), ['How they fit', '/ecosystem/']]],
   ['Project', [['Support Read', '/support/'], ['Source code', SITE.repo], ['Changelog', SITE.changelog], ['Plan', SITE.plan], ['Security', SITE.security]]],
 ];
