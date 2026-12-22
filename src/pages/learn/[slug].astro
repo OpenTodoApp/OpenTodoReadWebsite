@@ -1,0 +1,59 @@
+---
+// One case: what the reader would say, the video if there is one, the steps with a picture each, good to know, and
+// the features it used with their commands.
+import { render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import Icon from '../../components/Icon.astro';
+import PromoVideo from '../../components/PromoVideo.astro';
+import Shot from '../../components/Shot.astro';
+import { caseHref, cases, featuresOf, type Case } from '../../lib/learn';
+import { videoObject, videoOf } from '../../lib/media';
+import { SITE } from '../../lib/site';
+
+export async function getStaticPaths() {
+  const all = await cases();
+  return all.map((entry, i) => ({ params: { slug: entry.id }, props: { entry, next: all[(i + 1) % all.length] } }));
+}
+const { entry, next } = Astro.props as { entry: Case; next: Case };
+const d = entry.data;
+const { Content } = await render(entry);
+const video = videoOf(entry.id);
+const ld = video && { '@context': 'https://schema.org', ...videoObject(entry.id, d.title, d.summary) };
+---
+<Base title={d.title} description={d.summary}>
+  {ld && <script slot="head" type="application/ld+json" set:html={JSON.stringify(ld).replace(/</g, '\\u003c')} />}
+  <div class="page-head learn-head">
+    <div class="wrap">
+      <p class="kicker"><a href="/learn/">Learn</a></p>
+      <h1>{d.title}</h1>
+      <blockquote>{d.need}</blockquote>
+      <p class="lede">{d.summary}</p>
+    </div>
+  </div>
+  <div class="wrap learn-case">
+    {video && <PromoVideo slug={entry.id} title={d.title} />}
+    <ol class="learn-steps">
+      {d.steps.map((s, i) => (
+        <li>
+          <h2>{s.title}</h2>
+          <p>{s.text}</p>
+          <figure class="lp-shot learn-shot" style={`--focus: ${s.focus}%`}><Shot name={s.shot} alt={s.alt} eager={i === 0 && !video} sizes="(min-width: 1100px) 1000px, (min-width: 640px) 100vw, 200vw" /></figure>
+        </li>
+      ))}
+    </ol>
+    <section class="learn-more prose" aria-labelledby="good-title">
+      <h2 id="good-title">Good to know</h2>
+      <Content />
+    </section>
+    <section class="learn-uses" aria-labelledby="uses-title">
+      <h2 id="uses-title">What it used</h2>
+      <ul>
+        {featuresOf(entry).map((f) => <li><a href={`/features/#${f.id}`}>{f.title}</a>{f.access.cli && <code>{f.access.cli[0]}</code>}</li>)}
+      </ul>
+    </section>
+    <div class="cta-row learn-end">
+      <a class="btn btn-primary" href={SITE.demo}>Try the demo <Icon name="arrow-right" size={18} /></a>
+      <a class="btn btn-secondary" href={caseHref(next)}>Next: {next.data.title}</a>
+    </div>
+  </div>
+</Base>
