@@ -14,7 +14,7 @@ OpenTodo Read is the answer I wanted for myself. It is the third app of the Open
 
 Each morning Read looks at everything that came in and chooses five articles, at most two from one source. Every pick says why it is there: several of your sources cover it, it follows up something you kept, you read that source a lot, a rule of yours, or it is simply new. You can move those signals up and down, and a thumb on a pick teaches it what you want more or less of. With an AI you choose, you can also tell it in a sentence.
 
-After the five, it asks: done, or keep going? The rest waits in Unread, never as a debt.
+After the five, it asks: done, or keep going? The rest waits in Everything, never as a debt.
 
 ## A memory, not a pile of bookmarks
 
