@@ -2,7 +2,7 @@
 order: 1
 title: A morning in five articles
 need: "I open my reader, see everything that came in, and close it again."
-summary: Twenty-nine articles came in since yesterday. Read them in five minutes, and stop without feeling behind.
+summary: Twenty-nine articles came in since yesterday. Read five of them in five minutes, and stop without feeling behind.
 features: [five, why, later, how]
 steps:
   - title: Open Read. Five are waiting.
