@@ -1,27 +1,25 @@
 ---
-title: "I made a reader. OpenTodo stays a task manager."
-summary: OpenTodo Read is a separate app for people who follow too much, me first. Why I made it, what it already does as a reader, and what is still missing.
+title: "OpenTodo Read, a self-hosted feed reader"
+summary: It is a new app, separate from OpenTodo. Why I needed it, what it does and what is still missing.
 publishedAt: 2026-12-22T17:05:00Z
 author: raffaele
 category: news
 video: a-tour-of-read
 ---
 
-First of all, don't worry: this is not a new feature of OpenTodo. I promised that OpenTodo would stay focused on what it is for, and it does. There is no feed hiding in your task list, and there won't be.
+First of all, don't worry: this is not a new feature of OpenTodo. I promised that OpenTodo would stay a task manager, and it does. I won't put feeds in it.
 
-OpenTodo Read is a separate app. You install it on its own, and if you never do, nothing changes for you. If you use both, you can connect them. More on that below.
+OpenTodo Read is a separate app. If you don't install it, nothing changes for you. If you use both, you can connect them, and I explain how below.
 
-## My problem
+## Why
 
-I follow too much. Every time I opened my reader I found a full container. I felt overwhelmed, picked something more or less at random, and closed it.
+I follow too much. Every time I opened my feed reader it was full, I felt overwhelmed, I picked something more or less at random and closed it. A week later I couldn't find what I had read.
 
-And what I did read, I soon forgot. A week later I couldn't find it again.
+I wanted to see everything, have some help with where to start, and be able to find things again later.
 
-I wanted a reader where I can see everything, but where I also know where to start. And I wanted it to remember what I read.
+## What it does
 
-## What it is
-
-Read is first of all a reader. You follow sites, blogs and newsletters, you put them in folders, and everything they publish is there, newest first. If you have an OPML file from another reader, it goes straight in.
+It is a normal feed reader to begin with. You follow sites, blogs and newsletters, you put them in folders, and everything they publish is there, newest first. You can import an OPML file from another reader.
 
 <figure>
   <picture>
@@ -31,66 +29,62 @@ Read is first of all a reader. You follow sites, blogs and newsletters, you put 
   <figcaption>Everything that came in, newest first. The articles in these pictures are made up, the app is real.</figcaption>
 </figure>
 
-**None of this needs an AI.** You can use Read every day and never connect one.
+It works without AI. You can connect one if you want, and I come to that later.
 
-These are the parts I care about most:
+**Full text.** When a feed gives you only the first lines, Read gets the rest from the article's page and shows it in the same place.
 
-**The whole article.** When a feed gives you only the first lines, Read gets the rest from the article's page and shows it in the same place.
+**Later, collections and rules.** From the list you can put an article off until tonight or the weekend, put it in a collection, or skip it. If you always do the same thing with some articles, you can write a rule for it.
 
-**Decide from the list.** Open an article, put it off until tonight or the weekend, file it in a collection, or skip it. If you do the same thing over and over, write a rule and Read does it for you.
+**Memory.** You can keep an article, with highlights and notes. The text is saved on your server, so you still have it if the site takes it down.
 
-**Keep what matters.** When an article is worth remembering, you keep it. The whole text stays on your server, with what you highlighted and your notes, even if the site takes it down.
+**Search.** It also searches by meaning, so you don't need to remember the exact words. When you open an article close to one you kept, Read tells you.
 
-**Find it again.** The search works by meaning too, so you can find an article without remembering the exact words. And when you open something close to what you already kept, Read tells you.
+**Watchers.** You give it a word, for example a product or the name of your street, and it collects the new articles that have it, from all your sources.
 
-**Follow a subject.** A watcher collects every new article that mentions a street, a product or a name, whichever of your sources it comes from.
-
-**A place to start.** Read opens on a page called Today, which suggests five articles to begin with. Each one says why it is there: other sources of yours write about the same thing, it follows up something you kept, or it is just new. It is only a suggestion. You don't lose the others: they are all under Everything and in their folders.
+**Today.** This is the first page you see. It suggests five articles to start with and says why it picked them, for example because several of your sources write about the same thing, or because you kept something similar. All the others are under Everything and in their folders.
 
 <figure>
   <picture>
     <source srcset="/media/blog/opentodo-stays-a-task-manager/five-dark.webp" media="(prefers-color-scheme: dark)" />
     <img src="/media/blog/opentodo-stays-a-task-manager/five-light.webp" width="1600" height="1092" loading="lazy" alt="Your five of today, each with a word on why it is there, and beside them how they were chosen from 29 articles, the next three in line and what is still to read" />
   </picture>
-  <figcaption>Today: five to start from, with the reasons. The rest is under Everything and in its folders.</figcaption>
+  <figcaption>The Today page. On the right, how the five were picked and what else there is to read.</figcaption>
 </figure>
 
-**Routes.** This is an idea I am playing with. You start from a question and put the articles you kept in a line, in the order that makes sense to you. Where one contradicts the others, the line bends ([here is an example](/learn/a-decision-that-takes-months/)). I don't know yet if other people will find it useful. I'd like to know.
+**Routes.** This one is an experiment. You write a question and put the articles you kept in a line under it, in the order you want. If an article contradicts the others, the line bends ([here is an example](/learn/a-decision-that-takes-months/)). I don't know if it is useful to anyone else, so tell me.
 
 <figure>
   <picture>
     <source srcset="/media/blog/opentodo-stays-a-task-manager/route-dark.webp" media="(prefers-color-scheme: dark)" />
     <img src="/media/blog/opentodo-stays-a-task-manager/route-light.webp" width="1520" height="1200" loading="lazy" alt="A route called: Is a heat pump right for an old house? Three kept articles on a line that bends at the second one, and three more offered at the end" />
   </picture>
-  <figcaption>A route: one question, three articles, and the point where the line bends.</figcaption>
+  <figcaption>A route with three articles. The second one contradicts the first.</figcaption>
 </figure>
 
-If you do want an AI, you bring your own key or a model on your own machine. It can write summaries and answer questions from your articles. And everything is on an API, a command line and an MCP server, so you can also build your own thing on top.
+If you want AI, you use your own key or a model on your own machine. It can write summaries and answer questions about your articles. There is also an API, a command line tool and an MCP server.
 
-The rest is as in OpenTodo: your server, one container, open source, no telemetry.
+Like OpenTodo, it is open source, it runs on your server in one container, and it has no telemetry.
 
 ## If you use OpenTodo
 
-You can link the two in Read's settings. You choose what goes across: the articles you put off for later, the ones suggested for today, what you keep, or only the ones you send by hand. They become tasks. Tick one in OpenTodo and it is read in Read, and the other way round.
+You can connect the two in Read's settings. It is off by default. You choose which articles become tasks in OpenTodo: the ones you put off for later, the ones suggested for today, the ones you keep, or only the ones you send by hand. When you complete the task, the article is marked as read, and when you read the article, the task is completed.
 
-It is off until you set it up, and you set it up in Read.
+## What is missing
 
-## It is early
+This is an early project. The first version came out this week and 0.4 came out today, so expect things to change. If you use a complete RSS app now, this is what you would miss:
 
-This is an early project. The first version came out this week, 0.4 is out today, and things still move around from one version to the next.
+- Podcasts are basic. You can follow one and play an episode, but it doesn't remember where you stopped and there is no queue.
+- There is no text to speech.
+- It can't follow a site that has no feed.
+- You can't use it with other reader apps, because it only has its own API.
+- On a phone you use it in the browser. The Android app has no signed release yet, and there is no iPhone app.
+- One server is for one person.
 
-If you are happy with a complete RSS app, Read will not replace it today. This is what you would miss:
+I use it with Docker. There are [templates for many other platforms](/run/install/), but I haven't tried most of them on the real platform.
 
-- **Podcasts are basic.** You can follow one and play an episode, but Read doesn't remember where you stopped and has no queue.
-- **It doesn't read articles aloud.**
-- **A site needs a feed.** If a page has none, Read can't follow it.
-- **Other reader apps can't connect to it.** It has its own API, not the ones they speak.
-- **On a phone you use it from the browser.** There is an Android app, without a signed release for now, and no iPhone app.
-- **It is for one person.** If two of you want it, you run two.
+## Try it
 
-I use it with Docker. There are [templates for many other platforms](/run/install/), but most of them have not been tried on the real thing yet.
-
-I still hope you'll try it. There is a [demo](https://demo-read.open-todo.app) if you just want a look, and this is all it takes on your own server:
+I hope you'll test it. There is a [demo](https://demo-read.open-todo.app), and to run it on your server:
 
 ```sh
 docker run -d --name read --restart unless-stopped \
@@ -102,4 +96,4 @@ Open port 8082 and type the setup code you find in `docker logs read`.
 
 If you already run Read, make a backup before you update to 0.4 (`otr backup`). Saved articles move into the memory, and you can only go back with a backup from before. If you have scripts, `otr save` is now `otr keep`, and the MCP tool `save_articles` is now `keep_articles`.
 
-Then tell me what doesn't work, on [Discord](https://discord.gg/mmSsuCRduD) or in the [issues on GitHub](https://github.com/OpenTodoApp/OpenTodoRead/issues). At this stage that helps me more than anything else.
+If something doesn't work, or you miss something, write me on [Discord](https://discord.gg/mmSsuCRduD) or open an [issue on GitHub](https://github.com/OpenTodoApp/OpenTodoRead/issues).
