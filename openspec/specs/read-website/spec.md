@@ -56,7 +56,7 @@ The site SHALL have a Learn section at `/learn/`: real cases, each told from wha
 - **THEN** its page shows the steps, and nothing says that a video is missing
 
 ### Requirement: Promo videos
-A case of Learn, and a blog post with `video` in its front matter, MAY show a promo video of the real app. It SHALL be served by the site from `public/media/learn/<slug>/` (MP4, optionally WebM, at most 6 MB each, a poster, English captions and a `<slug>.media.json` with its duration and transcript), without sound, with controls, never playing or loading before the visitor asks, and with its transcript under it.
+The Learn page SHALL open with a tour of the app's features on video. A case of Learn, and a blog post with `video` in its front matter, MAY show a promo video of the real app. It SHALL be served by the site from `public/media/learn/<slug>/` (MP4, optionally WebM, at most 6 MB each, a poster, English captions and a `<slug>.media.json` with its duration and transcript), without sound, with controls, never playing or loading before the visitor asks, and with its transcript under it.
 
 #### Scenario: A visitor who does not play it
 - **WHEN** a visitor opens a page with a video and does not press play
