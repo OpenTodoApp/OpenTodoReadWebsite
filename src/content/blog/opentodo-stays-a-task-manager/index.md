@@ -61,7 +61,27 @@ It works without AI. You can connect one if you want, and I come to that later.
   <figcaption>A route with three articles. The second one contradicts the first.</figcaption>
 </figure>
 
-If you want AI, you use your own key or a model on your own machine. It can write summaries and answer questions about your articles. There is also an API, a command line tool and an MCP server.
+**AI, if you want it.** You use your own key or a model on your own machine. It can write a summary of an article:
+
+<figure>
+  <picture>
+    <source srcset="/media/blog/opentodo-stays-a-task-manager/ai-summary-dark.webp" media="(prefers-color-scheme: dark)" />
+    <img src="/media/blog/opentodo-stays-a-task-manager/ai-summary-light.webp" width="1600" height="1231" loading="lazy" alt="An open article on three winters with a heat pump, with its summary above the text: one sentence and four points, and buttons to copy it" />
+  </picture>
+  <figcaption>A summary, above the article.</figcaption>
+</figure>
+
+You can also ask what you know about something, and it answers from the articles you kept, with your notes, and says which article each thing comes from:
+
+<figure>
+  <picture>
+    <source srcset="/media/blog/opentodo-stays-a-task-manager/ai-know-dark.webp" media="(prefers-color-scheme: dark)" />
+    <img src="/media/blog/opentodo-stays-a-task-manager/ai-know-light.webp" width="1600" height="1158" loading="lazy" alt="The answer to what I know about heat pumps: two short paragraphs with numbers that lead to the five kept articles listed below, beside the highlights and notes" />
+  </picture>
+  <figcaption>What I know about heat pumps. The numbers are the kept articles. Claude wrote the answers in these two pictures, from the prompts Read sends.</figcaption>
+</figure>
+
+There is also an API, a command line tool and an MCP server.
 
 Like OpenTodo, it is open source, it runs on your server in one container, and it has no telemetry.
 
