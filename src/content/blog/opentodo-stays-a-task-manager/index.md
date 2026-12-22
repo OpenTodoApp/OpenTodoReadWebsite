@@ -1,7 +1,7 @@
 ---
 title: "I made a reader. OpenTodo stays a task manager."
 summary: OpenTodo Read is a separate app for people who follow too much, me first. Why I made it, what it already does as a reader, and what is still missing.
-publishedAt: 2026-12-22T17:00:00Z
+publishedAt: 2026-12-22T17:05:00Z
 author: raffaele
 category: news
 ---
@@ -82,5 +82,7 @@ docker run -d --name read --restart unless-stopped \
 ```
 
 Open port 8082 and type the setup code you find in `docker logs read`.
+
+If you already run Read, make a backup before you update to 0.4 (`otr backup`). Saved articles move into the memory, and you can only go back with a backup from before. If you have scripts, `otr save` is now `otr keep`, and the MCP tool `save_articles` is now `keep_articles`.
 
 Then tell me what doesn't work, on [Discord](https://discord.gg/mmSsuCRduD) or in the [issues on GitHub](https://github.com/OpenTodoApp/OpenTodoRead/issues). At this stage that helps me more than anything else.
