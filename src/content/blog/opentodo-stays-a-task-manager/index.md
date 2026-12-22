@@ -4,6 +4,7 @@ summary: OpenTodo Read is a separate app for people who follow too much, me firs
 publishedAt: 2026-12-22T17:05:00Z
 author: raffaele
 category: news
+video: a-tour-of-read
 ---
 
 First of all, don't worry: this is not a new feature of OpenTodo. I promised that OpenTodo would stay focused on what it is for, and it does. There is no feed hiding in your task list, and there won't be.
