@@ -524,9 +524,6 @@ p, li, dd, figcaption, blockquote { text-wrap: pretty; }
 .btn-coffee:hover { background: #ffe433; }
 a.btn-coffee, a.btn-coffee:hover, a.btn-coffee:visited { color: #000; text-decoration: none; }
 /* "Join us on Discord": Discord's blurple and white in both themes (4.6:1, hover 6.4:1). */
-.btn-discord { background: #5865f2; color: #fff; border-color: #4752c4; box-shadow: 0 1px 2px rgb(15 23 42 / 0.12); }
-.btn-discord:hover { background: #4752c4; }
-a.btn-discord, a.btn-discord:hover, a.btn-discord:visited { color: #fff; text-decoration: none; }
 /* "Sponsor on GitHub": GitHub's light grey button with its pink heart in both themes. */
 .btn-sponsor { background: #f6f8fa; color: #24292f; border-color: #d0d7de; box-shadow: 0 1px 2px rgb(15 23 42 / 0.12); }
 .btn-sponsor:hover { background: #eaeef2; }
@@ -543,28 +540,23 @@ a.btn-sponsor, a.btn-sponsor:hover, a.btn-sponsor:visited { color: #24292f; text
 .support-note { margin: 0; background: var(--surface); border: 1px solid var(--line); border-radius: calc(var(--radius) + 4px); padding: clamp(1.25rem, 1rem + 1.5vw, 2rem); box-shadow: var(--pop-shadow); }
 .support-note blockquote { margin: 1rem 0 1.25rem; font-size: 1.0625rem; line-height: 1.7; color: var(--text); }
 .support-note blockquote p { margin: 0; }
+.support-note blockquote p + p { margin-top: 0.75rem; }
 .support-note figcaption { display: flex; align-items: center; gap: 0.6rem; font-weight: 600; }
 .support-note-icon { display: inline-grid; place-items: center; width: 44px; height: 44px; border-radius: 999px; background: var(--ot-hue-pink-soft); color: var(--ot-hue-pink-text); }
 .support-note-icon .icon { fill: currentColor; }
 .support-avatar { display: inline-grid; place-items: center; flex: none; width: 34px; height: 34px; border-radius: 999px; background: var(--accent); color: var(--on-accent); font-weight: 700; font-size: 0.9375rem; }
 .support-avatar-large { width: 56px; height: 56px; font-size: 1.4rem; }
-.support-line { display: flex; justify-content: center; gap: 0.5rem; align-items: flex-start; margin: 1rem 0 0; }
-.support-line .icon { flex: none; margin-top: 0.25em; color: var(--accent-text); }
-.support-callout { text-align: center; max-width: 50rem; margin: 0 auto; padding: clamp(2rem, 1.5rem + 2vw, 3rem) clamp(1.25rem, 1rem + 2vw, 3rem); border-radius: calc(var(--radius) + 6px); background: color-mix(in oklab, var(--ot-hue-pink-soft) 75%, var(--surface)); border: 1px solid color-mix(in oklab, var(--ot-hue-pink-text) 22%, transparent); }
-.support-callout h2 { margin: 0.85rem 0 0.6rem; }
-.support-callout .lede { margin: 0 auto 1.5rem; color: var(--text); }
 .support-monthly { margin: 0.75rem 0 0; }
-.support-more { text-align: center; max-width: 40rem; margin: clamp(2.5rem, 2rem + 2vw, 3.5rem) auto 1.25rem; font-size: 1.0625rem; color: var(--text); }
+.support-more { text-align: center; margin: 0 0 1.5rem; }
 .help-grid { list-style: none; margin: 0 auto; padding: 0; max-width: 64rem; display: grid; gap: 0.75rem; }
 .help-grid li { display: flex; gap: 0.75rem; align-items: flex-start; padding: 1rem 1.25rem; border-radius: var(--radius); background: var(--band); border: 1px solid var(--border); }
 .help-grid .icon { flex: none; margin-top: 0.15em; color: var(--accent-text); }
 @media (min-width: 640px) { .help-grid { grid-template-columns: repeat(2, 1fr); } }
-@media (min-width: 1024px) { .help-grid { grid-template-columns: repeat(6, 1fr); } .help-grid > :nth-child(-n+3) { grid-column: span 2; } .help-grid > :nth-child(n+4) { grid-column: span 3; } }
-.support-discord { margin-top: 1.75rem; }
+@media (min-width: 1024px) { .help-grid { grid-template-columns: repeat(3, 1fr); } }
 .support-signoff { display: flex; align-items: center; justify-content: center; gap: 1rem; }
 .support-thanks { margin: 0; font-size: clamp(1.25rem, 1.1rem + 0.6vw, 1.5rem); font-weight: 600; color: var(--strong); }
 .support-name { margin: 0.15rem 0 0; font-weight: 600; }
-@media (max-width: 639px) { .support-hero .cta-row .btn, .support-callout .cta-row .btn { flex: 1 1 100%; } }
+@media (max-width: 639px) { .support-hero .cta-row .btn { flex: 1 1 100%; } }
 
 /* Community links in the footer, as on OpenTodo's website. */
 .footer-community { margin-top: 2.5rem; padding-top: 1.25rem; border-top: 1px solid var(--line); }
