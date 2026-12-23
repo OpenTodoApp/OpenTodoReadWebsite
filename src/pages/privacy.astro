@@ -35,7 +35,7 @@ const day = (s: string) => new Date(`${s}T00:00:00Z`).toLocaleDateString('en-GB'
       <p>The demo at <a href={SITE.demo}>demo-read.open-todo.app</a> gives each visitor a private, short-lived copy with sample sources. It needs no sign-up, and copies are deleted after a day. Please don't enter personal information there.</p>
 
       <h2>This website</h2>
-      <p>read.open-todo.app counts page views with a self-hosted instance of Umami. It sets no cookies and stores no personal data or IP addresses, and the counts never leave the developer's own server. The site loads no other third-party scripts.</p>
+      <p>read.open-todo.app counts page views with a self-hosted instance of Umami. It sets no cookies and stores no personal data or IP addresses, and the counts are kept only on the developer's own server. It reaches that server through Cloudflare, which carries the traffic of this site and the demo and, to do so, sees each visitor's IP address. The site loads no other third-party scripts.</p>
 
       <h2>Changes and contact</h2>
       <p>When this policy changes, the date above changes with it, and the history is public in <a href={SITE.siteRepo}>the website's repository</a>. For questions, open an issue on <a href={`${SITE.repo}/issues/new`}>the app's issue tracker</a>.</p>
