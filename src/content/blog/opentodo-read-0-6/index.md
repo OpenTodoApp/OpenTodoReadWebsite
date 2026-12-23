@@ -34,7 +34,7 @@ The voices on some devices are not great. If you want a better one you can conne
 
 ## Sites without a feed
 
-Give Read the page where a site lists its news, and it follows that page. You see the articles it found before you follow it, and if it took the wrong part of the page you can choose another.
+Give Read the page where a site lists its news, and it follows that page. You see the articles it found before you follow it, and if it took the wrong part of the page you can choose another ([here is an example](/learn/a-site-without-a-feed/)).
 
 <figure>
   <picture>
@@ -66,7 +66,7 @@ When everyone writes about the same thing, you can mute it for a day, a week, a 
 
 - Any web page can go into the memory, also from a site you don't follow.
 - If you have an export from Pocket or Omnivore, you can import it.
-- Articles are copied to your device with their images, so you can read them on a train.
+- Articles are copied to your device with their images, so you can [read them on a train](/learn/two-hours-on-a-train/).
 - An article opens where you left it.
 - You can change the size of the text and the width of the column, and read a list from the oldest.
 - In a search, `-word` leaves something out and `"two words"` finds exactly those.
