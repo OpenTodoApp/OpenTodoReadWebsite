@@ -322,8 +322,6 @@ p, li, dd, figcaption, blockquote { text-wrap: pretty; }
 /* Shots beside text, and pictures inside the stage frames. */
 .lp-shot picture, .lp-phone picture { display: block; }
 .lp-shot img, .lp-phone img { display: block; width: 100%; height: auto; }
-.lp-shot-side { align-self: center; }
-@media (max-width: 639px) { .lp-shot-side { height: auto; } .lp-shot-side img { width: 100%; } }
 
 /* Lists with an icon in front of each line. */
 .lp-checks { list-style: none; margin: 1.5rem 0; padding: 0; display: grid; gap: 1rem; }
@@ -524,9 +522,6 @@ p, li, dd, figcaption, blockquote { text-wrap: pretty; }
 .btn-coffee:hover { background: #ffe433; }
 a.btn-coffee, a.btn-coffee:hover, a.btn-coffee:visited { color: #000; text-decoration: none; }
 /* "Join us on Discord": Discord's blurple and white in both themes (4.6:1, hover 6.4:1). */
-.btn-discord { background: #5865f2; color: #fff; border-color: #4752c4; box-shadow: 0 1px 2px rgb(15 23 42 / 0.12); }
-.btn-discord:hover { background: #4752c4; }
-a.btn-discord, a.btn-discord:hover, a.btn-discord:visited { color: #fff; text-decoration: none; }
 /* "Sponsor on GitHub": GitHub's light grey button with its pink heart in both themes. */
 .btn-sponsor { background: #f6f8fa; color: #24292f; border-color: #d0d7de; box-shadow: 0 1px 2px rgb(15 23 42 / 0.12); }
 .btn-sponsor:hover { background: #eaeef2; }
@@ -543,28 +538,23 @@ a.btn-sponsor, a.btn-sponsor:hover, a.btn-sponsor:visited { color: #24292f; text
 .support-note { margin: 0; background: var(--surface); border: 1px solid var(--line); border-radius: calc(var(--radius) + 4px); padding: clamp(1.25rem, 1rem + 1.5vw, 2rem); box-shadow: var(--pop-shadow); }
 .support-note blockquote { margin: 1rem 0 1.25rem; font-size: 1.0625rem; line-height: 1.7; color: var(--text); }
 .support-note blockquote p { margin: 0; }
+.support-note blockquote p + p { margin-top: 0.75rem; }
 .support-note figcaption { display: flex; align-items: center; gap: 0.6rem; font-weight: 600; }
 .support-note-icon { display: inline-grid; place-items: center; width: 44px; height: 44px; border-radius: 999px; background: var(--ot-hue-pink-soft); color: var(--ot-hue-pink-text); }
 .support-note-icon .icon { fill: currentColor; }
 .support-avatar { display: inline-grid; place-items: center; flex: none; width: 34px; height: 34px; border-radius: 999px; background: var(--accent); color: var(--on-accent); font-weight: 700; font-size: 0.9375rem; }
 .support-avatar-large { width: 56px; height: 56px; font-size: 1.4rem; }
-.support-line { display: flex; justify-content: center; gap: 0.5rem; align-items: flex-start; margin: 1rem 0 0; }
-.support-line .icon { flex: none; margin-top: 0.25em; color: var(--accent-text); }
-.support-callout { text-align: center; max-width: 50rem; margin: 0 auto; padding: clamp(2rem, 1.5rem + 2vw, 3rem) clamp(1.25rem, 1rem + 2vw, 3rem); border-radius: calc(var(--radius) + 6px); background: color-mix(in oklab, var(--ot-hue-pink-soft) 75%, var(--surface)); border: 1px solid color-mix(in oklab, var(--ot-hue-pink-text) 22%, transparent); }
-.support-callout h2 { margin: 0.85rem 0 0.6rem; }
-.support-callout .lede { margin: 0 auto 1.5rem; color: var(--text); }
 .support-monthly { margin: 0.75rem 0 0; }
-.support-more { text-align: center; max-width: 40rem; margin: clamp(2.5rem, 2rem + 2vw, 3.5rem) auto 1.25rem; font-size: 1.0625rem; color: var(--text); }
+.support-more { text-align: center; margin: 0 0 1.5rem; }
 .help-grid { list-style: none; margin: 0 auto; padding: 0; max-width: 64rem; display: grid; gap: 0.75rem; }
 .help-grid li { display: flex; gap: 0.75rem; align-items: flex-start; padding: 1rem 1.25rem; border-radius: var(--radius); background: var(--band); border: 1px solid var(--border); }
 .help-grid .icon { flex: none; margin-top: 0.15em; color: var(--accent-text); }
 @media (min-width: 640px) { .help-grid { grid-template-columns: repeat(2, 1fr); } }
-@media (min-width: 1024px) { .help-grid { grid-template-columns: repeat(6, 1fr); } .help-grid > :nth-child(-n+3) { grid-column: span 2; } .help-grid > :nth-child(n+4) { grid-column: span 3; } }
-.support-discord { margin-top: 1.75rem; }
+@media (min-width: 1024px) { .help-grid { grid-template-columns: repeat(3, 1fr); } }
 .support-signoff { display: flex; align-items: center; justify-content: center; gap: 1rem; }
 .support-thanks { margin: 0; font-size: clamp(1.25rem, 1.1rem + 0.6vw, 1.5rem); font-weight: 600; color: var(--strong); }
 .support-name { margin: 0.15rem 0 0; font-weight: 600; }
-@media (max-width: 639px) { .support-hero .cta-row .btn, .support-callout .cta-row .btn { flex: 1 1 100%; } }
+@media (max-width: 639px) { .support-hero .cta-row .btn { flex: 1 1 100%; } }
 
 /* Community links in the footer, as on OpenTodo's website. */
 .footer-community { margin-top: 2.5rem; padding-top: 1.25rem; border-top: 1px solid var(--line); }
@@ -625,10 +615,6 @@ a.btn-sponsor, a.btn-sponsor:hover, a.btn-sponsor:visited { color: #24292f; text
 
 /* ------------------------------------------------------------ features (/features/) */
 .feat-head h1 { font-size: clamp(2.2rem, 1.4rem + 3.4vw, 3.75rem); letter-spacing: -0.04em; line-height: 1.05; }
-.feat-promise { list-style: none; margin: 1.25rem 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.5rem; }
-.feat-promise li { display: inline-flex; align-items: center; gap: 0.45rem; padding: 0.4rem 0.85rem; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); font-size: 0.9375rem; }
-.feat-promise .icon { color: var(--accent-text); }
-.feat-promise strong { color: var(--strong); }
 .feat-jump { display: flex; flex-wrap: wrap; gap: 0.25rem 1.25rem; margin: 1.75rem 0 0; padding-top: 1rem; border-top: 1px solid var(--line); }
 .feat-jump a { display: inline-flex; align-items: center; gap: 0.4rem; min-height: 32px; font-weight: 600; color: var(--text); text-decoration: none; }
 .feat-jump a:hover { color: var(--accent-text); }
@@ -636,29 +622,11 @@ a.btn-sponsor, a.btn-sponsor:hover, a.btn-sponsor:visited { color: #24292f; text
 .feat-group { padding-block: clamp(3rem, 2rem + 4vw, 6rem); scroll-margin-top: 1rem; }
 .feat-group-head { margin-bottom: clamp(1.5rem, 1rem + 2vw, 3rem); }
 .feat-group-head h2 { font-size: clamp(1.7rem, 1.25rem + 1.8vw, 2.6rem); letter-spacing: -0.03em; margin: 0 0 0.35rem; }
-.feat-group-head p { margin: 0; color: var(--muted); font-size: 1.0625rem; }
-.feat { display: grid; gap: 1.5rem; align-items: center; scroll-margin-top: 1rem; }
-.feat + .feat { margin-top: clamp(3rem, 2rem + 4vw, 6rem); }
-.feat > * { min-width: 0; }
-@media (min-width: 1024px) {
-  .feat { grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); gap: 3.5rem; }
-  .feat.feat-tall { grid-template-columns: minmax(0, 1fr) minmax(0, 0.75fr); }
-  .feat-flip .feat-text { order: 2; }
-}
-.feat-text h3 { font-size: clamp(1.25rem, 1.1rem + 0.6vw, 1.6rem); letter-spacing: -0.02em; margin: 0 0 0.6rem; }
-.feat-text h3 a { color: var(--strong); text-decoration: none; }
-.feat-text h3 a:hover { text-decoration: underline; }
-.feat-text > p { color: var(--text); margin: 0 0 1.25rem; }
 .feat-access { margin: 0; display: grid; gap: 0.5rem; padding: 0.85rem 1rem; border-radius: var(--radius); border: 1px solid var(--line); background: var(--surface); }
 .feat-access > div { display: grid; grid-template-columns: 2.75rem minmax(0, 1fr); gap: 0.6rem; align-items: baseline; }
 .feat-access dt { font-size: 0.75rem; font-weight: 700; letter-spacing: 0.05em; color: var(--accent-text); }
 .feat-access dd { margin: 0; display: flex; flex-wrap: wrap; gap: 0.3rem; }
 .feat-access code { font-size: 0.8125rem; padding: 0.1rem 0.4rem; border-radius: 6px; background: var(--band); border: 1px solid var(--line); color: var(--strong); overflow-wrap: anywhere; }
-.feat-only { display: flex; gap: 0.5rem; align-items: flex-start; margin: 0; padding: 0.85rem 1rem; border-radius: var(--radius); border: 1px dashed var(--line); color: var(--muted); font-size: 0.9375rem; }
-.feat-only .icon { flex: none; margin-top: 0.2em; color: var(--faint); }
-.feat-shot { margin: 0; border-radius: calc(var(--radius) + 2px); overflow: hidden; border: 1px solid var(--line); box-shadow: var(--pop-shadow); background: var(--surface); }
-.feat-shot img { display: block; width: 100%; height: auto; }
-.feat-tall .feat-shot { max-width: 30rem; justify-self: center; }
 
 .lp-more { margin: 1.5rem 0 0; }
 
@@ -716,9 +684,6 @@ a.btn-sponsor, a.btn-sponsor:hover, a.btn-sponsor:visited { color: #24292f; text
 }
 .feat-access a { text-decoration: none; }
 .feat-access a:hover code { border-color: var(--accent); }
-.feat-term { margin: 0; }
-.feat-term pre { margin: 0; background: #0b1311; color: #d7e3de; border-color: rgb(255 255 255 / 0.08); font-size: 0.8125rem; line-height: 1.6; box-shadow: var(--pop-shadow); }
-.feat-term figcaption { margin-top: 0.6rem; font-size: 0.875rem; color: var(--muted); }
 
 /* Install: what you have, then one card per platform. */
 .inst-groups { list-style: none; margin: 0 0 1rem; padding: 0; display: grid; gap: 1rem; grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr)); }
@@ -748,7 +713,7 @@ a.btn-sponsor, a.btn-sponsor:hover, a.btn-sponsor:visited { color: #24292f; text
 .run-platforms strong { color: var(--strong); }
 .run-platforms a > span > span { color: var(--muted); font-size: 0.9375rem; }
 .lp-more-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.5rem 1.5rem; margin: 0 0 1.5rem; }
-.lp-flip > :first-child { order: 2; }
+
 
 /* ------------------------------------------------------------------- learn */
 .learn-list { padding-bottom: clamp(3.5rem, 2.5rem + 4vw, 6rem); }
@@ -796,3 +761,54 @@ a.btn-sponsor, a.btn-sponsor:hover, a.btn-sponsor:visited { color: #24292f; text
 
 /* The narrowest phones: the longer "Prova la demo" fits beside the name. */
 @media (max-width: 379px) { .site-header .header-demo { padding-inline: 0.45rem; font-size: 0.8125rem; } }
+
+/* The home stage, the devices and the feature cards: as on OpenTodo Family's website (keep the two alike). */
+.lp-hero h1 { max-width: 21ch; font-size: clamp(2.2rem, 1.3rem + 4vw, 4rem); }
+/* The hero: a computer with a phone in front of it; on a narrow screen, one under the other. */
+.lp-hero { padding-bottom: clamp(3rem, 2rem + 4vw, 6rem); }
+.home-stage { position: relative; max-width: 66rem; margin: clamp(2.5rem, 1.5rem + 3vw, 4rem) auto 0; }
+.device { margin: 0; overflow: hidden; background: var(--surface); border: 1px solid var(--line); box-shadow: 0 1px 2px rgb(15 23 42 / 0.05), 0 28px 60px -30px rgb(15 23 42 / 0.4); }
+.device picture, .device img { display: block; width: 100%; height: auto; }
+.device-tablet { border-radius: clamp(12px, 2vw, 22px); }
+.device-phone { border-radius: 28px; }
+.home-stage .device-phone { width: min(15rem, 60vw); margin: -2.5rem auto 0; position: relative; border-color: var(--ot-border-input); }
+@media (min-width: 900px) {
+  .home-stage { padding: 0 8.5rem 3rem 0; max-width: 70rem; }
+  .home-stage .device-phone { position: absolute; right: 0; bottom: 0; width: 15rem; margin: 0; }
+}
+.lp-split .device-phone { max-width: 19rem; justify-self: center; }
+.lp-split .device { align-self: center; }
+.lp-split > div { align-self: center; }
+@media (min-width: 960px) { .lp-flip > :first-child { order: 2; } .lp-flip:has(.device-tablet) { grid-template-columns: minmax(0, 1.4fr) minmax(0, 0.8fr); } }
+
+/* Features: a card for each, some with the screen's top half. */
+.fam-feats { list-style: none; margin: 0; padding: 0; display: grid; gap: 1rem; }
+@media (min-width: 640px) { .fam-feats { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 1024px) { .fam-feats { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.fam-feat { display: flex; flex-direction: column; border: 1px solid var(--line); border-radius: calc(var(--radius) + 4px); background: var(--surface); overflow: hidden; scroll-margin-top: calc(var(--header-h) + 1rem); }
+.fam-feat > div { padding: 1.4rem 1.5rem 1.5rem; }
+.fam-feat h3 { font-size: 1.1875rem; margin: 0 0 0.4rem; }
+.fam-feat h3 a { color: var(--strong); text-decoration: none; }
+.fam-feat h3 a:hover { text-decoration: underline; text-underline-offset: 3px; }
+.fam-feat p { margin: 0; color: var(--muted); }
+.fam-feat p + p { margin-top: 0.75rem; }
+.fam-feat > div > .icon { color: var(--accent-text); display: block; margin-bottom: 0.75rem; }
+.fam-pic { order: 2; margin: auto 0 0; padding: 0 1.5rem; height: 19rem; overflow: hidden; }
+.fam-pic picture { display: block; width: min(100%, 17rem); margin-inline: auto; border: 1px solid var(--line); border-bottom: 0; border-radius: 24px 24px 0 0; overflow: hidden; box-shadow: 0 18px 40px -24px rgb(15 23 42 / 0.4); }
+.fam-pic img { display: block; width: 100%; height: auto; }
+.fam-pic-end { display: flex; align-items: flex-end; }
+.fam-pic-end picture { border: 1px solid var(--line); border-top: 0; border-radius: 0 0 24px 24px; margin-bottom: 1.5rem; }
+.fam-wide .fam-pic picture { width: 100%; border-radius: 14px 14px 0 0; }
+@media (min-width: 640px) { .fam-wide { grid-column: span 2; } .fam-wide .fam-pic { height: 21rem; } }
+@media (max-width: 639px) { .fam-wide .fam-pic { height: auto; } }
+
+/* How to reach a feature besides the app, opened from its card. */
+.feat-ways { margin-top: 0.75rem; }
+.feat-ways summary { cursor: pointer; min-height: 28px; font-size: 0.875rem; font-weight: 600; color: var(--accent-text); }
+.feat-ways .feat-access { margin-top: 0.5rem; }
+
+/* Docs, grouped as Family's guides. */
+.docs-group { margin: 2.5rem 0 1rem; font-size: 1.25rem; }
+.docs-group:first-child { margin-top: 0; }
+.run-vars { margin: 2.5rem 0; }
+.run-vars summary { cursor: pointer; font-size: 1.25rem; font-weight: 700; color: var(--strong); }

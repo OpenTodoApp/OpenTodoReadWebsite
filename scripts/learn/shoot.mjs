@@ -1,9 +1,10 @@
-// The pictures of Learn: starts a real OpenTodo Read on an empty folder, gives it the made-up sources of sample.mjs and
-// photographs the screens of each case, in light and dark, into src/assets/shots/learn-*.png (2x).
+// The pictures of the app, for Home, Features and Learn: starts a real OpenTodo Read on an empty folder, gives it the made-up sources of sample.mjs and
+// photographs the screens of each case, in light and dark, into src/assets/shots/ (2x): phone-* and wide-* for Home and
+// Features, learn-* for Learn.
 //
 //   OTR_BIN=/path/to/opentodoread node scripts/learn/shoot.mjs [case ...]
 //
-//   SHOT_LANG=it OTR_BIN=… node scripts/learn/shoot.mjs   the pictures of the Italian pages, <name>-it-*.png
+//   SHOT_LANG=it OTR_BIN=… node scripts/learn/shoot.mjs   phone-* and wide-* in Italian, <name>-it-*.png
 //
 // Build the app first, in OpenTodoRead: (cd web && npm ci && npm run build) && go build -o /tmp/opentodoread ./cmd/opentodoread
 // The made-up sites have addresses of their own, on port 80 of this computer. Once, add to /etc/hosts:
@@ -27,6 +28,11 @@ const ACCOUNT = { name: 'Robin', email: 'robin@example.com', password: 'a long s
 const out = path.resolve('src/assets/shots');
 const only = process.argv.slice(2);
 const lang = process.env.SHOT_LANG ?? 'en';
+/** What the pictures of the pages look for in the app, in each language. */
+const WORDS = {
+  en: { why: /^Why and what to do: The database/, later: /^Later/, ask: 'Ask or search', search: 'Search what you follow', memory: /^Memory/, find: 'Search texts, highlights and notes', know: /^What do I know about/, yours: 'Your words', add: /^Add a source/, address: 'https://go.dev/blog', look: 'Look' },
+  it: { why: /^Perché e cosa farne: The database/, later: /^Più tardi/, ask: 'Chiedi o cerca', search: 'Cerca in quello che segui', memory: /^Memoria/, find: 'Cerca nel testo, nelle sottolineature e nelle note', know: /^Cosa so di/, yours: 'Le tue parole', add: /^Aggiungi una fonte/, address: 'https://go.dev/blog', look: 'Guarda' },
+}[lang];
 /** Nine in the morning somewhere, whatever the time here: "Tonight" is there to choose, and the day's articles are of today. */
 const hours = 9 - new Date().getUTCHours();
 const morning = `Etc/GMT${hours > 0 ? '-' : '+'}${Math.abs(hours)}`; // its sign is the other way round
@@ -112,16 +118,16 @@ async function seed(call, data) {
 
 /** Plays each case's scene; `take` writes a picture of the window. */
 async function shoot(scheme, call, storageState) {
-  for (const [name, scene] of Object.entries(lang === 'it' ? { casa } : { five, find, watch, route, end, school, train, pocket, mute, listen })) {
+  for (const [name, scene] of Object.entries(lang === 'it' ? { phone, wide } : { phone, wide, five, find, watch, route, end, school, train, pocket, mute, listen })) {
     if (only.length && !only.includes(name)) continue;
-    const open = async () => {
-      const context = await browser.newContext({ baseURL: APP, storageState, locale: lang === 'it' ? 'it-IT' : 'en-US', timezoneId: morning, colorScheme: scheme, viewport: { width: 1280, height: 800 }, deviceScaleFactor: 2, reducedMotion: 'reduce' });
+    const open = async (device = {}) => {
+      const context = await browser.newContext({ baseURL: APP, storageState, locale: lang === 'it' ? 'it-IT' : 'en-US', timezoneId: morning, colorScheme: scheme, viewport: { width: 1280, height: 800 }, deviceScaleFactor: 2, reducedMotion: 'reduce', ...device });
       const page = await context.newPage();
       page.setDefaultTimeout(8000);
       await page.goto('/');
       const take = async (shot) => {
         await page.waitForTimeout(600);
-        await page.screenshot({ path: path.join(out, `${lang === 'it' ? `${shot}-it` : `learn-${name}${shot && `-${shot}`}`}-${scheme}.png`) });
+        await page.screenshot({ path: path.join(out, `${/^(phone|wide)$/.test(name) ? `${shot}${lang === 'en' ? '' : `-${lang}`}` : `learn-${name}${shot && `-${shot}`}`}-${scheme}.png`) });
       };
       return { page, context, take, button: (label) => page.getByRole('button', { name: label }).filter({ visible: true }) };
     };
@@ -131,44 +137,74 @@ async function shoot(scheme, call, storageState) {
   }
 }
 
-/** The pictures of the Italian pages, named after the English ones they stand for. */
-async function casa(open) {
+/** The wide pictures of Home and Features. */
+async function wide(open) {
   const { page, take, button } = await open();
-  await take('f-five-why');
+  await button(/^Three winters/).first().click();
+  await take('wide-today');
+  await page.goto('/settings/opentodo');
+  await page.waitForLoadState('networkidle');
+  await take('wide-opentodo');
+  await page.goto('/routes');
+  await button(/^Is a heat pump right/).click();
+  await button(/^What a heat pump and a small server/).waitFor();
+  await take('wide-route');
+  await page.goto('/');
+  await button(WORDS.memory).first().click();
+  await page.getByText('The case for writing in the margins').first().click();
+  await page.locator('mark').first().waitFor();
+  await take('wide-memory');
+}
+
+/** The phone pictures of Home and Features. */
+async function phone(open) {
+  const { page, take, button } = await open({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
+  await take('phone-today');
+  await button(WORDS.why).click();
+  await take('phone-why');
   const at = async (path, shot) => {
     await page.goto(path);
     await page.waitForLoadState('networkidle');
     await take(shot);
   };
-  for (const [section, shot] of [['today', 'today'], ['sources', 'sources'], ['opentodo', 'opentodo'], ['ai', 'ai'], ['tokens', 'tokens']]) await at(`/settings/${section}`, `f-set-${shot}`);
-  await page.goto('/');
-  await button(/^Three winters/).first().click();
-  await take('reader-1280');
-  await take('f-article');
-  const row = page.locator('li', { hasText: 'A loaf that waits for you' }).first();
-  await row.hover();
-  await row.getByRole('button', { name: /^Più tardi/ }).click();
-  await take('f-later-menu');
-  await page.goto('/');
+  await at('/settings/today', 'phone-how');
+  await page.goto('/sources');
+  await button('Menu').click();
   await button(/^Harbour Street/).first().click();
-  await take('f-watcher');
+  await take('phone-watcher');
+  await at('/sources', 'phone-sources');
+  await button(WORDS.add).first().click();
+  await page.getByPlaceholder(WORDS.address).fill(`${site(SCHOOL.slug)}/news`);
+  await button(WORDS.look).click();
+  await page.getByText('Winter timetable').first().waitFor();
+  await take('phone-add');
   await page.goto('/');
-  await button('Rotte').first().click();
+  await button(WORDS.ask).first().click();
+  await page.getByPlaceholder(WORDS.search).fill('winter');
+  await page.waitForTimeout(800);
+  await take('phone-search');
+  await page.goto('/routes');
   await button(/^Is a heat pump right/).click();
   await button(/^What a heat pump and a small server/).waitFor();
-  await take('learn-route-line');
+  await take('phone-route');
   await page.goto('/');
-  await button('Memoria').first().click();
+  await button(WORDS.memory).first().click();
+  await page.getByPlaceholder(WORDS.find).fill('heat pump');
+  await button(WORDS.know).click();
+  await page.getByText(WORDS.yours).waitFor();
+  await take('phone-know');
+  await page.goto('/');
+  await button(WORDS.memory).first().click();
   await page.getByText('The case for writing in the margins').first().click();
   await page.locator('mark').first().waitFor();
-  await take('f-memory');
-  await take('memory-1280');
+  await take('phone-kept');
   await page.goto('/');
-  await button('Memoria').first().click();
-  await page.getByPlaceholder('Cerca nel testo, nelle sottolineature e nelle note').fill('heat pump');
-  await button(/^Cosa so di/).click();
-  await page.getByText('Le tue parole').waitFor();
-  await take('f-know');
+  await button(/^Three winters/).first().click();
+  await take('phone-article');
+  await page.goto('/');
+  await button(/^A loaf that waits/).first().click();
+  await button(WORDS.later).click();
+  await take('phone-later');
 }
 
 /** A morning in five articles. */

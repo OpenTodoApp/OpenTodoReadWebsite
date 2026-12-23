@@ -14,7 +14,6 @@ const code = (s: string) => s.replace(/`([^`]+)`/g, '<code>$1</code>');
 <Base title={w.title} description={w.description}>
   <div class="page-head">
     <div class="wrap narrow">
-      <p class="kicker">{w.kicker}</p>
       <h1>{w.h1}</h1>
       <p class="lede">{w.lede}</p>
     </div>
@@ -40,12 +39,14 @@ docker logs read 2>&1 | grep code=</code></pre>
       </li>
     </ol>
 
-    <h2 id="variables">{w.variables}</h2>
+    <details class="run-vars" id="variables">
+    <summary>{w.variables}</summary>
     <p>{w.optional}</p>
     <div class="table-scroll" tabindex="0" role="region" aria-label={w.variables}><table>
       <thead><tr><th>{w.variable}</th><th>{w.byDefault}</th><th>{w.does}</th></tr></thead>
       <tbody>{w.vars.map(([n, d, text]) => <tr><td><code>{n}</code></td><td><code>{d}</code></td><td set:html={code(text!)} /></tr>)}</tbody>
     </table></div>
+    </details>
 
     <h2>{w.ai}</h2>
     {w.aiHtml.map((p) => <p set:html={p} />)}
