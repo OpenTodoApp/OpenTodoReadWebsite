@@ -10,7 +10,7 @@ import { site } from '../i18n';
 const { lang, t, to, hreflang } = site(Astro.url.pathname);
 const w = t.home;
 
-const three = (['five', 'memory', 'know'] as const).map((id) => ({ shot: id === 'five' ? 'f-five-why' : `f-${id}`, ...w.three[id] }));
+const three = (['five', 'memory', 'know'] as const).map((id) => ({ shot: { five: 'phone-why', memory: 'wide-memory', know: 'phone-know' }[id], ...w.three[id] }));
 const promises = [
   { icon: 'server', title: w.promises.server },
   { icon: 'eye-off', title: w.promises.telemetry },
@@ -31,13 +31,21 @@ const promises = [
       </div>
       <p class="lp-note"><a class="beta-pill" href={BETA_POST} hreflang={hreflang(BETA_POST)}><span>{w.beta}</span>{w.betaText} <Icon name="arrow-right" size={14} /></a></p>
     </div>
+    <div class="wrap">
+      <div class="home-stage">
+        <figure class="device device-tablet"><Shot name="wide-today" alt={w.wideAlt} eager sizes="(min-width: 1100px) 960px, 100vw" /></figure>
+        <figure class="device device-phone"><Shot name="phone-today" alt={w.phoneAlt} widths={[320, 480, 780]} sizes="240px" /></figure>
+      </div>
+    </div>
   </section>
 
   {three.map((s, i) => (
-    <section class:list={['lp-sec', { 'lp-band': i % 2 === 1 }]} aria-labelledby={`three-${i}`}>
+    <section class:list={['lp-sec', { 'lp-band': i % 2 === 0 }]} aria-labelledby={`three-${i}`}>
       <div class:list={['wrap lp-split', { 'lp-flip': i % 2 === 1 }]}>
         <div><h2 id={`three-${i}`}>{s.title}</h2><p class="lp-intro">{s.text}</p></div>
-        <div class="lp-shot lp-shot-side"><Shot name={s.shot} alt={s.alt} eager={i === 0} sizes="(min-width: 960px) 640px, 100vw" /></div>
+        {s.shot.startsWith('phone')
+          ? <figure class="device device-phone"><Shot name={s.shot} alt={s.alt} widths={[320, 480, 780]} sizes="304px" /></figure>
+          : <figure class="device device-tablet"><Shot name={s.shot} alt={s.alt} sizes="(min-width: 960px) 680px, 100vw" /></figure>}
       </div>
     </section>
   ))}
