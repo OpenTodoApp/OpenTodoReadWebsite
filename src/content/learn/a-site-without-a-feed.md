@@ -1,0 +1,28 @@
+---
+order: 5
+title: The school’s page has no feed
+need: "Every Friday I open the school’s website, only to see if there is something new."
+summary: A school, a town hall, a small club. They write their news on a page and nowhere else. Follow the page.
+features: [add, sources, watchers]
+steps:
+  - title: Give Read the page of news.
+    text: Choose Add a source and paste the address. The school has no feed, so Read finds the list of articles on the page and shows it to you before you follow anything.
+    shot: learn-school-page
+    focus: 50
+    alt: Add a source with the address of the school’s news, the articles found on the page and the button Follow Old Mill School
+  - title: Read it with the rest.
+    text: From now on a new link on that page is a new article, in the folder you chose, beside everything else you follow. Open it and the whole text is there, without the school’s menus.
+    shot: learn-school-read
+    focus: 100
+    alt: The school’s articles in a list, and the one on the winter timetable open beside it
+  - title: Wait for one thing only.
+    text: You want to know when swimming starts, not what is for lunch. Search for swimming and add source:mill to look only there. Choose Watch, and the search goes on by itself.
+    shot: learn-school-watch
+    focus: 31
+    alt: The search swimming source:mill, with the one article it finds and the button Watch
+---
+- Give it the page that lists the news, not the home page.
+- If Read finds more than one list on the page and shows the wrong one, choose "Not these?" and pick another.
+- The page is read every three hours. When it changes shape, Read looks for the list again, and says so if it cannot find it.
+- Read runs no scripts and signs in nowhere, so a page that is empty without them cannot be followed.
+- More in the guide: [Sources](/docs/guide/sources/).

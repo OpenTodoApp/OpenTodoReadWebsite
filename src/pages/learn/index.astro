@@ -24,9 +24,10 @@ const ld = { '@context': 'https://schema.org', ...videoObject(TOUR, 'A tour of O
     <ul class="learn-cards">
       {all.map((c) => {
         const video = videoOf(c.id);
+        const card = c.data.steps[c.data.card];
         return (
           <li class="learn-card">
-            <div class="learn-card-shot" style={`--focus: ${c.data.steps[0].focus}%`}><Shot name={c.data.steps[0].shot} alt="" widths={[640, 960, 1280, 1920]} sizes="(min-width: 700px) 1000px, 170vw" /></div>
+            <div class="learn-card-shot" style={`--focus: ${card.focus}%`}><Shot name={card.shot} alt="" widths={[640, 960, 1280, 1920]} sizes="(min-width: 700px) 1000px, 170vw" /></div>
             <h2><a href={caseHref(c)}>{c.data.title}</a></h2>
             <p>{c.data.summary}</p>
             {video && <p class="learn-card-meta"><Icon name="play" size={14} />{Math.round(video.duration)} second video</p>}

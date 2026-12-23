@@ -36,6 +36,8 @@ const learn = defineCollection({
     summary: z.string().min(1).max(200),
     /** Ids of src/lib/features.ts. */
     features: z.array(z.string()).min(1),
+    /** The step whose picture stands for the case on /learn/, counted from 0. */
+    card: z.number().int().min(0).default(0),
     /** `focus`: where the picture is cropped around when small, from its left (0) to its right (100). */
     steps: z.array(z.object({ title: z.string(), text: z.string(), shot: z.string(), alt: z.string(), focus: z.number().min(0).max(100) })).min(2),
   }),

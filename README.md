@@ -65,10 +65,11 @@ Run the app (`make run` in OpenTodoRead) with sample feeds, in English (`locale:
 with `deviceScaleFactor: 2`, in light and dark. Use made-up sources, never real people. Replace the files in
 `src/assets/shots/` with the same names.
 
-The pictures of Learn are taken by a script, from sources made up in `scripts/learn/sample.mjs`:
+The pictures of Learn are taken by a script, from sources made up in `scripts/learn/sample.mjs`. Their addresses
+(`*.example`) go in `/etc/hosts` once: the top of `scripts/learn/shoot.mjs` has the line. Take them with a released app.
 
 ```bash
-OTR_BIN=/path/to/opentodoread node scripts/learn/shoot.mjs          # all of them, in about 30 seconds
+OTR_BIN=/path/to/opentodoread node scripts/learn/shoot.mjs          # all of them, in about a minute
 SHOT_LANG=it OTR_BIN=/path/to/opentodoread node scripts/learn/shoot.mjs  # those of the Italian pages, <name>-it-…
 OTR_BIN=/path/to/opentodoread SERVE=1 node scripts/learn/shoot.mjs  # or only the app, ready to look at or to film
 ```
