@@ -1,22 +1,5 @@
-// The blog (as OpenTodo's website): one folder per post, src/content/blog/<slug>/index.md, images beside it.
 import { defineCollection, z } from 'astro:content';
 import { glob } from 'astro/loaders';
-import { AUTHORS } from './lib/site';
-
-const blog = defineCollection({
-  loader: glob({ pattern: '*/index.md', base: './src/content/blog', generateId: ({ entry }) => entry.split('/')[0] }),
-  schema: z.object({
-    title: z.string().min(1),
-    summary: z.string().min(1).max(300),
-    publishedAt: z.coerce.date(),
-    updatedAt: z.coerce.date().optional(),
-    author: z.enum(Object.keys(AUTHORS) as [string, ...string[]]),
-    category: z.enum(['news', 'releases', 'development', 'ideas']),
-    draft: z.boolean().default(false),
-    /** A promo video under the title: a folder of public/media/learn/ (src/lib/media.ts). */
-    video: z.string().optional(),
-  }),
-});
 
 // The app's guide, <language>/<page>.md, copied by npm run guide:sync: never edited here.
 const guide = defineCollection({
@@ -43,4 +26,4 @@ const learn = defineCollection({
   }),
 });
 
-export const collections = { blog, guide, learn };
+export const collections = { guide, learn };

@@ -56,6 +56,9 @@ export const ECOSYSTEM = [
 export const ECOSYSTEM_PAGE = 'https://open-todo.app/ecosystem/';
 export type AppId = (typeof ECOSYSTEM)[number]['id'];
 
+/** The ecosystem's one blog, on OpenTodo's website, in English. Read's own posts moved there. */
+export const BLOG = 'https://open-todo.app/blog/';
+
 /** The header's destinations; their names are in src/i18n/ under the same ids. */
 export const NAV = [
   { id: 'features', href: '/features/' },
@@ -63,14 +66,14 @@ export const NAV = [
   { id: 'run', href: '/run/' },
   { id: 'agents', href: '/agents/' },
   { id: 'docs', href: '/docs/' },
-  { id: 'blog', href: '/blog/' },
+  { id: 'blog', href: BLOG },
   { id: 'support', href: '/support/' },
 ] as const;
 
-/** Who writes on the blog (as OpenTodo's website, src/content/authors.json). */
+/** The maintainer (as OpenTodo's website, src/content/authors.json). */
 export const AUTHORS = {
   raffaele: { name: 'Raffaele Pizzari', url: 'https://pixari.dev' },
 } as const;
 
-/** The newest post the hero points to. */
-export const BETA_POST = '/blog/read-is-in-beta/';
+/** The post the hero points to. */
+export const BETA_POST = `${BLOG}read-is-in-beta/`;

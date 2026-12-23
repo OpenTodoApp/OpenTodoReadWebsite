@@ -35,7 +35,7 @@ The Features page SHALL show how Read works with OpenTodo: what goes, in what sh
 - **THEN** they read what Read sends to OpenTodo and that done on one side is done on the other
 
 ### Requirement: Pages of the site
-The site SHALL have a home page (`/`), Features (`/features/`), Learn (`/learn/`), Docs (`/docs/`), Run it (`/run/`), For agents (`/agents/`), Blog (`/blog/`), Support (`/support/`) and a 404 page. The header SHALL link them, Support last, and Try the demo (`https://demo-read.open-todo.app`), the only primary button in it. Below 768 px the links SHALL sit in a menu that opens without JavaScript.
+The site SHALL have a home page (`/`), Features (`/features/`), Learn (`/learn/`), Docs (`/docs/`), Run it (`/run/`), For agents (`/agents/`), Support (`/support/`) and a 404 page. The header SHALL link them and the ecosystem's blog on OpenTodo's website (`https://open-todo.app/blog/`), Support last, and Try the demo (`https://demo-read.open-todo.app`), the only primary button in it. Below 768 px the links SHALL sit in a menu that opens without JavaScript.
 
 #### Scenario: The menu without JavaScript
 - **WHEN** a visitor at 360 px with JavaScript off opens the menu
@@ -60,7 +60,7 @@ The site SHALL have a Learn section at `/learn/`: real cases, each told from wha
 - **THEN** its page shows the steps, and nothing says that a video is missing
 
 ### Requirement: Promo videos
-The Learn page SHALL open with a tour of the app's features on video. A case of Learn, and a blog post with `video` in its front matter, MAY show a promo video of the real app. It SHALL be served by the site from `public/media/learn/<slug>/` (MP4, optionally WebM, at most 6 MB each, a poster, English captions and a `<slug>.media.json` with its duration and transcript), without sound, with controls, never playing or loading before the visitor asks, and with its transcript under it.
+The Learn page SHALL open with a tour of the app's features on video. A case of Learn MAY show a promo video of the real app. It SHALL be served by the site from `public/media/learn/<slug>/` (MP4, optionally WebM, at most 6 MB each, a poster, English captions and a `<slug>.media.json` with its duration and transcript), without sound, with controls, never playing or loading before the visitor asks, and with its transcript under it.
 
 #### Scenario: A visitor who does not play it
 - **WHEN** a visitor opens a page with a video and does not press play
@@ -106,11 +106,15 @@ The Docs SHALL include an API reference at `/docs/api/`, as OpenTodo's website d
 - **THEN** it opens that route on the Your five page of the API reference
 
 ### Requirement: Blog
-The site SHALL have a blog like OpenTodo's website: one folder per post in `src/content/blog/<slug>/index.md`, a list at `/blog/` (newest first, drafts and future posts hidden) and an RSS feed at `/blog/feed.xml`, linked from every page.
+The site SHALL have no blog of its own: the three apps share the one on OpenTodo's website. Every page SHALL link it from the header and the footer (`https://open-todo.app/blog/`), with its feed among the footer's community links, and from an Italian page the link SHALL carry `hreflang="en"`. Every address of Read's former blog SHALL redirect permanently: a post to the same post there, the feed to that blog's feed, anything else under `/blog/` to its OpenTodo Read category.
 
-#### Scenario: A new post
-- **WHEN** a post is merged with `publishedAt` no later than the build day
-- **THEN** it is listed on `/blog/`, has its own page and is in the feed
+#### Scenario: An old link to a post
+- **WHEN** someone follows `https://read.open-todo.app/blog/an-early-look/`
+- **THEN** they land on `https://open-todo.app/blog/opentodo-read-early-look/`
+
+#### Scenario: The blog from the header
+- **WHEN** a visitor at 360 px with JavaScript off opens the menu and chooses Blog
+- **THEN** they land on `https://open-todo.app/blog/`
 
 ### Requirement: Support
 The site SHALL have a Support page and, in the footer of every page, the ecosystem's community links (Buy me a coffee, GitHub Sponsors, Merch, Discord, X, RSS), drawn by the site with nothing loaded from those services. Support goes to the whole OpenTodo ecosystem; the maintainer's promises and costs SHALL be linked on OpenTodo's support page, not restated. The page SHALL have the shape of OpenTodo Family's: each way to give money (Buy me a coffee, GitHub Sponsors) as one button, in the hero, beside the maintainer's note, and the ways to help without a donation below.
@@ -152,7 +156,7 @@ With the analytics on, the site SHALL count, besides page views, only these even
 - **THEN** `app-switch` is counted with that app, and the link opens as it would without the analytics
 
 ### Requirement: In Italian too
-The home page, Features, Run it, Support, Privacy and the guide SHALL also be in Italian under `/it/`, with the app's own Italian words, and with the app in Italian where there is a picture of it; a picture in English SHALL say so in its text for screen readers. Learn, the blog, the API reference, Install and the pages for agents are in English: a link to them from an Italian page SHALL carry `hreflang="en"`. Every page SHALL name the other language in the footer, linking the same page, or the home page where the page has one language, and SHALL carry `hreflang` alternates when it has two. No visitor SHALL be sent to a language by their browser's settings. The switch SHALL work at phone width without JavaScript.
+The home page, Features, Run it, Support, Privacy and the guide SHALL also be in Italian under `/it/`, with the app's own Italian words, and with the app in Italian where there is a picture of it; a picture in English SHALL say so in its text for screen readers. Learn, the API reference, Install and the pages for agents are in English: a link to them from an Italian page SHALL carry `hreflang="en"`. Every page SHALL name the other language in the footer, linking the same page, or the home page where the page has one language, and SHALL carry `hreflang` alternates when it has two. No visitor SHALL be sent to a language by their browser's settings. The switch SHALL work at phone width without JavaScript.
 
 #### Scenario: A visitor who reads Italian
 - **WHEN** a visitor on `/docs/guide/routes/` at 360 px, without JavaScript, chooses "Italiano" in the footer

@@ -18,7 +18,6 @@
     "guide:sync": "node scripts/guide-sync.mjs"
   },
   "dependencies": {
-    "@astrojs/rss": "4.0.19",
     "astro": "7.5.3"
   },
   "devDependencies": {
