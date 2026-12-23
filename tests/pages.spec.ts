@@ -38,3 +38,33 @@ test('the menu opens without JavaScript', async ({ browser }) => {
   await expect(page.locator('.menu-panel a', { hasText: 'Run it' })).toBeVisible();
   await ctx.close();
 });
+
+test('the common events are counted, never what is copied', async ({ page }) => {
+  // Links are not followed: a demo or another website is not opened by a check.
+  await page.addInitScript(() => {
+    const w = window as unknown as { sent: unknown[]; umami: unknown };
+    w.sent = [];
+    w.umami = { track: (...event: unknown[]) => w.sent.push(event) };
+    document.addEventListener('click', (e) => e.preventDefault());
+  });
+  await page.route('https://analytics.pixari.dev/**', (r) => r.fulfill({ status: 200, contentType: 'text/javascript', body: '' }));
+  await page.goto('/run/');
+  for (const href of ['https://demo-read.open-todo.app', 'https://open-todo.app/', 'https://buymeacoffee.com/pixari', 'https://github.com/OpenTodoApp/OpenTodo', '/privacy/']) {
+    await page.evaluate((to) => {
+      const a = Object.assign(document.createElement('a'), { href: to });
+      document.body.append(a);
+      a.click();
+    }, href);
+  }
+  await page.evaluate(() => {
+    getSelection()!.selectAllChildren(document.querySelector('pre')!);
+    document.dispatchEvent(new ClipboardEvent('copy'));
+  });
+  expect(await page.evaluate(() => (window as unknown as { sent: unknown[] }).sent)).toEqual([
+    ['cta-demo', { app: 'read' }],
+    ['app-switch', { to: 'opentodo' }],
+    ['cta-coffee', {}],
+    ['cta-github', { path: '/OpenTodoApp/OpenTodo' }],
+    ['install-copy', {}],
+  ]);
+});

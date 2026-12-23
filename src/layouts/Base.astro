@@ -48,6 +48,7 @@ const graph = {
     <link rel="alternate" type="application/rss+xml" title="OpenTodo Read blog" href="/blog/feed.xml" />
     <!-- Analytics (Umami, self-hosted, no cookies): this website only; the app never loads analytics. -->
     <script is:inline defer src={SITE.analytics.src} data-website-id={SITE.analytics.websiteId} data-exclude-hash="true"></script>
+    <script is:inline defer src="/events.js"></script>
     <script type="application/ld+json" set:html={JSON.stringify(graph).replace(/</g, '\\u003c')} />
   </head>
   <body>
