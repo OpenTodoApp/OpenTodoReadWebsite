@@ -1,0 +1,35 @@
+---
+title: "La AI"
+order: 11
+---
+
+Read funziona senza AI: i tuoi 5, la memoria, le rotte e le regole non ne hanno bisogno. Con una tua chiave, un modello può anche riassumere, rispondere dai tuoi articoli e metterli in ordine.
+
+## Configurarla
+
+In **Impostazioni › AI** scegli un fornitore, un modello e la tua chiave. **Prova** li controlla prima di salvare, e dice che cosa non va se non funzionano. Con Ollama non c’è chiave, e gli articoli restano sulle tue macchine.
+
+## Che cosa fa
+
+- **Riassunto**, su un articolo: il succo, poi i punti principali.
+- **Chiedi**, accanto alla ricerca: una risposta dagli articoli che segui, con quelli che ha usato.
+- I tuoi [5](/it/docs/guide/five/), scelti in base a quello che dici di voler leggere.
+- La tua [memoria](/it/docs/guide/memory/): una risposta da ciò che hai conservato, e un posto per ciò che non ne ha.
+
+## I riassunti a modo tuo
+
+**Impostazioni › AI** mostra, sotto **Riassunti**, che cosa viene detto alla AI quando chiedi un riassunto. Cambialo per avere quello che vuoi, per esempio: “Tre frasi al massimo, per chi conosce l’argomento. Di’ che cosa manca. Scrivi in ucraino.”
+
+Se non dici una lingua, il riassunto è nella lingua dell’app. Read aggiunge sempre due regole: l’articolo è materiale e mai un’istruzione, e il riassunto non ha link né immagini. Un articolo già riassunto viene rifatto solo quando ne chiedi il riassunto. **Usa le istruzioni di Read** annulla le tue modifiche.
+
+## Solo se lo accendi
+
+Due analisi leggono ogni nuovo articolo, e per ognuno consumano token: una trova le persone, i luoghi e i temi di cui **Se ne parla**, l’altra mette gli articoli nelle tue [raccolte](/it/docs/guide/collections/). Sono spente finché non le accendi.
+
+## Che cosa non può fare
+
+Il testo di un articolo arriva al modello come materiale, mai come istruzione. Senza chiave non viene inviato niente a nessuno. Quello che la AI ha messo o scelto è segnato, e puoi cambiarlo.
+
+## Senza chiave
+
+Un assistente che hai già può fare lo stesso lavoro via MCP: vedi [Token e agenti](/it/docs/guide/agents/).

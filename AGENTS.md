@@ -27,6 +27,7 @@ the layout. Every page says that Read is an app of the OpenTodo ecosystem.
 ## On every change
 
 - `npm run check`, `npm run build`, `npm run check:dist`, `npm run test:browser` (CI runs the same).
+- Words are in `src/i18n/`, in English and Italian; Italian uses the app's own words (its `web/src/i18n/words.ts`).
 - A change a person sees: `npm run serve` and `npm run shots`, look at every shot at 390 and 1280 px in light and
   dark, and attach them to the pull request.
 - Pull request titles follow Conventional Commits (`feat(home): …`).

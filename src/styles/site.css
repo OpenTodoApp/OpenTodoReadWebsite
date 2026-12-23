@@ -383,6 +383,9 @@ p, li, dd, figcaption, blockquote { text-wrap: pretty; }
 .lp-strips dd { margin: 0.15rem 0 0; color: var(--muted); line-height: 1.6; }
 .lp-end { padding-block: clamp(3.5rem, 2.5rem + 4vw, 6rem); border-top: 1px solid var(--line); text-align: center; }
 .lp-end h2 { margin-inline: auto; font-size: clamp(1.7rem, 1.25rem + 1.8vw, 2.6rem); letter-spacing: -0.03em; }
+.lp-more-links a { display: inline-flex; align-items: center; min-height: 28px; }
+.footer-lang { display: flex; font-size: 0.875rem; }
+.footer-lang a { display: inline-flex; align-items: center; gap: 0.5rem; min-height: 24px; }
 .footer-ot { display: flex; align-items: center; gap: 0.5rem; font-size: 0.875rem; }
 
 /* Phones: the phone screen, not a shrunken desktop. */
@@ -810,3 +813,6 @@ a.btn-sponsor, a.btn-sponsor:hover, a.btn-sponsor:visited { color: #24292f; text
 .promo figcaption { margin-top: 0.6rem; font-size: 0.9375rem; color: var(--muted); }
 .promo summary { cursor: pointer; }
 .promo details p { max-width: 42rem; margin: 0.6rem 0 0; }
+
+/* The narrowest phones: the longer "Prova la demo" fits beside the name. */
+@media (max-width: 379px) { .site-header .header-demo { padding-inline: 0.45rem; font-size: 0.8125rem; } }

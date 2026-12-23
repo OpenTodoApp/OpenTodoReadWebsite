@@ -1,0 +1,76 @@
+---
+title: "Fonti"
+order: 7
+---
+
+Una fonte è qualunque cosa segui: un sito, un blog, un podcast, un feed o una [newsletter](/it/docs/guide/newsletters/). Questa pagina ti aiuta a seguirne tante senza farti sommergere: mostra quanto scrive ognuna, e quanto ne leggi.
+
+## Seguirne una
+
+La prima volta Read ti chiede un sito che ti piace. Poi scegli **Aggiungi una fonte** e scrivi l’indirizzo di un sito, come faresti nel browser: Read cerca il suo feed, anche quando il sito non dice di averlo. Vanno bene anche un canale YouTube, un podcast su Apple Podcasts, un progetto su GitHub o una comunità su Reddit. Prima di seguirla vedi i suoi ultimi articoli, quanto scrive e la cartella in cui starebbe bene.
+
+Arrivi da un altro lettore? Importa il suo file OPML da **Scaricamento e OPML**.
+
+## Un sito senza feed
+
+Alcuni siti non hanno un feed, o non lo danno a un server come il tuo. Quando non c’è, Read segue la pagina stessa, e i nuovi link che ci trova diventano articoli. Dagli la pagina che elenca le notizie, come `/news` o `/blog`, non la pagina iniziale.
+
+Vedi gli articoli trovati prima di seguirla. Se non sono quelli giusti, per esempio un menu o i più letti, scegli **Non sono questi?** e prendi un’altra parte della pagina. Puoi cambiarla anche dopo: apri la fonte qui e, accanto ad **Articoli nella pagina**, scegli **Cambia**.
+
+- Una pagina viene letta ogni tre ore, se non scegli altro.
+- Molte pagine non danno date: un articolo ha il giorno in cui Read l’ha trovato. All’inizio arrivano i dieci in cima, non tutto quello che la pagina ha pubblicato.
+- Quando la pagina cambia forma, Read ritrova gli articoli da quelli che conosce. Se non ci riesce, la fonte è tra quelle che **non funzionano**.
+- Read non esegue script e non compila pagine di accesso: una pagina che senza è vuota non si può seguire.
+
+## Un feed con nome e password
+
+Il blog di un’azienda, un podcast a pagamento o un tuo server possono chiedere un nome e una password. Quando aggiungi un indirizzo così, Read dice quale sito li chiede e mostra dove scriverli.
+
+- Vengono mandati solo a quel sito, mai a un altro a cui porta.
+- Restano con gli altri segreti di Read, fuori dal database. Nessuno può rileggerli, neanche tu.
+- Li usano anche le pagine, le immagini e l’audio degli articoli che stanno sullo stesso sito.
+- Quando il sito non li accetta più, la fonte è tra quelle che **non funzionano** e lo dice. Aprila qui e scrivi quelli nuovi.
+- L’esportazione OPML li lascia fuori. Un backup li contiene, come ogni altro segreto.
+
+Vale per i siti in cui è il browser a chiedere nome e password in una finestrella. Un sito con una sua pagina di accesso, o un abbonamento, non si può seguire così.
+
+## Articoli interi, anche senza rete
+
+Molti feed danno solo le prime righe. Apri una fonte qui e scegli **Leggi il testo intero**: Read prende il resto dalla pagina dell’articolo.
+
+- **Quando apro o conservo un articolo**: la scelta di partenza. Anche i tuoi 5 e quello che rimandi vengono letti in anticipo.
+- **Appena arriva, anche offline**: ogni articolo nuovo viene letto intero e copiato sui tuoi dispositivi con le immagini, per leggerlo in treno o in aereo.
+- **Mai**: solo quello che dà il feed.
+
+I tuoi 5, quello che rimandi e quello che conservi vengono sempre copiati. Apri Read una volta con la rete prima di partire. Le impostazioni, in **Fonti**, dicono quanto c’è su questo dispositivo e permettono di spegnerlo. Le pagine dietro un accesso o un abbonamento restano come le dà il feed.
+
+## Podcast
+
+Un podcast si segue dal suo indirizzo o dal suo feed, come ogni altra fonte. Apri un episodio per ascoltarlo: Read ricorda dove ti sei fermato e riprende da lì, anche sugli altri tuoi dispositivi. Quello ascoltato fino in fondo è segnato come letto; aprirlo non basta.
+
+Continua mentre leggi altro o cambi un’impostazione: il lettore in basso lo mette in pausa e salta avanti, e il suo nome ti riporta all’episodio. Scegli la velocità una volta e questo dispositivo la ricorda. Nel browser del telefono i comandi sono anche sulla schermata di blocco.
+
+Alcuni podcast pubblicano quello che si dice nei loro episodi. Read allora lo mostra sotto le note quando ne apri uno: puoi cercarlo, sottolinearlo e conservarlo come un articolo. Premi un paragrafo per ascoltare da lì, e mentre l’episodio va avanti il testo lo segue. **Mostra solo le note** lo toglie. Se un podcast non pubblica la trascrizione, ci sono solo le sue note.
+
+L’audio passa dal tuo server, così chi ospita il podcast non sa chi ascolta. La demo non ne fa sentire.
+
+## Quali hanno bisogno di cura
+
+- **Non funzionano**: l’ultimo scaricamento è fallito. La fonte dice perché. Se è `403` e il sito si apre nel tuo browser, forse il sito rifiuta l’indirizzo del tuo server: può aiutare un proxy (vedi sotto).
+- **Si sono fermate**: niente di nuovo da 30 giorni.
+- **Non le leggi mai**: le segui da una settimana o più, scrivono, e non le apri mai.
+- **Le ami**: apri molto di quello che scrivono.
+
+Selezionane molte insieme per spostarle in una cartella, cambiare ogni quanto vengono scaricate, dare più o meno spazio nei [tuoi 5](/it/docs/guide/five/), o smettere di seguirle.
+
+## Attraverso un proxy
+
+Alcuni siti rifiutano l’indirizzo di un server. Se il tuo ha un proxy (`OTR_PROXY`, da impostare dove gira Read), apri la fonte e metti **Connessione** su **Attraverso il proxy**, o selezionane molte e sceglilo per tutte. Le altre restano dirette. Una nuova fonte che non risponde direttamente viene provata da sola attraverso il proxy.
+
+## Smettere di seguire
+
+Quello che hai conservato, messo in una raccolta o rimandato a più tardi resta. Il resto va via.
+
+## Da altre parti
+
+`otr sources`, `otr add` e `otr preview`, l’API e un agente via MCP fanno lo stesso.

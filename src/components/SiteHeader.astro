@@ -4,29 +4,31 @@
 import Icon from './Icon.astro';
 import Mark from './Mark.astro';
 import { NAV, SITE } from '../lib/site';
+import { site } from '../i18n';
 const path = Astro.url.pathname;
-const links = NAV.map((n) => ({ ...n, current: (n.match && path.startsWith(n.match) ? 'page' : undefined) as 'page' | undefined }));
+const { t, to, nav, hreflang } = site(path);
+const links = NAV.map((n) => ({ href: nav(n.href), hreflang: hreflang(n.href), label: t.chrome.nav[n.id], current: (path.startsWith(nav(n.href)) ? 'page' : undefined) as 'page' | undefined }));
 ---
 <header class="site-header">
   <div class="wrap header-inner">
-    <a class="brand" href="/">
+    <a class="brand" href={to('/')}>
       <Mark app="read" size={26} />
       <span class="brand-name"><span class="brand-ot">OpenTodo</span> Read</span>
     </a>
-    <nav class="nav-desktop" aria-label="Main">
+    <nav class="nav-desktop" aria-label={t.chrome.main}>
       <ul>
-        {links.map((l) => <li><a class="nav-link" href={l.href} aria-current={l.current}>{l.label}</a></li>)}
+        {links.map((l) => <li><a class="nav-link" href={l.href} hreflang={l.hreflang} aria-current={l.current}>{l.label}</a></li>)}
       </ul>
     </nav>
     <div class="header-tools">
       <a class="nav-link header-gh" href={SITE.repo}>GitHub</a>
-      <a class="btn btn-primary btn-small header-demo" href={SITE.demo}>Try the demo</a>
+      <a class="btn btn-primary btn-small header-demo" href={SITE.demo}>{t.chrome.demo}</a>
       <details class="nav-menu">
-        <summary><Icon name="menu" size={18} /><span class="visually-hidden">Menu</span></summary>
+        <summary><Icon name="menu" size={18} /><span class="visually-hidden">{t.chrome.menu}</span></summary>
         <div class="menu-panel">
-          <nav aria-label="Main">
+          <nav aria-label={t.chrome.main}>
             <ul>
-              {links.map((l) => <li><a class="nav-link" href={l.href} aria-current={l.current}>{l.label}</a></li>)}
+              {links.map((l) => <li><a class="nav-link" href={l.href} hreflang={l.hreflang} aria-current={l.current}>{l.label}</a></li>)}
               <li><a class="nav-link" href={SITE.repo}>GitHub</a></li>
             </ul>
           </nav>

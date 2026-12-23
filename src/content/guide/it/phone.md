@@ -1,0 +1,29 @@
+---
+title: "Read sul telefono"
+order: 17
+---
+
+L'app Read per Android e iPhone apre il tuo server, con ciò che solo un'app può aggiungere: Read nel menu Condividi, un widget con i tuoi cinque, e Indietro che chiude un articolo. Per esempio, condividi un link dal browser con Read per seguire il suo sito.
+
+## Collegarsi
+
+- Nella prima schermata scrivi l'indirizzo del tuo server, come lo apri nel browser, e scegli **Collega**. L'app controlla che lì risponda Read.
+- **Prova la demo** apre la demo pubblica, con fonti di esempio e senza account.
+- Per usare un altro server, scegli **Cambia server** quando il server non risponde, o su Android tieni premuta l'icona dell'app.
+
+## Condividere con Read
+
+- In qualsiasi app scegli **Condividi**, poi **Read**. Il [foglio di condivisione](/it/docs/guide/sources/) propone di seguire il sito, di chiedere cosa sai già della pagina, o di cercare.
+
+## Il widget
+
+- Aggiungi **I tuoi 5** dai widget del telefono. Mostra [i tuoi cinque](/it/docs/guide/five/) come l'app li ha visti l'ultima volta, quelli letti in un colore più tenue, e quanti ne restano.
+- Un titolo apre il suo articolo nell'app. Uscire dall'account svuota il widget.
+
+## Notifiche
+
+- L'app non riceve notifiche. Per sapere quando un [osservatore](/it/docs/guide/watchers/) trova qualcosa, apri Read nel browser del telefono e permettile lì.
+
+## Cosa tiene l'app
+
+Solo l'indirizzo del server e i cinque del widget, sul telefono. Niente va a nessuno se non al tuo server.

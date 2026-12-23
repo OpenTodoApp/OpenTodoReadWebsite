@@ -1,0 +1,68 @@
+---
+// /support/: Read is free like the rest of the OpenTodo ecosystem. The note is the
+// maintainer's own, from OpenTodo's support page; promises and costs are the
+// ecosystem's, so they are linked there rather than repeated.
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import CoffeeButton from '../components/CoffeeButton.astro';
+import SponsorButton from '../components/SponsorButton.astro';
+import DiscordButton from '../components/DiscordButton.astro';
+import { AUTHORS, SITE } from '../lib/site';
+import { fill, site } from '../i18n';
+const { t } = site(Astro.url.pathname);
+const w = t.support;
+const links = { repo: SITE.repo, discord: SITE.discord, merch: SITE.merch, support: SITE.openTodoSupport };
+const ways = [['star', 'star'], ['tell', 'send'], ['bug', 'flag'], ['docs', 'git-branch'], ['hello', 'messages-square']] as const;
+
+const maintainer = AUTHORS.raffaele;
+---
+<Base title={w.title} description={w.description}>
+  <section class="support-hero" aria-labelledby="support-title">
+    <div class="wrap split">
+      <div>
+        <h1 id="support-title">{w.h1}</h1>
+        <p class="lede" set:html={w.ledeHtml} />
+        <div class="cta-row"><CoffeeButton /><SponsorButton /></div>
+      </div>
+      <figure class="support-note">
+        <span class="support-note-icon"><Icon name="heart" size={22} /></span>
+        <blockquote>
+          <p>{w.note}</p>
+        </blockquote>
+        <figcaption><span class="support-avatar" aria-hidden="true">R</span> <a href={maintainer.url}>Raffaele</a></figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="section" id="help" aria-labelledby="help-title">
+    <div class="wrap">
+      <div class="support-callout">
+        <span class="support-note-icon"><Icon name="heart" size={22} /></span>
+        <h2 id="help-title">{w.help}</h2>
+        <p class="lede">{w.helpText}</p>
+        <div class="cta-row center"><CoffeeButton /><SponsorButton /></div>
+        <p class="meta support-monthly">{w.monthly}</p>
+        <p class="support-line"><Icon name="shopping-cart" size={18} /> <span set:html={fill(w.wearHtml, links)} /></p>
+        <p class="support-line"><Icon name="arrow-right" size={18} /> <span set:html={fill(w.costsHtml, links)} /></p>
+      </div>
+
+      <p class="support-more">{w.other}</p>
+      <ul class="help-grid">
+        {ways.map(([id, icon]) => <li><Icon name={icon} size={20} /> <span set:html={fill(w.waysHtml[id], links)} /></li>)}
+      </ul>
+      <div class="cta-row center support-discord"><DiscordButton label={t.chrome.discord} /></div>
+    </div>
+  </section>
+
+  <section class="section section-alt support-end">
+    <div class="wrap narrow">
+      <div class="support-signoff">
+        <span class="support-avatar support-avatar-large" aria-hidden="true">R</span>
+        <div>
+          <p class="support-thanks">{w.thanks}</p>
+          <p class="support-name"><a href={maintainer.url}>Raffaele</a></p>
+        </div>
+      </div>
+    </div>
+  </section>
+</Base>

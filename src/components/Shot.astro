@@ -4,10 +4,14 @@
 // sample feeds (scripts/shots.mjs) and live in src/assets/shots/<name>-<light|dark>.png.
 import { getImage } from 'astro:assets';
 import type { ImageMetadata } from 'astro';
+import { splitLang } from '../i18n';
 
 interface Props { name: string; alt: string; widths?: number[]; sizes: string; eager?: boolean; class?: string }
-const { name, alt, widths = [640, 960, 1280, 1920, 2560], sizes, eager = false, class: cls } = Astro.props;
+const { name: base, alt, widths = [640, 960, 1280, 1920, 2560], sizes, eager = false, class: cls } = Astro.props;
 const files = import.meta.glob<{ default: ImageMetadata }>('../assets/shots/*.png', { eager: true });
+// On an Italian page, the app in Italian (<name>-it-<light|dark>.png) where there is a picture of it.
+const own = `${base}-${splitLang(Astro.url.pathname)[0]}`;
+const name = files[`../assets/shots/${own}-light.png`] ? own : base;
 const pick = (scheme: 'light' | 'dark') => {
   const f = files[`../assets/shots/${name}-${scheme}.png`] ?? files[`../assets/shots/${name}-light.png`];
   if (!f) throw new Error(`Shot: no src/assets/shots/${name}-light.png`);

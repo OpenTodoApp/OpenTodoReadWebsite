@@ -4,7 +4,7 @@ import { chromium } from '@playwright/test';
 import fs from 'node:fs';
 
 const base = process.env.SITE_URL ?? 'http://127.0.0.1:4321';
-const pages = { home: '/', run: '/run/', install: '/run/install/', agents: '/agents/', ecosystem: '/ecosystem/', features: '/features/', learn: '/learn/', 'learn-case': '/learn/a-morning-in-five/', docs: '/docs/agents-without-a-key/', claude: '/docs/claude/', guide: '/docs/guide/', 'guide-page': '/docs/guide/routes/', api: '/docs/api/your-five/', blog: '/blog/', post: '/blog/opentodo-stays-a-task-manager/', support: '/support/', privacy: '/privacy/' };
+const pages = { home: '/', run: '/run/', install: '/run/install/', agents: '/agents/', ecosystem: '/ecosystem/', features: '/features/', learn: '/learn/', 'learn-case': '/learn/a-morning-in-five/', docs: '/docs/agents-without-a-key/', claude: '/docs/claude/', guide: '/docs/guide/', 'guide-page': '/docs/guide/routes/', api: '/docs/api/your-five/', blog: '/blog/', post: '/blog/opentodo-stays-a-task-manager/', support: '/support/', privacy: '/privacy/', 'it-home': '/it/', 'it-features': '/it/features/', 'it-run': '/it/run/', 'it-support': '/it/support/', 'it-privacy': '/it/privacy/', 'it-guide': '/it/docs/guide/' };
 fs.mkdirSync('shots', { recursive: true });
 const browser = await chromium.launch(process.env.CHROMIUM ? { executablePath: process.env.CHROMIUM } : {});
 for (const width of [390, 1280]) {

@@ -1,0 +1,64 @@
+---
+// The home page (pixari chose "B · Tre schermate", 2026-12-21: the site was too dense): what Read is, three screens
+// with one sentence each, the promises, then the way in. The detail lives on Features, For agents and Install.
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import Mark from '../components/Mark.astro';
+import Shot from '../components/Shot.astro';
+import { BETA_POST, SITE } from '../lib/site';
+import { site } from '../i18n';
+const { t, to, hreflang } = site(Astro.url.pathname);
+const w = t.home;
+
+const three = (['five', 'memory', 'know'] as const).map((id) => ({ shot: id === 'five' ? 'f-five-why' : `f-${id}`, ...w.three[id] }));
+const promises = [
+  { icon: 'server', title: w.promises.server },
+  { icon: 'eye-off', title: w.promises.telemetry },
+  { icon: 'bot', title: w.promises.ai },
+  { icon: 'rss', title: w.promises.sources },
+  { icon: 'git-branch', title: w.promises.source },
+] as const;
+---
+<Base title={w.title} bareTitle description={w.description}>
+  <section class="lp-hero" aria-labelledby="hero-title">
+    <div class="wrap lp-hero-text">
+      <a class="eco-pill" href="/ecosystem/" hreflang={hreflang('/ecosystem/')}><Mark app="opentodo" size={18} /><span set:html={w.pillHtml} /><Icon name="arrow-right" size={14} /></a>
+      <h1 id="hero-title">{w.h1} <span class="accent">{w.h1b}</span></h1>
+      <p class="lp-lede">{w.lede}</p>
+      <div class="cta-row lp-ctas">
+        <a class="btn btn-primary btn-large" href={SITE.demo}>{t.chrome.demo} <Icon name="arrow-right" size={18} /></a>
+        <a class="btn btn-secondary btn-large" href={to('/run/')}>{t.chrome.run}</a>
+      </div>
+      <p class="lp-note"><a class="beta-pill" href={BETA_POST} hreflang={hreflang(BETA_POST)}><span>{w.beta}</span>{w.betaText} <Icon name="arrow-right" size={14} /></a></p>
+    </div>
+  </section>
+
+  {three.map((s, i) => (
+    <section class:list={['lp-sec', { 'lp-band': i % 2 === 1 }]} aria-labelledby={`three-${i}`}>
+      <div class:list={['wrap lp-split', { 'lp-flip': i % 2 === 1 }]}>
+        <div><h2 id={`three-${i}`}>{s.title}</h2><p class="lp-intro">{s.text}</p></div>
+        <div class="lp-shot lp-shot-side"><Shot name={s.shot} alt={s.alt} eager={i === 0} sizes="(min-width: 960px) 640px, 100vw" /></div>
+      </div>
+    </section>
+  ))}
+
+  <section class="lp-sec" id="yours" aria-labelledby="yours-title">
+    <div class="wrap">
+      <h2 id="yours-title">{w.yours}</h2>
+      <ul class="lp-promises">
+        {promises.map((p) => <li><Icon name={p.icon} size={18} /><span>{p.title}</span></li>)}
+      </ul>
+    </div>
+  </section>
+
+  <section class="lp-end" aria-labelledby="end-title">
+    <div class="wrap">
+      <h2 id="end-title">{w.end}</h2>
+      <p class="lp-more-links">{([['/features/', w.every], ['/learn/', t.chrome.nav.learn], ['/agents/', t.chrome.nav.agents], ['/run/install/', t.chrome.install], ['/ecosystem/', w.eco]] as const).map(([href, label]) => <a href={to(href)} hreflang={hreflang(href)}>{label}</a>)}</p>
+      <div class="cta-row center lp-ctas">
+        <a class="btn btn-primary btn-large" href={SITE.demo}>{t.chrome.demo} <Icon name="arrow-right" size={18} /></a>
+        <a class="btn btn-secondary btn-large" href={to('/run/')}>{t.chrome.run}</a>
+      </div>
+    </div>
+  </section>
+</Base>

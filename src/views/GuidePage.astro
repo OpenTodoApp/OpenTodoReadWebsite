@@ -1,0 +1,23 @@
+---
+// One page of the guide.
+import { render, type CollectionEntry } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import { firstWords } from '../lib/guide';
+import { site } from '../i18n';
+interface Props { page: CollectionEntry<'guide'>; next?: { page: CollectionEntry<'guide'>; slug: string } }
+const { page, next } = Astro.props;
+const { t, to } = site(Astro.url.pathname);
+const { Content } = await render(page);
+---
+<Base title={`${page.data.title} · ${t.guide.title}`} description={firstWords(page.body)}>
+  <div class="page-head">
+    <div class="wrap narrow">
+      <p class="kicker"><a href={to('/docs/guide/')}>{t.guide.title}</a></p>
+      <h1>{page.data.title}</h1>
+    </div>
+  </div>
+  <div class="wrap narrow prose">
+    <Content />
+    {next && <p>{t.guide.next} <a href={to(`/docs/guide/${next.slug}/`)}>{next.page.data.title}</a></p>}
+  </div>
+</Base>

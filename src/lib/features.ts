@@ -1,6 +1,9 @@
 // Every feature of Read on the app's main branch, for /features/: what it does, a real screen, and how
 // to reach it besides the app (REST API, MCP tool, otr command). Names come from the app's code
 // (internal/server routes and mcp.go, cmd/otr). A feature kept to the app on purpose says why in `only`.
+import { FEATURES_IT, GROUPS_IT } from '../i18n/features.it';
+import type { Lang } from '../i18n';
+
 export interface Access { api?: string[]; mcp?: string[]; cli?: string[]; only?: string }
 export interface Feature { id: string; title: string; text: string; shot?: string; alt?: string; terminal?: string; more?: { href: string; label: string }; access: Access; tall?: boolean }
 export interface Group { id: string; title: string; line: string; features: Feature[] }
@@ -105,3 +108,14 @@ search, articles: 51230 in 88412 vectors, 33.6 MB`,
     ],
   },
 ];
+
+/** The features in the words of a language; a missing one fails the build. */
+export const groupsIn = (lang: Lang): Group[] => (lang === 'en' ? GROUPS : GROUPS.map((g) => {
+  const words = GROUPS_IT[g.id];
+  if (!words) throw new Error(`features.it.ts: no words for the group ${g.id}`);
+  return { ...g, ...words, features: g.features.map((f) => {
+    const { more, only, ...own } = FEATURES_IT[f.id] ?? {};
+    if (!own.title || Boolean(own.alt) !== Boolean(f.alt) || Boolean(more) !== Boolean(f.more) || Boolean(only) !== Boolean(f.access.only)) throw new Error(`features.it.ts: the words for ${f.id} are missing or incomplete`);
+    return { ...f, ...own, more: f.more && { ...f.more, label: more! }, access: f.access.only ? { ...f.access, only } : f.access };
+  }) };
+}));

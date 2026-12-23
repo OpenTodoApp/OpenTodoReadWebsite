@@ -4,17 +4,22 @@ import Mark from './Mark.astro';
 import Icon from './Icon.astro';
 import { ECOSYSTEM, SITE } from '../lib/site';
 import type { IconName } from '../lib/icons';
+import { fill, site, versionsOf } from '../i18n';
+const { lang, t, to, nav, hreflang } = site(Astro.url.pathname);
+const c = t.chrome;
+// This page in the other languages; the home page's versions for a page in English only.
+const others = (versionsOf(Astro.url.pathname).length ? versionsOf(Astro.url.pathname) : versionsOf('/')).filter((v) => v.lang !== lang);
 const year = new Date().getFullYear();
 const groups: [string, [string, string][]][] = [
-  ['Read', [['Features', '/features/'], ['Learn', '/learn/'], ['Run it', '/run/'], ['Install', '/run/install/'], ['For agents', '/agents/'], ['Docs', '/docs/'], ['Blog', '/blog/'], ['Try the demo', SITE.demo]]],
-  ['Ecosystem', [...ECOSYSTEM.filter((a) => a.id !== 'read').map((a) => [a.name, a.href] as [string, string]), ['How they fit', '/ecosystem/']]],
-  ['Project', [['Support Read', '/support/'], ['Source code', SITE.repo], ['Changelog', SITE.changelog], ['Plan', SITE.plan], ['Security', SITE.security]]],
+  ['Read', [[c.nav.features, '/features/'], [c.nav.learn, '/learn/'], [c.nav.run, '/run/'], [c.install, '/run/install/'], [c.nav.agents, '/agents/'], [c.nav.docs, '/docs/'], [c.nav.blog, '/blog/'], [c.demo, SITE.demo]]],
+  [c.nav.ecosystem, [...ECOSYSTEM.filter((a) => a.id !== 'read').map((a) => [a.name, a.href] as [string, string]), [c.fit, '/ecosystem/']]],
+  [c.groupProject, [[c.supportRead, '/support/'], [c.source, SITE.repo], [c.changelog, SITE.changelog], [c.plan, SITE.plan], [c.security, SITE.security]]],
 ];
 // Ways to help and follow, as on OpenTodo's website: plain links, nothing loaded from the services.
 const community: { label: string; href: string; icon: IconName }[] = [
-  { label: 'Buy me a coffee', href: SITE.coffee, icon: 'coffee' },
-  { label: 'Sponsor', href: SITE.sponsor, icon: 'heart' },
-  { label: 'Merch', href: SITE.merch, icon: 'shopping-cart' },
+  { label: c.coffee, href: SITE.coffee, icon: 'coffee' },
+  { label: c.sponsor, href: SITE.sponsor, icon: 'heart' },
+  { label: c.merch, href: SITE.merch, icon: 'shopping-cart' },
   { label: 'Discord', href: SITE.discord, icon: 'messages-square' },
   { label: 'X', href: SITE.x, icon: 'at-sign' },
   { label: 'RSS', href: '/blog/feed.xml', icon: 'rss' },
@@ -24,27 +29,28 @@ const community: { label: string; href: string; icon: IconName }[] = [
   <div class="wrap">
     <div class="footer-top">
       <div class="footer-brand">
-        <a class="brand" href="/"><Mark app="read" size={22} /><span class="brand-name"><span class="brand-ot">OpenTodo</span> Read</span></a>
-        <p>A long-term memory for what you follow. On your own server.</p>
-        <p class="footer-ot"><Mark app="opentodo" size={16} /><span>Made by the people who make <a href="https://open-todo.app">OpenTodo</a>.</span></p>
+        <a class="brand" href={to('/')}><Mark app="read" size={22} /><span class="brand-name"><span class="brand-ot">OpenTodo</span> Read</span></a>
+        <p>{c.tagline}</p>
+        <p class="footer-ot"><Mark app="opentodo" size={16} /><span set:html={fill(c.madeByHtml, { opentodo: 'https://open-todo.app' })} /></p>
+        <p class="footer-lang">{others.map((v) => <a href={v.href} hreflang={v.lang} lang={v.lang}><Icon name="languages" size={16} />{v.name}</a>)}</p>
       </div>
       {groups.map(([title, items]) => (
         <nav aria-label={title} class="footer-group">
           <h2>{title}</h2>
-          <ul>{items.map(([label, href]) => <li><a href={href}>{label}</a></li>)}</ul>
+          <ul>{items.map(([label, href]) => <li><a href={nav(href)} hreflang={href.startsWith('/') ? hreflang(href) : undefined}>{label}</a></li>)}</ul>
         </nav>
       ))}
     </div>
-    <nav class="footer-community" aria-label="Community">
-      <ul>{community.map((c) => <li><a href={c.href}><Icon name={c.icon} size={16} />{c.label}</a></li>)}</ul>
+    <nav class="footer-community" aria-label={c.community}>
+      <ul>{community.map((l) => <li><a href={l.href}><Icon name={l.icon} size={16} />{l.label}</a></li>)}</ul>
     </nav>
     <p class="footer-legal">
-      <span>© {year} the OpenTodo contributors</span>
-      <a href={`${SITE.repo}/blob/main/LICENSE`}>App AGPL-3.0</a>
-      <a href={`${SITE.siteRepo}/blob/main/LICENSE`}>Site MIT</a>
-      <a href={SITE.siteRepo}>Site source</a>
-      <a href="/privacy/">Privacy</a>
-      <span>Visits counted with self-hosted Umami, no cookies.</span>
+      <span>{fill(c.contributors, { year: String(year) })}</span>
+      <a href={`${SITE.repo}/blob/main/LICENSE`}>{c.appLicence}</a>
+      <a href={`${SITE.siteRepo}/blob/main/LICENSE`}>{c.siteLicence}</a>
+      <a href={SITE.siteRepo}>{c.siteSource}</a>
+      <a href={to('/privacy/')}>{c.privacy}</a>
+      <span>{c.counted}</span>
     </p>
   </div>
 </footer>

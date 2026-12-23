@@ -1,0 +1,32 @@
+---
+// /privacy: the privacy policy for the phone apps' store listings and for this website, as OpenTodo's website has.
+// The apps' answers mirror mobile/android/store/data-safety.md and mobile/ios/store/app-store.md in the app
+// repository; a change there changes this page, in every language (src/i18n/).
+import Base from '../layouts/Base.astro';
+import { SITE } from '../lib/site';
+import { fill, site } from '../i18n';
+const { lang, t } = site(Astro.url.pathname);
+const w = t.privacy;
+const links = { demo: SITE.demo, repo: SITE.repo, siteRepo: SITE.siteRepo };
+
+const updated = '2026-12-23';
+const day = (s: string) => new Date(`${s}T00:00:00Z`).toLocaleDateString(lang === 'en' ? 'en-GB' : lang, { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+---
+<Base title={w.title} description={w.description}>
+  <section class="page-head">
+    <div class="wrap narrow">
+      <h1>{w.h1}</h1>
+      <p class="lede">{fill(w.lede, { date: day(updated) })}</p>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top: 0">
+    <div class="wrap narrow prose">
+      <h2>{w.apps}</h2>
+      <ul>
+        {w.appsHtml.map((item) => <li set:html={item} />)}
+      </ul>
+      {w.sections.map(([title, text]) => <Fragment><h2>{title}</h2><p set:html={fill(text, links)} /></Fragment>)}
+    </div>
+  </section>
+</Base>
