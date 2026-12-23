@@ -1,4 +1,4 @@
-// The promo videos of Learn and the blog, one folder each: public/media/learn/<slug>/ with <slug>.mp4 (and .webm),
+// The promo videos of Learn, one folder each: public/media/learn/<slug>/ with <slug>.mp4 (and .webm),
 // <slug>-poster.jpg, <slug>.en.vtt and <slug>.media.json, which the recorder writes. The files carry ?v=<hash>.
 import fs from 'node:fs';
 import path from 'node:path';

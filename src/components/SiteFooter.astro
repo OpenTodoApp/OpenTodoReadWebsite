@@ -2,7 +2,7 @@
 // The footer: Read's name tied to the ecosystem, three short link groups, one line of licences.
 import Mark from './Mark.astro';
 import Icon from './Icon.astro';
-import { ECOSYSTEM, ECOSYSTEM_PAGE, SITE } from '../lib/site';
+import { BLOG, ECOSYSTEM, ECOSYSTEM_PAGE, SITE } from '../lib/site';
 import type { IconName } from '../lib/icons';
 import { fill, site, versionsOf } from '../i18n';
 const { lang, t, to, nav, hreflang } = site(Astro.url.pathname);
@@ -11,7 +11,7 @@ const c = t.chrome;
 const others = (versionsOf(Astro.url.pathname).length ? versionsOf(Astro.url.pathname) : versionsOf('/')).filter((v) => v.lang !== lang);
 const year = new Date().getFullYear();
 const groups: [string, [string, string][]][] = [
-  ['Read', [[c.nav.features, '/features/'], [c.nav.learn, '/learn/'], [c.nav.run, '/run/'], [c.install, '/run/install/'], [c.nav.agents, '/agents/'], [c.nav.docs, '/docs/'], [c.nav.blog, '/blog/'], [c.demo, SITE.demo]]],
+  ['Read', [[c.nav.features, '/features/'], [c.nav.learn, '/learn/'], [c.nav.run, '/run/'], [c.install, '/run/install/'], [c.nav.agents, '/agents/'], [c.nav.docs, '/docs/'], [c.nav.blog, BLOG], [c.demo, SITE.demo]]],
   [c.groupEcosystem, [...ECOSYSTEM.filter((a) => a.id !== 'read').map((a) => [a.name, a.href] as [string, string]), [c.fit, ECOSYSTEM_PAGE]]],
   [c.groupProject, [[c.supportRead, '/support/'], [c.source, SITE.repo], [c.changelog, SITE.changelog], [c.plan, SITE.plan], [c.security, SITE.security]]],
 ];
@@ -22,7 +22,7 @@ const community: { label: string; href: string; icon: IconName }[] = [
   { label: c.merch, href: SITE.merch, icon: 'shopping-cart' },
   { label: 'Discord', href: SITE.discord, icon: 'messages-square' },
   { label: 'X', href: SITE.x, icon: 'at-sign' },
-  { label: 'RSS', href: '/blog/feed.xml', icon: 'rss' },
+  { label: 'RSS', href: `${BLOG}feed.xml`, icon: 'rss' },
 ];
 ---
 <footer class="site-footer">
@@ -37,7 +37,7 @@ const community: { label: string; href: string; icon: IconName }[] = [
       {groups.map(([title, items]) => (
         <nav aria-label={title} class="footer-group">
           <h2>{title}</h2>
-          <ul>{items.map(([label, href]) => <li><a href={nav(href)} hreflang={href.startsWith('/') ? hreflang(href) : undefined}>{label}</a></li>)}</ul>
+          <ul>{items.map(([label, href]) => <li><a href={nav(href)} hreflang={href.startsWith('/') || href === BLOG ? hreflang(href) : undefined}>{label}</a></li>)}</ul>
         </nav>
       ))}
     </div>
