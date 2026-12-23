@@ -1,3 +1,5 @@
+import { crc32 } from 'node:zlib';
+
 // The made-up sources behind the pictures of Learn (scripts/learn/shoot.mjs): eight small publications that do not
 // exist, with no real person, company or place in them. An article: [hours ago, title, paragraphs].
 export const SOURCES = [
@@ -191,11 +193,102 @@ export const ROUTE = [
   ['Quotes for a heat pump, and how to read them', 'deepens', 'Ask for the heat loss, room by room.'],
 ];
 
+/** What was saved in Pocket for years: [days ago, source, title, tags, paragraphs, highlight]. */
+export const SAVED = [
+  [2890, 'the-long-view', 'A night train is a hotel that moves', ['travel'], [
+    'You go to bed in one country and have breakfast in another. The bed is narrow, the coffee is thin, and nobody who has done it once talks about the coffee.',
+    'Take the lower berth if you like to look out, and the upper one if you like to sleep. Bring your own water, a small lock and something for your ears.',
+    'Book early. The two-bed cabins are gone three months before the summer, the seats on the same train are there until the last day.',
+  ], 'The two-bed cabins are gone three months before the summer'],
+  [2410, 'two-wheels', 'Taking a bike on the night train', ['travel', 'bikes'], [
+    'There are six hooks on the whole train, and they are sold like beds. A folding bike in a bag needs none of them and goes under the lower berth.',
+  ], 'A folding bike in a bag needs none of them'],
+  [2655, 'the-long-view', 'Four days in a port with nothing to see', ['travel'], ['We chose the town because no guide had a page on it. By the third day the baker knew our order.']],
+  [2205, 'field-letter', 'Walking the coast in the wrong season', ['travel'], ['In November the path is empty, the light is low and every second door is closed. Ring anyway.']],
+  [2780, 'slow-kitchen', 'A starter you can forget for a month', ['cooking'], ['Dry a spoonful on paper, crumble it into a jar and leave it. Two days of flour and water bring it back.']],
+  [2340, 'slow-kitchen', 'Onions, slower than you think', ['cooking'], ['Forty minutes, not ten. Every recipe lies about this.']],
+  [1990, 'slow-kitchen', 'The soup my neighbour never wrote down', ['cooking'], ['We cooked it together three times before the quantities stayed the same.']],
+  [2560, 'plain-systems', 'Names are the cheapest documentation', ['work'], ['We renamed eleven things in a week and closed four pages of the wiki.']],
+  [1875, 'on-call', 'Write the runbook while it hurts', ['work'], ['The best hour to write it down is the one after the incident, when you still remember what you did not know.']],
+  [2120, 'plain-systems', 'A small team should be bored by its tools', ['work'], ['Excitement belongs in what you make with them.']],
+  [2475, 'warm-house', 'Oil a wooden worktop twice a year', ['house'], ['Once when the heating goes on, once when it goes off.']],
+  [1940, 'warm-house', 'The shelf that holds, and why', ['house'], ['The wall decides, not the shelf. Knock first.']],
+];
+
+/** The file Pocket gave when it closed: a zip with the list of links and the highlights. */
+export function pocketFile() {
+  const at = (days) => Math.floor(Date.now() / 1000) - days * 86400;
+  const link = ([, slug, title]) => `${site(slug)}/${slugOf(title)}`;
+  const rows = SAVED.map((s) => [`"${s[2]}"`, link(s), at(s[0]), s[3].join('|'), 'unread'].join(','));
+  const marks = SAVED.filter((s) => s[5]).map((s) => ({ url: link(s), title: s[2], highlights: [{ quote: s[5], created_at: at(s[0]) }] }));
+  return zip([['part_000000.csv', ['title,url,time_added,tags,status', ...rows].join('\n')], ['annotations/part_000000.json', JSON.stringify(marks)]]);
+}
+
+/** A zip of a few small files, stored as they are. */
+function zip(files) {
+  const parts = [], index = [];
+  let at = 0;
+  for (const [name, text] of files) {
+    const body = Buffer.from(text), path = Buffer.from(name);
+    const about = Buffer.alloc(26); // the version, no flags, stored, no date, then the sums and lengths
+    about.writeUInt16LE(20, 0);
+    about.writeUInt32LE(crc32(body), 10);
+    about.writeUInt32LE(body.length, 14);
+    about.writeUInt32LE(body.length, 18);
+    about.writeUInt16LE(path.length, 22);
+    const place = Buffer.alloc(14);
+    place.writeUInt32LE(at, 10);
+    index.push(Buffer.from('PK\x01\x02\x14\x00', 'latin1'), about, place, path);
+    parts.push(Buffer.from('PK\x03\x04', 'latin1'), about, path, body);
+    at += 30 + path.length + body.length;
+  }
+  const list = Buffer.concat(index), end = Buffer.alloc(22);
+  end.write('PK\x05\x06', 'latin1');
+  end.writeUInt16LE(files.length, 8);
+  end.writeUInt16LE(files.length, 10);
+  end.writeUInt32LE(list.length, 12);
+  end.writeUInt32LE(at, 16);
+  return Buffer.concat([...parts, list, end]);
+}
+
+/** A podcast that publishes what is said: [the second it is said at, who says it, words]. Its sound is silence. */
+export const PODCAST = {
+  slug: 'low-tide-radio', name: 'Low Tide Radio', seconds: 372, title: 'The bell that rings for nobody',
+  notes: 'Every evening at six a bell rings at the end of the old pier. No ship has needed it since 1974. We went to ask who still rings it.',
+  said: [
+    [0, 'Ada', 'It is five to six, it is raining, and we are standing at the end of the old pier with a man who has a key.'],
+    [24, 'Ada', 'The key opens a wooden box. In the box there is a rope, and at the other end of the rope there is a bell that no ship has needed since 1974.'],
+    [58, 'Tom', 'My father rang it for the ferry. In fog you could not see the pier from the water, so he rang every two minutes, some nights until morning.'],
+    [97, 'Ada', 'Then the ferry got a radar, and later there was no ferry. Somebody from the harbour office came to take the bell down.'],
+    [131, 'Tom', 'He came at six, and I was ringing it. He listened, he had a coffee with us, and he wrote in his report that the bell was in use.'],
+    [168, 'Ada', 'So it stayed. And because the report said it was in use, somebody had to use it.'],
+    [203, 'Tom', 'People set their watches by it. The baker closes when she hears it. If I am two minutes late, someone calls to ask whether I am well.'],
+    [246, 'Ada', 'He is seventy-eight. There is a list of names inside the lid of the box now, one for each day of the week. The youngest is eleven.'],
+    [291, 'Tom', 'She rings too fast. I told her: leave it time to finish. A bell is mostly what comes after.'],
+    [330, 'Ada', 'It is six o’clock. We stop talking here, so that you can hear it.'],
+  ],
+};
+
+/** A tournament that everybody writes about, once it `started`: [source, hours ago, title, line]. */
+export const CUP = { started: false, articles: [
+  ['harbour-post', 1, 'World Cup: big screen on the market square', 'The square opens at five, and the tram stops one street earlier.'],
+  ['harbour-post', 2, 'Which bars show the World Cup, street by street', 'Thirty-one of them, with the ones that also serve dinner.'],
+  ['harbour-post', 3, 'World Cup traffic: what closes tonight', 'Four streets, from four in the afternoon.'],
+  ['slow-kitchen', 1, 'Eleven snacks for a World Cup evening', 'All of them can wait for extra time.'],
+  ['slow-kitchen', 4, 'What to cook at half-time', 'Fifteen minutes are enough for a World Cup omelette.'],
+  ['two-wheels', 2, 'Riding home after the World Cup match', 'Lights on, and give the scooters some room.'],
+  ['on-call', 2, 'Our traffic during a World Cup final', 'It falls to nothing, and then everybody comes back in one minute.'],
+  ['plain-systems', 3, 'We built a World Cup sweepstake in one file', 'Sixty lines, and one argument about the rules.'],
+  ['field-letter', 3, 'What the grass of a World Cup pitch is made of', 'Two kinds, and one of them is sewn in.'],
+  ['the-long-view', 1, 'The World Cup I remember is the one on the radio', 'You had to imagine everything, so everything was perfect.'],
+] };
+
 const slugOf = (title) => title.toLowerCase().replace(/[^a-z0-9]+/g, '-');
 /** Everything a source ever published: [hours ago, title, paragraphs]. */
 const published = (source) => [
   ...source.articles,
   ...REST.filter((r) => r[0] === source.slug).map(([, hours, title, line]) => [hours, title, [line]]),
+  ...(CUP.started ? CUP.articles : []).filter((c) => c[0] === source.slug).map(([, hours, title, line]) => [hours, title, [line]]),
   ...KEPT.filter((k) => k[1] === source.slug).map(([days, , title, text]) => [days * 24 + 20, title, text]),
 ];
 
@@ -211,10 +304,12 @@ export function answer(url) {
     const body = school([page, ...rest].join('/'));
     return body && { type: 'text/html; charset=utf-8', body };
   }
+  if (slug === PODCAST.slug) return podcast(page);
   const source = SOURCES.find((s) => s.slug === slug);
   if (!source) return undefined;
   if (page === 'feed.xml') return { type: 'application/rss+xml', body: rss(source) };
-  const found = published(source).find(([, title]) => slugOf(title) === page);
+  const saved = SAVED.filter((s) => s[1] === slug).map(([days, , title, , text]) => [days * 24, title, text]);
+  const found = [...published(source), ...saved].find(([, title]) => slugOf(title) === page);
   if (!found) return undefined;
   const [, title, text] = found;
   return { type: 'text/html; charset=utf-8', body: `<!doctype html><html lang="en"><title>${esc(title)}</title><article><h1>${esc(title)}</h1>${text.map((p) => `<p>${esc(p)}</p>`).join('')}</article></html>` };
@@ -227,4 +322,35 @@ function rss(source) {
     return `<item><title>${esc(title)}</title><link>${link}</link><guid>${link}</guid><pubDate>${date}</pubDate><description>${esc(text.map((p) => `<p>${esc(p)}</p>`).join(''))}</description></item>`;
   });
   return `<?xml version="1.0"?><rss version="2.0"><channel><title>${esc(source.name)}</title><link>${site(source.slug)}/</link><description>${esc(source.name)}</description>${items.join('')}</channel></rss>`;
+}
+
+/** The podcast's feed, the sound of its episode and what is said in it. */
+function podcast(page) {
+  const { slug, name, seconds, title, notes, said } = PODCAST;
+  if (page === 'episode.wav') return { type: 'audio/wav', body: silence(seconds) };
+  if (page === 'episode.vtt') {
+    const time = (s) => `00:${String(Math.floor(s / 60)).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}.000`;
+    return { type: 'text/vtt', body: `WEBVTT\n\n${said.map(([at, who, words], i) => `${time(at)} --> ${time(said[i + 1]?.[0] ?? seconds)}\n<v ${who}>${words}`).join('\n\n')}\n` };
+  }
+  if (page !== 'feed.xml') return undefined;
+  const at = site(slug);
+  return { type: 'application/rss+xml', body: `<?xml version="1.0"?><rss version="2.0" xmlns:itunes="http://www.itunes.com/dtds/podcast-1.0.dtd" xmlns:podcast="https://podcastindex.org/namespace/1.0"><channel><title>${name}</title><link>${at}/</link><description>${name}</description><item><title>${title}</title><guid>${at}/bell</guid><pubDate>${new Date(Date.now() - 3600e3).toUTCString()}</pubDate><description>${esc(`<p>${notes}</p>`)}</description><itunes:duration>${seconds}</itunes:duration><enclosure url="${at}/episode.wav" type="audio/wav" length="${44 + seconds * 8000}"/><podcast:transcript url="${at}/episode.vtt" type="text/vtt"/></item></channel></rss>` };
+}
+
+/** So many seconds of nothing, as a WAV of 8,000 bytes a second. */
+function silence(seconds) {
+  const size = seconds * 8000, wav = Buffer.alloc(44 + size, 128);
+  wav.write('RIFF', 0);
+  wav.writeUInt32LE(36 + size, 4);
+  wav.write('WAVEfmt ', 8);
+  wav.writeUInt32LE(16, 16);
+  wav.writeUInt16LE(1, 20); // plain samples
+  wav.writeUInt16LE(1, 22); // one channel
+  wav.writeUInt32LE(8000, 24);
+  wav.writeUInt32LE(8000, 28);
+  wav.writeUInt16LE(1, 32);
+  wav.writeUInt16LE(8, 34);
+  wav.write('data', 36);
+  wav.writeUInt32LE(size, 40);
+  return wav;
 }

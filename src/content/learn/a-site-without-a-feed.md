@@ -24,5 +24,7 @@ steps:
 - Give it the page that lists the news, not the home page.
 - If Read finds more than one list on the page and shows the wrong one, choose "Not these?" and pick another.
 - The page is read every three hours. When it changes shape, Read looks for the list again, and says so if it cannot find it.
+- Many sites have a feed and do not say so. The plain address is enough: Read looks for the feed first.
+- A feed that asks for a name and a password works too: Read asks you for them when you add it.
 - Read runs no scripts and signs in nowhere, so a page that is empty without them cannot be followed.
 - More in the guide: [Sources](/docs/guide/sources/).
