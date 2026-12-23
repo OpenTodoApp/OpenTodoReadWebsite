@@ -1,0 +1,1 @@
+- [x] 1.1 The events, the privacy page, a browser test (`npm run test:browser`)
