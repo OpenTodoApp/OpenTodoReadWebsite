@@ -42,20 +42,19 @@ GitHub Actions runs them, OpenSpec validation and a build of the image on every 
   the one that matches the visitor's colour scheme, as AVIF and WebP.
 - `scripts/shots.mjs`: screenshots of this site for a pull request (`shots/`, 390 and 1280 px, light and dark).
   `scripts/og.mjs`: draws `public/og.png`, the link preview.
-- `src/content/blog/<slug>/index.md`: one folder per blog post, images beside it; the folder name is the address. The
-  front matter is in `src/content.config.ts` (title, summary, publishedAt, author, category, draft). A post shows once
-  `publishedAt` is no later than the build day; the feed is `/blog/feed.xml`.
+- The blog is on OpenTodo's website, one for the three apps: a post about Read goes there, in the category `read`
+  (`src/content/blog/` of OpenTodoWebsite). `nginx.conf` sends the old addresses there.
 - `src/data/openapi.json`: Read's OpenAPI description, from which `/docs/api/` is built (`src/lib/openapi.ts`, ported from
   OpenTodo's website). Refresh it from the app's main branch with `npm run api:sync`.
 - `src/content/guide/`: the app's guide (`docs/guide` in its repository) in English and Italian, shown at `/docs/guide/` and `/it/docs/guide/`, where the app's question
   marks link. Never edit it here: refresh it with `npm run guide:sync`.
 - `src/i18n/`: the words of the site in English and Italian, the same shape, and the features' in Italian
   (`features.it.ts`); the pages that use them are in `src/views/`, shown by `src/pages/` and `src/pages/it/`. Change both
-  languages together. Learn, the blog, the API reference and the pages for agents are in English only.
+  languages together. Learn, the API reference and the pages for agents are in English only.
 - `src/lib/features.ts`: every feature on `/features/`, with its screen and its API routes, MCP tools and `otr` commands.
 - `src/content/learn/<case>.md`: one real case each for `/learn/`, in steps with a picture. Its pictures are
   `src/assets/shots/learn-*`, its video, when there is one, `public/media/learn/<case>/` (`src/lib/media.ts` says which
-  files). `/learn/` opens with the tour, `a-tour-of-read`. A blog post shows one of the videos with `video: <case>` in its front matter.
+  files). `/learn/` opens with the tour, `a-tour-of-read`.
 - `src/pages/support/`: how to help; the buttons (`CoffeeButton`, `SponsorButton`, `DiscordButton`) are drawn by the
   site, as on OpenTodo's website.
 

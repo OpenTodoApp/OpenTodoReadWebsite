@@ -477,45 +477,6 @@ p, li, dd, figcaption, blockquote { text-wrap: pretty; }
 .flow-track { position: absolute; inset: 0 0 auto; }
 .flow-kept { align-self: center; }
 
-/* ------------------------------------------------------------------- blog (as OpenTodo's website) */
-.post-rows { list-style: none; margin: 0; padding: 0; }
-.post-row { display: grid; grid-template-columns: 9.5rem minmax(0, 1fr) auto; gap: 0.25rem 1.5rem; align-items: baseline; padding-block: 1.1rem; border-bottom: 1px solid var(--line); }
-.post-row time, .post-row-cat { font-size: 0.875rem; color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
-.post-row-title { font-size: 1.0625rem; font-weight: 600; letter-spacing: -0.01em; margin: 0 0 0.2rem; }
-.post-row-title a { color: var(--strong); text-decoration: none; }
-.post-row-title a:hover { text-decoration: underline; text-underline-offset: 3px; }
-.post-row p { margin: 0; color: var(--muted); font-size: 0.9375rem; line-height: 1.5; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
-@media (max-width: 639px) {
-  .post-row { grid-template-columns: minmax(0, 1fr) auto; }
-  .post-row > div { grid-column: 1 / -1; grid-row: 2; }
-}
-.post-head { padding-block: clamp(2.25rem, 1.5rem + 3vw, 4rem) 1.5rem; }
-.post-head .wrap, .post-body .wrap { max-width: 46rem; }
-.post-body { padding-bottom: clamp(2.5rem, 2rem + 2vw, 3.5rem); }
-.post-head h1 { font-size: clamp(2rem, 1.5rem + 2vw, 2.9rem); margin: 0.75rem 0 0.6rem; }
-.post-head .lede { margin-bottom: 0.5rem; font-size: 1.1875rem; }
-.post-byline { display: flex; flex-wrap: wrap; gap: 0.35rem 1rem; align-items: center; font-size: 0.875rem; color: var(--muted); margin: 0; }
-.post-byline a { color: var(--accent-text); font-weight: 600; text-decoration: none; }
-.post-byline strong { color: var(--strong); font-weight: 600; }
-.post-author { display: flex; flex-direction: column; gap: 0.25rem; border-top: 1px solid var(--border); margin-top: 3rem; padding-top: 1.5rem; }
-.post-author p { margin: 0; color: var(--muted); }
-.post-prose { font-size: 1.0625rem; line-height: 1.7; max-width: 68ch; }
-.post-prose > :first-child { margin-top: 0; }
-.post-prose h2 { font-size: 1.5rem; margin-top: 2em; }
-.post-prose h3 { font-size: 1.2rem; margin-top: 1.7em; }
-.post-prose img { border-radius: var(--radius-sm); border: 1px solid var(--border); }
-.post-prose figure { margin: 2rem 0; }
-.post-prose figcaption { font-size: 0.9375rem; color: var(--muted); margin-top: 0.5rem; }
-.post-prose pre { font-size: 0.9375rem; margin: 1.5rem 0; }
-.post-prose ul, .post-prose ol { padding-left: 1.3rem; }
-.post-prose blockquote { margin: 1.75rem 0; padding: 0.25rem 0 0.25rem 1.25rem; border-left: 3px solid var(--accent); color: var(--muted); font-size: 1.1875rem; }
-.post-prose table { border-collapse: collapse; width: 100%; margin: 1.5rem 0; font-size: 1rem; }
-.post-prose th, .post-prose td { border-top: 1px solid var(--border); padding: 0.55rem 0.75rem; text-align: left; vertical-align: top; }
-.post-prose hr { border: 0; border-top: 1px solid var(--border); margin: 2.5rem 0; }
-.blog-list { padding-bottom: clamp(3rem, 2rem + 3vw, 5rem); }
-.blog-list .post-rows { border-top: 1px solid var(--line); }
-.page-head .lede .link-arrow { margin-left: 0.5rem; font-size: 1rem; }
-
 /* ------------------------------------------------------------ support (from OpenTodo's website) */
 /* "Buy me a coffee": the service's own yellow and black in both themes (contrast 15:1). */
 .btn-coffee { background: #ffdd00; color: #000; border-color: #e6c700; box-shadow: 0 1px 2px rgb(15 23 42 / 0.12); }

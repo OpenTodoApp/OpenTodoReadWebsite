@@ -3,7 +3,7 @@ import AxeBuilder from '@axe-core/playwright';
 
 // Every page, at 360 and 1280 px, in light and dark: no serious or critical axe violation (WCAG 2.2 AA),
 // no horizontal scroll, no error in the console (which includes anything the CSP refuses).
-const pages = ['/', '/run/', '/run/install/', '/agents/', '/features/', '/learn/', '/learn/a-morning-in-five/', '/learn/a-decision-that-takes-months/', '/learn/find-what-you-read/', '/learn/follow-one-street/', '/learn/a-site-without-a-feed/', '/learn/two-hours-on-a-train/', '/docs/', '/docs/agents-without-a-key/', '/docs/claude/', '/docs/guide/', '/docs/guide/routes/', '/docs/api/', '/docs/api/your-five/', '/docs/api/mail/', '/docs/api/schemas/', '/blog/', '/blog/an-early-look/', '/blog/read-is-in-beta/', '/blog/opentodo-stays-a-task-manager/', '/support/', '/404.html', '/it/', '/it/features/', '/it/run/', '/it/support/', '/it/privacy/', '/it/docs/guide/', '/it/docs/guide/routes/'];
+const pages = ['/', '/run/', '/run/install/', '/agents/', '/features/', '/learn/', '/learn/a-morning-in-five/', '/learn/a-decision-that-takes-months/', '/learn/find-what-you-read/', '/learn/follow-one-street/', '/learn/a-site-without-a-feed/', '/learn/two-hours-on-a-train/', '/docs/', '/docs/agents-without-a-key/', '/docs/claude/', '/docs/guide/', '/docs/guide/routes/', '/docs/api/', '/docs/api/your-five/', '/docs/api/mail/', '/docs/api/schemas/', '/support/', '/404.html', '/it/', '/it/features/', '/it/run/', '/it/support/', '/it/privacy/', '/it/docs/guide/', '/it/docs/guide/routes/'];
 for (const scheme of ['light', 'dark'] as const) {
   for (const width of [360, 1280]) {
     test.describe(`${scheme} ${width}px`, () => {
@@ -48,6 +48,7 @@ test('from a page to its Italian version and back, and pages in English only say
   await expect(page.locator('html')).toHaveAttribute('lang', 'it');
   await expect(page.locator('.nav-desktop a[href="/it/docs/guide/"]')).toHaveAttribute('aria-current', 'page');
   await expect(page.locator('.nav-desktop a[href="/learn/"]')).toHaveAttribute('hreflang', 'en');
+  await expect(page.locator('.nav-desktop a[href="https://open-todo.app/blog/"]')).toHaveAttribute('hreflang', 'en');
   await page.getByRole('link', { name: 'English' }).click();
   await expect(page).toHaveURL(/\/docs\/guide\/routes\/$/);
   await page.goto('/learn/');
