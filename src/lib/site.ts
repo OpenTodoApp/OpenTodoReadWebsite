@@ -37,7 +37,7 @@ export const ECOSYSTEM = [
     name: 'OpenTodoFamily',
     what: 'Home',
     line: 'For people who live together: chores, shopping by aisle, meals and lists, on your OpenTodo server.',
-    href: 'https://open-todo.app/get/family/',
+    href: 'https://family.open-todo.app',
     demo: 'https://demo-family.open-todo.app',
     repo: 'https://github.com/OpenTodoApp/OpenTodoFamily',
   },
