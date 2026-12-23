@@ -153,6 +153,36 @@ export const KEPT = [
   ], 'Ideas/Reading', [['They are a letter to the person who will open it in ten years, who is usually you.', 'Why I started keeping notes.']]],
 ];
 
+/** A site without a feed: only a page of news, beside other lists of links. [path, title, days ago, paragraphs]. */
+export const SCHOOL = {
+  slug: 'old-mill-school', name: 'Old Mill School', news: [
+    ['winter-timetable', 'Winter timetable, from 7 January', 1, [
+      'From Thursday 7 January the school opens at a quarter past eight, not at eight. Lessons begin at half past eight, and the afternoon ends at the usual time.',
+      'The early room stays open from half past seven for whoever needs it. You do not have to sign up again: last term’s list is still good.',
+      'The bus from the harbour leaves ten minutes later than before. The other two do not change.',
+    ]],
+    ['swimming', 'Swimming starts again in March', 5, ['Classes 3 and 4 go on Tuesdays, classes 5 and 6 on Thursdays.']],
+    ['lost-and-found', 'Eleven single gloves are waiting', 8, ['They are in the box beside the front door until the holidays.']],
+    ['garden', 'Hands wanted for the school garden', 12, ['One Saturday morning in February. Boots help, experience does not matter.']],
+    ['lunch', 'The new lunch menu', 16, ['Soup twice a week, and bread from the bakery on the corner.']],
+    ['reading-week', 'What the children read in reading week', 20, ['The list is long, and dragons are on it nine times.']],
+  ],
+  documents: ['Request for a day off', 'Lunch: allergies', 'Sports insurance', 'Lost bus pass'],
+};
+
+const school = (page) => {
+  const { name, news, documents } = SCHOOL;
+  const wrap = (title, body) => `<!doctype html><html lang="en"><head><title>${esc(title)}</title></head><body>${body}</body></html>`;
+  if (page === 'news') {
+    return wrap(name, `<header><h1>${name}</h1></header><main><section class="news"><h2>News</h2>${news.map(([slug, title, days]) => {
+      const day = new Date(Date.now() - days * 86400e3).toISOString().slice(0, 10);
+      return `<article class="entry"><h3><a href="/news/${slug}">${esc(title)}</a></h3><time datetime="${day}">${day}</time></article>`;
+    }).join('')}</section></main><aside><h2>Forms</h2><ul class="forms">${documents.map((d) => `<li><a href="/forms/${slugOf(d)}">${esc(d)}</a></li>`).join('')}</ul></aside>`);
+  }
+  const found = news.find(([slug]) => page === `news/${slug}`);
+  return found && wrap(found[1], `<article><h1>${esc(found[1])}</h1>${found[3].map((p) => `<p>${esc(p)}</p>`).join('')}</article>`);
+};
+
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;');
 /** A route through what was kept, a question that took months: [title, how it bears on the question, why it is there]. */
 export const ROUTE = [
@@ -169,23 +199,32 @@ const published = (source) => [
   ...KEPT.filter((k) => k[1] === source.slug).map(([days, , title, text]) => [days * 24 + 20, title, text]),
 ];
 
-/** What the made-up web answers at a path: a source's feed, an article's page, or nothing. */
-export function answer(url, base) {
-  const [, slug, page] = url.split('/');
+/** Each publication has a site of its own; `.example` belongs to nobody (shoot.mjs says how it leads here). */
+export const site = (slug) => `http://${slug}.example`;
+
+/** What the made-up web answers at an address: a source's feed, an article's page, or nothing. */
+export function answer(url) {
+  const { hostname, pathname } = new URL(url);
+  const slug = hostname.replace('.example', '');
+  const [, page, ...rest] = pathname.split('/');
+  if (slug === SCHOOL.slug) {
+    const body = school([page, ...rest].join('/'));
+    return body && { type: 'text/html; charset=utf-8', body };
+  }
   const source = SOURCES.find((s) => s.slug === slug);
   if (!source) return undefined;
-  if (page === 'feed.xml') return { type: 'application/rss+xml', body: rss(source, base) };
+  if (page === 'feed.xml') return { type: 'application/rss+xml', body: rss(source) };
   const found = published(source).find(([, title]) => slugOf(title) === page);
   if (!found) return undefined;
   const [, title, text] = found;
   return { type: 'text/html; charset=utf-8', body: `<!doctype html><html lang="en"><title>${esc(title)}</title><article><h1>${esc(title)}</h1>${text.map((p) => `<p>${esc(p)}</p>`).join('')}</article></html>` };
 }
 
-function rss(source, base) {
+function rss(source) {
   const items = published(source).map(([hours, title, text]) => {
-    const link = `${base}/${source.slug}/${slugOf(title)}`;
+    const link = `${site(source.slug)}/${slugOf(title)}`;
     const date = new Date(Date.now() - hours * 3600e3).toUTCString();
     return `<item><title>${esc(title)}</title><link>${link}</link><guid>${link}</guid><pubDate>${date}</pubDate><description>${esc(text.map((p) => `<p>${esc(p)}</p>`).join(''))}</description></item>`;
   });
-  return `<?xml version="1.0"?><rss version="2.0"><channel><title>${esc(source.name)}</title><link>${base}/${source.slug}/</link><description>${esc(source.name)}</description>${items.join('')}</channel></rss>`;
+  return `<?xml version="1.0"?><rss version="2.0"><channel><title>${esc(source.name)}</title><link>${site(source.slug)}/</link><description>${esc(source.name)}</description>${items.join('')}</channel></rss>`;
 }

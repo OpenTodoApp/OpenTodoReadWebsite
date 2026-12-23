@@ -6,6 +6,10 @@
 //   SHOT_LANG=it OTR_BIN=… node scripts/learn/shoot.mjs   the pictures of the Italian pages, <name>-it-*.png
 //
 // Build the app first, in OpenTodoRead: (cd web && npm ci && npm run build) && go build -o /tmp/opentodoread ./cmd/opentodoread
+// The made-up sites have addresses of their own, on port 80 of this computer. Once, add to /etc/hosts:
+//
+//   127.0.0.1 warm-house.example slow-kitchen.example plain-systems.example on-call.example harbour-post.example two-wheels.example field-letter.example the-long-view.example old-mill-school.example
+//
 // SERVE=1 leaves the app running after the seed, to look around or to film: the address and the sign-in are printed.
 import { spawn } from 'node:child_process';
 import fs from 'node:fs';
@@ -14,23 +18,25 @@ import os from 'node:os';
 import path from 'node:path';
 import { DatabaseSync } from 'node:sqlite';
 import { chromium } from '@playwright/test';
-import { KEPT, ROUTE, SOURCES, answer } from './sample.mjs';
+import { KEPT, ROUTE, SCHOOL, SOURCES, answer, site } from './sample.mjs';
 
 const bin = process.env.OTR_BIN;
 if (!bin) throw new Error('OTR_BIN: the path of the app to photograph (see the top of this file)');
-const FEEDS = 'http://127.0.0.1:4401';
 const APP = 'http://127.0.0.1:4402';
 const ACCOUNT = { name: 'Robin', email: 'robin@example.com', password: 'a long sample password', code: 'sample-setup-code' };
 const out = path.resolve('src/assets/shots');
 const only = process.argv.slice(2);
 const lang = process.env.SHOT_LANG ?? 'en';
+/** Nine in the morning somewhere, whatever the time here: "Tonight" is there to choose, and the day's articles are of today. */
+const hours = 9 - new Date().getUTCHours();
+const morning = `Etc/GMT${hours > 0 ? '-' : '+'}${Math.abs(hours)}`; // its sign is the other way round
 
 const browser = await chromium.launch(process.env.CHROMIUM ? { executablePath: process.env.CHROMIUM } : {});
-const feeds = http.createServer((req, res) => {
-  const page = answer(req.url ?? '/', FEEDS);
+const web = http.createServer((req, res) => {
+  const page = answer(`http://${req.headers.host}${req.url}`);
   if (!page) return void res.writeHead(404).end();
   res.writeHead(200, { 'Content-Type': page.type }).end(page.body);
-}).listen(4401, '127.0.0.1');
+}).listen(80, '127.0.0.1');
 
 const until = async (what, ask) => {
   for (let i = 0; i < 100; i++) {
@@ -46,7 +52,7 @@ try {
   for (const scheme of process.env.SERVE ? ['light'] : ['light', 'dark']) await run(scheme);
 } finally {
   await browser.close();
-  feeds.close();
+  web.close();
 }
 
 async function run(scheme) {
@@ -80,7 +86,7 @@ async function run(scheme) {
 async function seed(call, data) {
   await call('POST', '/watchers', { words: 'Harbour Street' });
   await call('POST', '/rules', { words: ['database'], field: 'any', action: 'label', label: 'Databases' });
-  for (const s of SOURCES) await call('POST', '/sources', { url: `${FEEDS}/${s.slug}/feed.xml`, folder: s.folder });
+  for (const s of SOURCES) await call('POST', '/sources', { url: `${site(s.slug)}/feed.xml`, folder: s.folder });
   const { items } = await call('GET', '/items?show=all&limit=100');
   const byTitle = (title) => items.find((i) => i.title === title) ?? (() => { throw new Error(`no article "${title}"`); })();
   const kept = new Map();
@@ -105,10 +111,10 @@ async function seed(call, data) {
 
 /** Plays each case's scene; `take` writes a picture of the window. */
 async function shoot(scheme, call, storageState) {
-  for (const [name, scene] of Object.entries(lang === 'it' ? { casa } : { five, find, watch, route, end })) {
+  for (const [name, scene] of Object.entries(lang === 'it' ? { casa } : { five, find, watch, route, end, school, train })) {
     if (only.length && !only.includes(name)) continue;
     const open = async () => {
-      const context = await browser.newContext({ baseURL: APP, storageState, locale: lang === 'it' ? 'it-IT' : 'en-US', colorScheme: scheme, viewport: { width: 1280, height: 800 }, deviceScaleFactor: 2, reducedMotion: 'reduce' });
+      const context = await browser.newContext({ baseURL: APP, storageState, locale: lang === 'it' ? 'it-IT' : 'en-US', timezoneId: morning, colorScheme: scheme, viewport: { width: 1280, height: 800 }, deviceScaleFactor: 2, reducedMotion: 'reduce' });
       const page = await context.newPage();
       page.setDefaultTimeout(8000);
       await page.goto('/');
@@ -116,9 +122,11 @@ async function shoot(scheme, call, storageState) {
         await page.waitForTimeout(600);
         await page.screenshot({ path: path.join(out, `${lang === 'it' ? `${shot}-it` : `learn-${name}${shot && `-${shot}`}`}-${scheme}.png`) });
       };
-      return { page, take, button: (label) => page.getByRole('button', { name: label }).filter({ visible: true }) };
+      return { page, context, take, button: (label) => page.getByRole('button', { name: label }).filter({ visible: true }) };
     };
-    await scene(open, call);
+    await scene(open, call).catch(async (e) => {
+      throw new Error(`${name}, ${scheme}: ${e.message}`);
+    });
   }
 }
 
@@ -232,4 +240,47 @@ async function end(open, call) {
   await call('POST', '/memory', { itemId: picks[0].id });
   await page.goto('/');
   await take('');
+}
+
+/** A site without a feed: Read follows its page of news. */
+async function school(open) {
+  const { page, take, button } = await open();
+  await page.goto('/sources');
+  await button('Add a source').last().click();
+  await page.getByLabel('Address').fill(`${site(SCHOOL.slug)}/news`);
+  await page.keyboard.press('Enter');
+  await page.getByText('Winter timetable').first().waitFor();
+  await take('page');
+  await button(/^Follow Old Mill/).click();
+  await button(/^Winter timetable/).first().click();
+  await page.getByText('The bus from the harbour').waitFor();
+  await take('read');
+  await button('Everything').first().click();
+  await page.getByPlaceholder('Search what you follow').fill('swimming source:mill');
+  await button(/^Watch$/).waitFor();
+  await take('watch');
+}
+
+/** Two hours without a network: what was copied to the device before leaving. */
+async function train(open) {
+  const { page, context, take, button } = await open();
+  await page.goto('/sources');
+  await page.getByText('The Long View').last().click();
+  await page.getByLabel('Read the whole text').selectOption({ label: 'As soon as it arrives, also offline' });
+  await take('choose');
+  await page.goto('/settings/sources');
+  await page.getByText(/\d+ articles?, \d/).waitFor({ timeout: 40000 });
+  await page.waitForTimeout(4000); // the copy goes on for a moment after its first count
+  await page.goto('/');
+  await page.waitForTimeout(3000);
+  await context.setOffline(true);
+  await page.reload();
+  await button(/^Curious/).first().click();
+  await button(/^Why we remember/).first().click();
+  await page.getByText('Memory keeps edges').waitFor();
+  await take('read');
+  await button('Memory').first().click();
+  await page.getByText('The case for writing in the margins').first().click();
+  await page.locator('mark').first().waitFor();
+  await take('memory');
 }
