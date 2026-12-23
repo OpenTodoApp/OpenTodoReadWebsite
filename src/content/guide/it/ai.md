@@ -15,6 +15,8 @@ In **Impostazioni › AI** scegli un fornitore, un modello e la tua chiave. **Pr
 - **Chiedi**, accanto alla ricerca: una risposta dagli articoli che segui, con quelli che ha usato.
 - I tuoi [5](/it/docs/guide/five/), scelti in base a quello che dici di voler leggere.
 - La tua [memoria](/it/docs/guide/memory/): una risposta da ciò che hai conservato, e un posto per ciò che non ne ha.
+- Quello che si dice in un [podcast](/it/docs/guide/sources/) senza trascrizione, scritto da un modello che scegli in **Impostazioni › Ascolto**.
+- Un articolo [letto con una voce migliore](/it/docs/guide/deciding/) di quella del dispositivo, da un servizio che scegli lì.
 
 ## I riassunti a modo tuo
 
