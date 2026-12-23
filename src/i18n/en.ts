@@ -4,8 +4,8 @@
 export const en = {
   chrome: {
     skip: 'Skip to content', main: 'Main', menu: 'Menu', demo: 'Try the demo', run: 'Run it yourself',
-    ecosystem: 'The OpenTodo ecosystem', fit: 'How they fit',
-    nav: { features: 'Features', learn: 'Learn', run: 'Run it', agents: 'For agents', docs: 'Docs', blog: 'Blog', ecosystem: 'Ecosystem' },
+    ecosystem: 'The OpenTodo ecosystem', groupEcosystem: 'Ecosystem', fit: 'How they fit',
+    nav: { features: 'Features', learn: 'Learn', run: 'Run it', agents: 'For agents', docs: 'Docs', blog: 'Blog' },
     install: 'Install',
     tagline: 'A long-term memory for what you follow. On your own server.',
     madeByHtml: 'Made by the people who make <a href="{opentodo}">OpenTodo</a>.',
@@ -29,7 +29,7 @@ export const en = {
     },
     yours: 'Yours, like OpenTodo.',
     promises: { server: 'On your server, one container', telemetry: 'No telemetry, no tracking', ai: 'Your AI, or none at all', sources: 'Your sources: OPML in and out', source: 'Open source, AGPL-3.0' },
-    end: 'Your five are waiting.', every: 'Every feature', eco: 'The ecosystem',
+    end: 'Your five are waiting.', every: 'Every feature',
   },
   features: {
     title: 'Features of OpenTodo Read',

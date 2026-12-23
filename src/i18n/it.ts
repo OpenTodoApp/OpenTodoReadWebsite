@@ -3,8 +3,8 @@ import type { Words } from './en';
 export const it: Words = {
   chrome: {
     skip: 'Vai al contenuto', main: 'Principale', menu: 'Menu', demo: 'Prova la demo', run: 'Installalo da te',
-    ecosystem: 'L’ecosistema OpenTodo', fit: 'Come stanno insieme',
-    nav: { features: 'Funzioni', learn: 'Impara', run: 'Installa', agents: 'Per agenti', docs: 'Guida', blog: 'Blog', ecosystem: 'Ecosistema' },
+    ecosystem: 'L’ecosistema OpenTodo', groupEcosystem: 'Ecosistema', fit: 'Come stanno insieme',
+    nav: { features: 'Funzioni', learn: 'Impara', run: 'Installa', agents: 'Per agenti', docs: 'Guida', blog: 'Blog' },
     install: 'Piattaforme',
     tagline: 'Una memoria a lungo termine per quello che segui. Sul tuo server.',
     madeByHtml: 'Fatto da chi fa <a href="{opentodo}">OpenTodo</a>.',
@@ -28,7 +28,7 @@ export const it: Words = {
     },
     yours: 'Tuo, come OpenTodo.',
     promises: { server: 'Sul tuo server, un container', telemetry: 'Nessuna telemetria, nessun tracciamento', ai: 'La tua AI, o nessuna', sources: 'Le tue fonti: OPML in entrata e in uscita', source: 'Open source, AGPL-3.0' },
-    end: 'I tuoi 5 ti aspettano.', every: 'Tutte le funzioni', eco: 'L’ecosistema',
+    end: 'I tuoi 5 ti aspettano.', every: 'Tutte le funzioni',
   },
   features: {
     title: 'Le funzioni di OpenTodo Read',

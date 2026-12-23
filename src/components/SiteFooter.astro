@@ -2,7 +2,7 @@
 // The footer: Read's name tied to the ecosystem, three short link groups, one line of licences.
 import Mark from './Mark.astro';
 import Icon from './Icon.astro';
-import { ECOSYSTEM, SITE } from '../lib/site';
+import { ECOSYSTEM, ECOSYSTEM_PAGE, SITE } from '../lib/site';
 import type { IconName } from '../lib/icons';
 import { fill, site, versionsOf } from '../i18n';
 const { lang, t, to, nav, hreflang } = site(Astro.url.pathname);
@@ -12,7 +12,7 @@ const others = (versionsOf(Astro.url.pathname).length ? versionsOf(Astro.url.pat
 const year = new Date().getFullYear();
 const groups: [string, [string, string][]][] = [
   ['Read', [[c.nav.features, '/features/'], [c.nav.learn, '/learn/'], [c.nav.run, '/run/'], [c.install, '/run/install/'], [c.nav.agents, '/agents/'], [c.nav.docs, '/docs/'], [c.nav.blog, '/blog/'], [c.demo, SITE.demo]]],
-  [c.nav.ecosystem, [...ECOSYSTEM.filter((a) => a.id !== 'read').map((a) => [a.name, a.href] as [string, string]), [c.fit, '/ecosystem/']]],
+  [c.groupEcosystem, [...ECOSYSTEM.filter((a) => a.id !== 'read').map((a) => [a.name, a.href] as [string, string]), [c.fit, ECOSYSTEM_PAGE]]],
   [c.groupProject, [[c.supportRead, '/support/'], [c.source, SITE.repo], [c.changelog, SITE.changelog], [c.plan, SITE.plan], [c.security, SITE.security]]],
 ];
 // Ways to help and follow, as on OpenTodo's website: plain links, nothing loaded from the services.
