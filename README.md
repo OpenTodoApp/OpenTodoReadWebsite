@@ -47,8 +47,11 @@ GitHub Actions runs them, OpenSpec validation and a build of the image on every 
   `publishedAt` is no later than the build day; the feed is `/blog/feed.xml`.
 - `src/data/openapi.json`: Read's OpenAPI description, from which `/docs/api/` is built (`src/lib/openapi.ts`, ported from
   OpenTodo's website). Refresh it from the app's main branch with `npm run api:sync`.
-- `src/content/guide/`: the app's guide (`docs/guide` in its repository), shown at `/docs/guide/`, where the app's question
+- `src/content/guide/`: the app's guide (`docs/guide` in its repository) in English and Italian, shown at `/docs/guide/` and `/it/docs/guide/`, where the app's question
   marks link. Never edit it here: refresh it with `npm run guide:sync`.
+- `src/i18n/`: the words of the site in English and Italian, the same shape, and the features' in Italian
+  (`features.it.ts`); the pages that use them are in `src/views/`, shown by `src/pages/` and `src/pages/it/`. Change both
+  languages together. Learn, the blog, the API reference and the pages for agents are in English only.
 - `src/lib/features.ts`: every feature on `/features/`, with its screen and its API routes, MCP tools and `otr` commands.
 - `src/content/learn/<case>.md`: one real case each for `/learn/`, in steps with a picture. Its pictures are
   `src/assets/shots/learn-*`, its video, when there is one, `public/media/learn/<case>/` (`src/lib/media.ts` says which
@@ -66,6 +69,7 @@ The pictures of Learn are taken by a script, from sources made up in `scripts/le
 
 ```bash
 OTR_BIN=/path/to/opentodoread node scripts/learn/shoot.mjs          # all of them, in about 30 seconds
+SHOT_LANG=it OTR_BIN=/path/to/opentodoread node scripts/learn/shoot.mjs  # those of the Italian pages, <name>-it-…
 OTR_BIN=/path/to/opentodoread SERVE=1 node scripts/learn/shoot.mjs  # or only the app, ready to look at or to film
 ```
 

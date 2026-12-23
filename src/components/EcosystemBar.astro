@@ -5,15 +5,19 @@
 import Mark from './Mark.astro';
 import Icon from './Icon.astro';
 import { ECOSYSTEM } from '../lib/site';
+import { site } from '../i18n';
+const { lang, t, to, hreflang } = site(Astro.url.pathname);
+// The websites of OpenTodo and Family have a home in Italian too.
+const apps = ECOSYSTEM.map((a) => ({ ...a, href: a.id === 'read' ? to(a.href) : lang === 'en' ? a.href : `${a.href}/${lang}/` }));
 ---
-<nav class="eco-bar" aria-label="The OpenTodo ecosystem">
+<nav class="eco-bar" aria-label={t.chrome.ecosystem}>
   <div class="wrap eco-bar-inner">
-    <span class="eco-bar-label">The OpenTodo ecosystem</span>
+    <span class="eco-bar-label">{t.chrome.ecosystem}</span>
     <ul>
-      {ECOSYSTEM.map((a) => (
+      {apps.map((a) => (
         <li><a href={a.href} aria-current={a.id === 'read' ? 'page' : undefined}><Mark app={a.id} size={15} /><span>{a.id === 'opentodo' ? 'OpenTodo' : a.id === 'family' ? 'Family' : 'Read'}</span></a></li>
       ))}
     </ul>
-    <a class="eco-bar-more" href="/ecosystem/">How they fit <Icon name="arrow-right" size={14} /></a>
+    <a class="eco-bar-more" href="/ecosystem/" hreflang={hreflang('/ecosystem/')}>{t.chrome.fit} <Icon name="arrow-right" size={14} /></a>
   </div>
 </nav>

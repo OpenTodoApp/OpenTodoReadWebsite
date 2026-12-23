@@ -7,22 +7,25 @@ import EcosystemBar from '../components/EcosystemBar.astro';
 import SiteHeader from '../components/SiteHeader.astro';
 import SiteFooter from '../components/SiteFooter.astro';
 import { SITE } from '../lib/site';
+import { site, versionsOf } from '../i18n';
 
 interface Props { title: string; description: string; bareTitle?: boolean }
 const { title, description, bareTitle = false } = Astro.props;
 const fullTitle = bareTitle || title.includes('OpenTodo Read') ? title : `${title} · OpenTodo Read`;
+const { lang, t } = site(Astro.url.pathname);
+const versions = versionsOf(Astro.url.pathname);
 const canonical = new URL(Astro.url.pathname, SITE.url).href;
 const image = `${SITE.url}/og.png`;
 const graph = {
   '@context': 'https://schema.org',
   '@graph': [
-    { '@type': 'WebPage', '@id': `${canonical}#webpage`, url: canonical, name: fullTitle, description, isPartOf: { '@id': `${SITE.url}/#website` } },
+    { '@type': 'WebPage', '@id': `${canonical}#webpage`, url: canonical, name: fullTitle, description, inLanguage: lang, isPartOf: { '@id': `${SITE.url}/#website` } },
     { '@type': 'WebSite', '@id': `${SITE.url}/#website`, name: SITE.name, url: SITE.url, publisher: { '@type': 'Organization', name: 'OpenTodo', url: 'https://open-todo.app' } },
   ],
 };
 ---
 <!doctype html>
-<html lang="en">
+<html lang={lang}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
@@ -32,6 +35,8 @@ const graph = {
     <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
     <meta name="theme-color" content="#0d1426" media="(prefers-color-scheme: dark)" />
     <link rel="canonical" href={canonical} />
+    {versions.map((v) => <link rel="alternate" hreflang={v.lang} href={SITE.url + v.href} />)}
+    {versions.length > 0 && <link rel="alternate" hreflang="x-default" href={SITE.url + versions[0].href} />}
     <meta property="og:type" content="website" />
     <meta property="og:url" content={canonical} />
     <meta property="og:site_name" content="OpenTodo Read" />
@@ -52,7 +57,7 @@ const graph = {
     <script type="application/ld+json" set:html={JSON.stringify(graph).replace(/</g, '\\u003c')} />
   </head>
   <body>
-    <a class="skip" href="#main">Skip to content</a>
+    <a class="skip" href="#main">{t.chrome.skip}</a>
     <EcosystemBar />
     <SiteHeader />
     <main id="main" tabindex="-1">

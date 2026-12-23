@@ -1,0 +1,60 @@
+---
+// Run it: start it with Docker or pick a platform (/run/install/), make your account, the variables, the AI,
+// backups. Facts from the app's README.md and docs/install.md.
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import { GROUPS } from '../lib/install';
+import type { IconName } from '../lib/icons';
+import { site } from '../i18n';
+const { t, hreflang } = site(Astro.url.pathname);
+const w = t.run;
+const en = hreflang('/run/install/');
+const code = (s: string) => s.replace(/`([^`]+)`/g, '<code>$1</code>');
+---
+<Base title={w.title} description={w.description}>
+  <div class="page-head">
+    <div class="wrap narrow">
+      <p class="kicker">{w.kicker}</p>
+      <h1>{w.h1}</h1>
+      <p class="lede">{w.lede}</p>
+    </div>
+  </div>
+  <div class="wrap narrow prose run">
+    <ol class="run-steps">
+      <li>
+        <h2><Icon name="terminal" size={20} />{w.docker}</h2>
+        <pre tabindex="0"><code>docker run -d --name read --restart unless-stopped -p 8082:8080 -v read:/data ghcr.io/opentodoapp/opentodoread
+docker logs read 2>&1 | grep code=</code></pre>
+        <p set:html={w.dockerHtml} />
+      </li>
+      <li>
+        <h2><Icon name="server" size={20} />{w.platform}</h2>
+        <ul class="run-platforms">
+          {GROUPS.map((g) => <li><a href={`/run/install/#${g.id}`} hreflang={en}><Icon name={g.icon as IconName} size={18} /><span><strong>{w.groups[g.id] ?? g.have}</strong><span>{g.platforms.map((p) => p.name).join(', ')}</span></span></a></li>)}
+        </ul>
+        <p><a class="link-arrow" href="/run/install/" hreflang={en}>{w.cards} <Icon name="arrow-right" size={16} /></a></p>
+      </li>
+      <li>
+        <h2><Icon name="user-round" size={20} />{w.account}</h2>
+        <p set:html={w.accountHtml} />
+      </li>
+    </ol>
+
+    <h2 id="variables">{w.variables}</h2>
+    <p>{w.optional}</p>
+    <div class="table-scroll" tabindex="0" role="region" aria-label={w.variables}><table>
+      <thead><tr><th>{w.variable}</th><th>{w.byDefault}</th><th>{w.does}</th></tr></thead>
+      <tbody>{w.vars.map(([n, d, text]) => <tr><td><code>{n}</code></td><td><code>{d}</code></td><td set:html={code(text!)} /></tr>)}</tbody>
+    </table></div>
+
+    <h2>{w.ai}</h2>
+    {w.aiHtml.map((p) => <p set:html={p} />)}
+
+    <h2>{w.backup}</h2>
+    <p set:html={w.backupHtml} />
+
+    <div class="callout">
+      <p set:html={w.besideHtml} />
+    </div>
+  </div>
+</Base>

@@ -18,9 +18,9 @@ const blog = defineCollection({
   }),
 });
 
-// The app's guide, copied by npm run guide:sync: never edited here.
+// The app's guide, <language>/<page>.md, copied by npm run guide:sync: never edited here.
 const guide = defineCollection({
-  loader: glob({ pattern: '*.md', base: './src/content/guide' }),
+  loader: glob({ pattern: '*/*.md', base: './src/content/guide' }),
   schema: z.object({ title: z.string().min(1), order: z.number() }),
 });
 

@@ -1,0 +1,25 @@
+---
+// The guide: what each part of Read is for, from the app's docs/guide (npm run guide:sync).
+import Base from '../layouts/Base.astro';
+import { firstWords, guidePages } from '../lib/guide';
+import { site } from '../i18n';
+const { lang, t, to } = site(Astro.url.pathname);
+const w = t.guide;
+const pages = await guidePages(lang);
+---
+<Base title={w.title} description={w.description}>
+  <div class="page-head">
+    <div class="wrap">
+      {lang === 'en' && <p class="kicker"><a href="/docs/">{t.chrome.nav.docs}</a></p>}
+      <h1>{w.title}</h1>
+      <p class="lede">{w.lede}</p>
+    </div>
+  </div>
+  <section class="lp-sec docs-sec">
+    <div class="wrap">
+      <ul class="docs-grid">
+        {pages.map(({ page, slug }) => <li><a href={to(`/docs/guide/${slug}/`)}><strong>{page.data.title}</strong><span>{firstWords(page.body)}</span></a></li>)}
+      </ul>
+    </div>
+  </section>
+</Base>

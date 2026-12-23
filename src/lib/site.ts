@@ -54,16 +54,16 @@ export const ECOSYSTEM = [
 
 export type AppId = (typeof ECOSYSTEM)[number]['id'];
 
-/** The header's destinations. */
+/** The header's destinations; their names are in src/i18n/ under the same ids. */
 export const NAV = [
-  { href: '/features/', label: 'Features', match: '/features/' },
-  { href: '/learn/', label: 'Learn', match: '/learn/' },
-  { href: '/run/', label: 'Run it', match: '/run/' },
-  { href: '/agents/', label: 'For agents', match: '/agents/' },
-  { href: '/docs/', label: 'Docs', match: '/docs/' },
-  { href: '/blog/', label: 'Blog', match: '/blog/' },
-  { href: '/ecosystem/', label: 'Ecosystem', match: '/ecosystem/' },
-];
+  { id: 'features', href: '/features/' },
+  { id: 'learn', href: '/learn/' },
+  { id: 'run', href: '/run/' },
+  { id: 'agents', href: '/agents/' },
+  { id: 'docs', href: '/docs/' },
+  { id: 'blog', href: '/blog/' },
+  { id: 'ecosystem', href: '/ecosystem/' },
+] as const;
 
 /** Who writes on the blog (as OpenTodo's website, src/content/authors.json). */
 export const AUTHORS = {

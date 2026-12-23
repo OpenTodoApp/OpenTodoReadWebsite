@@ -1,0 +1,4 @@
+- [x] 1.1 The words in `src/i18n/`, the pages in `src/views/`; `npm run check`, `npm run check:dist`
+- [x] 1.2 The app's screens in Italian; `SHOT_LANG=it node scripts/learn/shoot.mjs`
+- [x] 1.3 The guide in Italian; `npm run guide:sync`
+- [x] 1.4 The switch, `lang` and `hreflang`; `npm run test:browser`

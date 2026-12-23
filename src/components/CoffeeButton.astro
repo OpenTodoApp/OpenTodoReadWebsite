@@ -3,6 +3,8 @@
 // font or image from buymeacoffee.com is loaded (website-platform: no
 // third-party requests). The cup is the button's own mark, not a UI icon.
 import { SITE } from '../lib/site';
+import { site } from '../i18n';
+const { t } = site(Astro.url.pathname);
 interface Props { small?: boolean }
 const { small = false } = Astro.props;
 ---
@@ -13,5 +15,5 @@ const { small = false } = Astro.props;
     <path d="M6.2 11h10.6v3a4 4 0 0 1-4 4h-2.6a4 4 0 0 1-4-4v-3Z" fill="#ff813f" />
     <path d="M9 2.5c-.6.8-.6 1.7 0 2.5M12 2.5c-.6.8-.6 1.7 0 2.5" fill="none" stroke="#000" stroke-width="1.4" stroke-linecap="round" />
   </svg>
-  Buy me a coffee
+  {t.chrome.coffee}
 </a>

@@ -3,6 +3,8 @@
 //
 //   OTR_BIN=/path/to/opentodoread node scripts/learn/shoot.mjs [case ...]
 //
+//   SHOT_LANG=it OTR_BIN=… node scripts/learn/shoot.mjs   the pictures of the Italian pages, <name>-it-*.png
+//
 // Build the app first, in OpenTodoRead: (cd web && npm ci && npm run build) && go build -o /tmp/opentodoread ./cmd/opentodoread
 // SERVE=1 leaves the app running after the seed, to look around or to film: the address and the sign-in are printed.
 import { spawn } from 'node:child_process';
@@ -21,6 +23,7 @@ const APP = 'http://127.0.0.1:4402';
 const ACCOUNT = { name: 'Robin', email: 'robin@example.com', password: 'a long sample password', code: 'sample-setup-code' };
 const out = path.resolve('src/assets/shots');
 const only = process.argv.slice(2);
+const lang = process.env.SHOT_LANG ?? 'en';
 
 const browser = await chromium.launch(process.env.CHROMIUM ? { executablePath: process.env.CHROMIUM } : {});
 const feeds = http.createServer((req, res) => {
@@ -102,21 +105,61 @@ async function seed(call, data) {
 
 /** Plays each case's scene; `take` writes a picture of the window. */
 async function shoot(scheme, call, storageState) {
-  for (const [name, scene] of Object.entries({ five, find, watch, route, end })) {
+  for (const [name, scene] of Object.entries(lang === 'it' ? { casa } : { five, find, watch, route, end })) {
     if (only.length && !only.includes(name)) continue;
     const open = async () => {
-      const context = await browser.newContext({ baseURL: APP, storageState, locale: 'en-US', colorScheme: scheme, viewport: { width: 1280, height: 800 }, deviceScaleFactor: 2, reducedMotion: 'reduce' });
+      const context = await browser.newContext({ baseURL: APP, storageState, locale: lang === 'it' ? 'it-IT' : 'en-US', colorScheme: scheme, viewport: { width: 1280, height: 800 }, deviceScaleFactor: 2, reducedMotion: 'reduce' });
       const page = await context.newPage();
       page.setDefaultTimeout(8000);
       await page.goto('/');
       const take = async (shot) => {
         await page.waitForTimeout(600);
-        await page.screenshot({ path: path.join(out, `learn-${name}${shot && `-${shot}`}-${scheme}.png`) });
+        await page.screenshot({ path: path.join(out, `${lang === 'it' ? `${shot}-it` : `learn-${name}${shot && `-${shot}`}`}-${scheme}.png`) });
       };
       return { page, take, button: (label) => page.getByRole('button', { name: label }).filter({ visible: true }) };
     };
     await scene(open, call);
   }
+}
+
+/** The pictures of the Italian pages, named after the English ones they stand for. */
+async function casa(open) {
+  const { page, take, button } = await open();
+  await take('f-five-why');
+  const at = async (path, shot) => {
+    await page.goto(path);
+    await page.waitForLoadState('networkidle');
+    await take(shot);
+  };
+  for (const [section, shot] of [['today', 'today'], ['sources', 'sources'], ['opentodo', 'opentodo'], ['ai', 'ai'], ['tokens', 'tokens']]) await at(`/settings/${section}`, `f-set-${shot}`);
+  await page.goto('/');
+  await button(/^Three winters/).first().click();
+  await take('reader-1280');
+  await take('f-article');
+  const row = page.locator('li', { hasText: 'A loaf that waits for you' }).first();
+  await row.hover();
+  await row.getByRole('button', { name: /^Più tardi/ }).click();
+  await take('f-later-menu');
+  await page.goto('/');
+  await button(/^Harbour Street/).first().click();
+  await take('f-watcher');
+  await page.goto('/');
+  await button('Rotte').first().click();
+  await button(/^Is a heat pump right/).click();
+  await button(/^What a heat pump and a small server/).waitFor();
+  await take('learn-route-line');
+  await page.goto('/');
+  await button('Memoria').first().click();
+  await page.getByText('The case for writing in the margins').first().click();
+  await page.locator('mark').first().waitFor();
+  await take('f-memory');
+  await take('memory-1280');
+  await page.goto('/');
+  await button('Memoria').first().click();
+  await page.getByPlaceholder('Cerca nel testo, nelle sottolineature e nelle note').fill('heat pump');
+  await button(/^Cosa so di/).click();
+  await page.getByText('Le tue parole').waitFor();
+  await take('f-know');
 }
 
 /** A morning in five articles. */

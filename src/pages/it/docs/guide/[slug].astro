@@ -1,0 +1,7 @@
+---
+// One page of the guide. The app's question marks link here: keep the addresses.
+import GuidePage from '../../../../views/GuidePage.astro';
+import { guidePaths } from '../../../../lib/guide';
+export const getStaticPaths = () => guidePaths('it');
+---
+<GuidePage {...Astro.props} />
