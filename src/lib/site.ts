@@ -64,6 +64,7 @@ export const NAV = [
   { id: 'agents', href: '/agents/' },
   { id: 'docs', href: '/docs/' },
   { id: 'blog', href: '/blog/' },
+  { id: 'support', href: '/support/' },
 ] as const;
 
 /** Who writes on the blog (as OpenTodo's website, src/content/authors.json). */
