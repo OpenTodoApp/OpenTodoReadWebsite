@@ -8,7 +8,7 @@ category: news
 
 I follow too much. Two hundred sources is a container you can never empty: open it, feel behind, pick something at random, close it. Every feed reader I tried made that feeling sharper, with a counter of what I had not read yet.
 
-OpenTodo Read is the answer I wanted for myself. It is the third app of the OpenTodo ecosystem, next to [OpenTodo](https://open-todo.app) and [OpenTodoFamily](https://open-todo.app/get/family/), and it follows the same rules: your server, one container, no telemetry, open source.
+OpenTodo Read is the answer I wanted for myself. It is the third app of the OpenTodo ecosystem, next to [OpenTodo](https://open-todo.app) and [OpenTodoFamily](https://family.open-todo.app), and it follows the same rules: your server, one container, no telemetry, open source.
 
 ## Five a day, then done
 
