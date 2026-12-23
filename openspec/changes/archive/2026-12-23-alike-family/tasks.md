@@ -1,0 +1,3 @@
+- [x] Pictures, in both languages
+- [x] Home, Features, Run it, Docs
+- [x] Specs and checks

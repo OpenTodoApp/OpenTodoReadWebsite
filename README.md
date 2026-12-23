@@ -61,16 +61,12 @@ GitHub Actions runs them, OpenSpec validation and a build of the image on every 
 
 ### New screenshots of the app
 
-Run the app (`make run` in OpenTodoRead) with sample feeds, in English (`locale: en-US`), at 1280 x 800 and 390 x 844
-with `deviceScaleFactor: 2`, in light and dark. Use made-up sources, never real people. Replace the files in
-`src/assets/shots/` with the same names.
-
-The pictures of Learn are taken by a script, from sources made up in `scripts/learn/sample.mjs`. Their addresses
+The pictures of Home, Features (`phone-*`, `wide-*`) and Learn (`learn-*`) are taken by a script, from sources made up in `scripts/learn/sample.mjs`. Their addresses
 (`*.example`) go in `/etc/hosts` once: the top of `scripts/learn/shoot.mjs` has the line. Take them with a released app.
 
 ```bash
 OTR_BIN=/path/to/opentodoread node scripts/learn/shoot.mjs          # all of them, in about a minute
-SHOT_LANG=it OTR_BIN=/path/to/opentodoread node scripts/learn/shoot.mjs  # those of the Italian pages, <name>-it-…
+SHOT_LANG=it OTR_BIN=/path/to/opentodoread node scripts/learn/shoot.mjs  # those of Home and Features in Italian, <name>-it-…
 OTR_BIN=/path/to/opentodoread SERVE=1 node scripts/learn/shoot.mjs  # or only the app, ready to look at or to film
 ```
 
