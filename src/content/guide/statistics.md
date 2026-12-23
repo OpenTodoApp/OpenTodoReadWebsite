@@ -1,6 +1,6 @@
 ---
 title: "Statistics"
-order: 14
+order: 15
 ---
 
 How much arrives, how much of it you read, and what stays. The page helps you see whether you follow too much, and which sources earn their place.
