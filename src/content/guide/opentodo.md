@@ -1,6 +1,6 @@
 ---
 title: "OpenTodo"
-order: 13
+order: 14
 ---
 
 If you plan your days in [OpenTodo](https://open-todo.app), what you decide to read can be there too, as tasks. Do it on one side, and it is done on the other.
