@@ -1273,11 +1273,15 @@
                     },
                     "every": {
                       "type": "integer"
+                    },
+                    "proxy": {
+                      "type": "boolean"
                     }
                   },
                   "required": [
                     "choices",
-                    "every"
+                    "every",
+                    "proxy"
                   ],
                   "type": "object"
                 }
@@ -1334,11 +1338,15 @@
                     },
                     "every": {
                       "type": "integer"
+                    },
+                    "proxy": {
+                      "type": "boolean"
                     }
                   },
                   "required": [
                     "choices",
-                    "every"
+                    "every",
+                    "proxy"
                   ],
                   "type": "object"
                 }
@@ -3116,7 +3124,7 @@
             "description": "Unauthorized: `signed_out`"
           }
         },
-        "summary": "A short summary of an article in light Markdown, kept once made.",
+        "summary": "A short summary of an article in light Markdown, kept until the instructions for summaries change.",
         "tags": [
           "AI"
         ]
@@ -8464,6 +8472,9 @@
                           "pages": {
                             "type": "string"
                           },
+                          "proxy": {
+                            "type": "boolean"
+                          },
                           "siteUrl": {
                             "type": "string"
                           },
@@ -8495,6 +8506,7 @@
                           "opened30",
                           "openedWeeks",
                           "pages",
+                          "proxy",
                           "siteUrl",
                           "title",
                           "unread",
@@ -8592,6 +8604,9 @@
                         "pages": {
                           "type": "string"
                         },
+                        "proxy": {
+                          "type": "boolean"
+                        },
                         "siteUrl": {
                           "type": "string"
                         },
@@ -8618,6 +8633,7 @@
                         "nextFetch",
                         "opened30",
                         "pages",
+                        "proxy",
                         "siteUrl",
                         "title",
                         "unread",
@@ -8675,6 +8691,16 @@
               }
             },
             "description": "Unprocessable Entity: `no_feed`"
+          },
+          "502": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Bad Gateway: `unreachable`"
           }
         },
         "summary": "Follows a site or a feed: the feed is found from a site's address, then fetched at once.",
@@ -8706,6 +8732,9 @@
                   },
                   "pages": {
                     "type": "string"
+                  },
+                  "proxy": {
+                    "type": "boolean"
                   },
                   "unfollow": {
                     "type": "boolean"
@@ -8794,6 +8823,9 @@
                           "care": {
                             "type": "string"
                           },
+                          "error": {
+                            "type": "string"
+                          },
                           "every": {
                             "type": "integer"
                           },
@@ -8830,6 +8862,9 @@
                           "pages": {
                             "type": "string"
                           },
+                          "proxy": {
+                            "type": "boolean"
+                          },
                           "siteUrl": {
                             "type": "string"
                           },
@@ -8864,6 +8899,7 @@
                           "opened30",
                           "openedWeeks",
                           "pages",
+                          "proxy",
                           "siteUrl",
                           "title",
                           "unread",
@@ -8915,6 +8951,16 @@
               }
             },
             "description": "Not Found: `not_found`"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Conflict: `no_proxy`"
           }
         },
         "summary": "One change to up to 500 sources at once: folder, interval, weight in the five, when their articles are read whole, or unfollow.",
@@ -9352,6 +9398,9 @@
                           "pages": {
                             "type": "string"
                           },
+                          "proxy": {
+                            "type": "boolean"
+                          },
                           "siteUrl": {
                             "type": "string"
                           },
@@ -9386,6 +9435,7 @@
                           "opened30",
                           "openedWeeks",
                           "pages",
+                          "proxy",
                           "siteUrl",
                           "title",
                           "unread",
@@ -9579,6 +9629,9 @@
                           "pages": {
                             "type": "string"
                           },
+                          "proxy": {
+                            "type": "boolean"
+                          },
                           "siteUrl": {
                             "type": "string"
                           },
@@ -9613,6 +9666,7 @@
                           "opened30",
                           "openedWeeks",
                           "pages",
+                          "proxy",
                           "siteUrl",
                           "title",
                           "unread",
@@ -9644,6 +9698,16 @@
               }
             },
             "description": "Unauthorized: `signed_out`"
+          },
+          "502": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Bad Gateway: `unreachable`"
           }
         },
         "summary": "Fetches one source now.",
@@ -10731,6 +10795,126 @@
         "summary": "Dismisses a suggested rule.",
         "tags": [
           "Rules"
+        ]
+      }
+    },
+    "/api/v1/summary/prompt": {
+      "get": {
+        "description": "Signed in, with a session or a token.",
+        "operationId": "getSummaryPrompt",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "custom": {
+                      "type": "boolean"
+                    },
+                    "default": {
+                      "type": "string"
+                    },
+                    "prompt": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "custom",
+                    "default",
+                    "prompt"
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Unauthorized: `signed_out`"
+          }
+        },
+        "summary": "The instructions the AI gets for a summary, and Read's own.",
+        "tags": [
+          "AI"
+        ]
+      },
+      "put": {
+        "description": "Signed in, with a session or a token.",
+        "operationId": "putSummaryPrompt",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "additionalProperties": false,
+                "properties": {
+                  "prompt": {
+                    "type": "string"
+                  }
+                },
+                "type": "object"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "custom": {
+                      "type": "boolean"
+                    },
+                    "default": {
+                      "type": "string"
+                    },
+                    "prompt": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "custom",
+                    "default",
+                    "prompt"
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Bad Request: `summary_prompt`"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Unauthorized: `signed_out`"
+          }
+        },
+        "summary": "Changes the instructions for summaries; empty goes back to Read's own.",
+        "tags": [
+          "AI"
         ]
       }
     },
