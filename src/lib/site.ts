@@ -52,6 +52,8 @@ export const ECOSYSTEM = [
   },
 ] as const;
 
+/** How the three apps fit together: one page for all of them, on OpenTodo's website, in English. */
+export const ECOSYSTEM_PAGE = 'https://open-todo.app/ecosystem/';
 export type AppId = (typeof ECOSYSTEM)[number]['id'];
 
 /** The header's destinations; their names are in src/i18n/ under the same ids. */
@@ -62,7 +64,6 @@ export const NAV = [
   { id: 'agents', href: '/agents/' },
   { id: 'docs', href: '/docs/' },
   { id: 'blog', href: '/blog/' },
-  { id: 'ecosystem', href: '/ecosystem/' },
 ] as const;
 
 /** Who writes on the blog (as OpenTodo's website, src/content/authors.json). */
@@ -70,7 +71,5 @@ export const AUTHORS = {
   raffaele: { name: 'Raffaele Pizzari', url: 'https://pixari.dev' },
 } as const;
 
-/** Read ↔ OpenTodo (OpenTodoRead PR 37). On the app's main branch since 2026-12-21; false makes the site say "Coming soon". */
-export const OPENTODO_LINK_SHIPPED = true;
 /** The newest post the hero points to. */
 export const BETA_POST = '/blog/read-is-in-beta/';

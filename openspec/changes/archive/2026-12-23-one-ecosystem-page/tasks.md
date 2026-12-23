@@ -1,0 +1,2 @@
+- [x] Links, redirect and removal of the page
+- [x] Specs, checks and browser tests

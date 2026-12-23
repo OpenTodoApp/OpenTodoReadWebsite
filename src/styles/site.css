@@ -342,26 +342,6 @@ p, li, dd, figcaption, blockquote { text-wrap: pretty; }
 .lp-promises li { display: inline-flex; align-items: center; gap: 0.45rem; padding: 0.5rem 0.85rem; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); color: var(--strong); font-weight: 500; }
 .lp-promises .icon { color: var(--accent-text); }
 
-/* The ecosystem cards. */
-.eco-cards { list-style: none; margin: 2rem 0 0; padding: 0; display: grid; gap: 1rem; }
-@media (min-width: 900px) { .eco-cards { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
-.eco-card { display: flex; flex-direction: column; align-items: flex-start; gap: 0.35rem; padding: 1.5rem; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); }
-.eco-card > p:not(.eco-what):not(.eco-links) { color: var(--muted); margin: 0 0 0.75rem; flex: 1; }
-.eco-card h2, .eco-card h3 { font-size: 1.25rem; margin: 0; letter-spacing: -0.015em; }
-.eco-card h3 a, .eco-card h2 a { color: var(--strong); text-decoration: none; }
-.eco-card h3 a:hover { text-decoration: underline; }
-.eco-card .mark { margin-bottom: 0.75rem; }
-.eco-what { margin: 0; font-size: 0.75rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
-.eco-here { border-color: color-mix(in srgb, var(--accent) 45%, var(--line)); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--accent) 25%, transparent); }
-.eco-tag { display: inline-flex; align-items: center; padding: 0.15rem 0.6rem; border-radius: 999px; background: var(--accent-soft); color: var(--accent-soft-text); font-size: 0.8125rem; font-weight: 600; }
-.eco-links { display: flex; flex-wrap: wrap; align-items: center; gap: 0.25rem 1rem; margin: 0; font-weight: 500; }
-.eco-next { display: flex; gap: 0.6rem; align-items: flex-start; margin: 1.5rem 0 0; color: var(--muted); max-width: 44rem; }
-.eco-next .icon { color: var(--accent-text); margin-top: 0.2rem; }
-.eco-next strong { color: var(--strong); }
-.lp-quad { grid-template-columns: 1fr; }
-@media (min-width: 768px) { .lp-quad { grid-template-columns: repeat(2, 1fr); } }
-@media (min-width: 1100px) { .lp-quad { grid-template-columns: repeat(4, 1fr); } }
-
 /* Content pages. */
 .page-head .kicker { color: var(--accent-text); }
 .prose h2 .icon { color: var(--accent-text); margin-right: 0.5rem; vertical-align: -0.1em; }

@@ -5,9 +5,9 @@ import Base from '../layouts/Base.astro';
 import Icon from '../components/Icon.astro';
 import Mark from '../components/Mark.astro';
 import Shot from '../components/Shot.astro';
-import { BETA_POST, SITE } from '../lib/site';
+import { BETA_POST, ECOSYSTEM_PAGE, SITE } from '../lib/site';
 import { site } from '../i18n';
-const { t, to, hreflang } = site(Astro.url.pathname);
+const { lang, t, to, hreflang } = site(Astro.url.pathname);
 const w = t.home;
 
 const three = (['five', 'memory', 'know'] as const).map((id) => ({ shot: id === 'five' ? 'f-five-why' : `f-${id}`, ...w.three[id] }));
@@ -22,7 +22,7 @@ const promises = [
 <Base title={w.title} bareTitle description={w.description}>
   <section class="lp-hero" aria-labelledby="hero-title">
     <div class="wrap lp-hero-text">
-      <a class="eco-pill" href="/ecosystem/" hreflang={hreflang('/ecosystem/')}><Mark app="opentodo" size={18} /><span set:html={w.pillHtml} /><Icon name="arrow-right" size={14} /></a>
+      <a class="eco-pill" href={ECOSYSTEM_PAGE} hreflang={lang === 'en' ? undefined : 'en'}><Mark app="opentodo" size={18} /><span set:html={w.pillHtml} /><Icon name="arrow-right" size={14} /></a>
       <h1 id="hero-title">{w.h1} <span class="accent">{w.h1b}</span></h1>
       <p class="lp-lede">{w.lede}</p>
       <div class="cta-row lp-ctas">
@@ -54,7 +54,7 @@ const promises = [
   <section class="lp-end" aria-labelledby="end-title">
     <div class="wrap">
       <h2 id="end-title">{w.end}</h2>
-      <p class="lp-more-links">{([['/features/', w.every], ['/learn/', t.chrome.nav.learn], ['/agents/', t.chrome.nav.agents], ['/run/install/', t.chrome.install], ['/ecosystem/', w.eco]] as const).map(([href, label]) => <a href={to(href)} hreflang={hreflang(href)}>{label}</a>)}</p>
+      <p class="lp-more-links">{([['/features/', w.every], ['/learn/', t.chrome.nav.learn], ['/agents/', t.chrome.nav.agents], ['/run/install/', t.chrome.install]] as const).map(([href, label]) => <a href={to(href)} hreflang={hreflang(href)}>{label}</a>)}</p>
       <div class="cta-row center lp-ctas">
         <a class="btn btn-primary btn-large" href={SITE.demo}>{t.chrome.demo} <Icon name="arrow-right" size={18} /></a>
         <a class="btn btn-secondary btn-large" href={to('/run/')}>{t.chrome.run}</a>

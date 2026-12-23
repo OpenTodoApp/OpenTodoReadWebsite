@@ -32,7 +32,7 @@ Read is not an aggregator with an AI summary on top. The AI is optional and your
 
 ## Part of the OpenTodo ecosystem
 
-Read is the third app of the [OpenTodo ecosystem](/ecosystem/), next to [OpenTodo](https://open-todo.app) and [OpenTodo Family](https://family.open-todo.app). Same look, same way to run (one container on your own server), same promises, open source under the AGPL.
+Read is the third app of the [OpenTodo ecosystem](https://open-todo.app/ecosystem/), next to [OpenTodo](https://open-todo.app) and [OpenTodo Family](https://family.open-todo.app). Same look, same way to run (one container on your own server), same promises, open source under the AGPL.
 
 And now the two talk to each other. Some articles are not for now: they are a thing to try, a decision to make, a weekend read. Link your own OpenTodo in Settings › OpenTodo and you choose:
 
