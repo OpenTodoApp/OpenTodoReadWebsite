@@ -27,7 +27,7 @@ export const GROUPS: Group[] = [
   {
     id: 'decide', title: 'Decide and read',
     features: [
-      { id: 'later', title: 'Later, skip or keep, from the list', text: 'Read now, later, into a collection or skip, with a key, a swipe, or by dragging it to a folder of yours.', guide: 'deciding', shot: 'phone-later', alt: 'An article just put off: “Later, when you have time”, with Show and Undo', end: true,
+      { id: 'later', title: 'Later, skip or keep, from the list', text: 'Read now, later, into a collection or skip, with a key, a swipe, or by dragging it where you want it.', guide: 'deciding', shot: 'phone-later', alt: 'An article just put off: “Later, when you have time”, with Show and Undo', end: true,
         access: { api: ['PATCH /api/v1/items/{id}', 'POST /api/v1/items/read', 'POST /api/v1/memory'], mcp: ['read_later', 'mark_read', 'keep_articles', 'label_articles'], cli: ['otr later ID -until tonight', 'otr mark ID', 'otr keep ID', 'otr label NAME ID'] } },
       { id: 'article', title: 'An article, in a serif made for reading', text: 'The article takes the whole window, clean, with your notes beside it and similar articles below.', guide: 'deciding', shot: 'phone-article', alt: 'An article open on a phone, in a large serif, with what you already know about it on top',
         access: { api: ['GET /api/v1/items/{id}', 'GET /api/v1/items/{id}/similar', 'POST /api/v1/items/{id}/summary'], mcp: ['read_article', 'similar_articles', 'summarize_article'], cli: ['otr read ID', 'otr summary ID'] } },
