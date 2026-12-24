@@ -1,4 +1,6 @@
 import { crc32 } from 'node:zlib';
+import { ART } from './art.mjs';
+import { STARS } from './stars.mjs';
 
 // The made-up sources behind the pictures of Learn (scripts/learn/shoot.mjs): eight small publications that do not
 // exist, with no real person, company or place in them. An article: [hours ago, title, paragraphs].
@@ -215,6 +217,27 @@ export const SAVED = [
   [1940, 'warm-house', 'The shelf that holds, and why', ['house'], ['The wall decides, not the shelf. Knock first.']],
 ];
 
+/** The articles with a picture, by title; the pictures are in art.mjs. */
+const PICTURES = {
+  'Three winters with a heat pump in a house from 1931': 'house',
+  'A loaf that waits for you': 'loaf',
+  'Council publishes the plan for Harbour Street': 'harbour',
+  'A cycle lane by the water, at last': 'bicycle',
+  'The bird that learned to use the traffic lights': 'crow',
+  'The database that fits in one file': 'drawer',
+};
+
+/** A podcast of long conversations, which are only listed: [hours ago, title, minutes]. */
+export const LONG = {
+  slug: 'the-long-table', name: 'The Long Table', episodes: [
+    [6, 'A shepherd who reads the weather', 74],
+    [30, 'Two sisters and one bookshop', 58],
+    [54, 'News from the table', 9],
+    [78, 'What a bridge builder is afraid of', 66],
+    [126, 'The last lighthouse keeper', 81],
+  ],
+};
+
 /** The file Pocket gave when it closed: a zip with the list of links and the highlights. */
 export function pocketFile() {
   const at = (days) => Math.floor(Date.now() / 1000) - days * 86400;
@@ -304,8 +327,10 @@ export function answer(url) {
     const body = school([page, ...rest].join('/'));
     return body && { type: 'text/html; charset=utf-8', body };
   }
+  if (page === 'art') return ART[rest[0]?.replace('.svg', '')] && { type: 'image/svg+xml', body: ART[rest[0].replace('.svg', '')] };
   if (slug === PODCAST.slug) return podcast(page);
-  const source = SOURCES.find((s) => s.slug === slug);
+  if (slug === LONG.slug) return page === 'feed.xml' ? { type: 'application/rss+xml', body: longTable() } : { type: 'audio/wav', body: silence(5) };
+  const source = [...SOURCES, ...STARS].find((s) => s.slug === slug);
   if (!source) return undefined;
   if (page === 'feed.xml') return { type: 'application/rss+xml', body: rss(source) };
   const saved = SAVED.filter((s) => s[1] === slug).map(([days, , title, , text]) => [days * 24, title, text]);
@@ -317,11 +342,12 @@ export function answer(url) {
 
 function rss(source) {
   const items = published(source).map(([hours, title, text]) => {
+    const picture = PICTURES[title] ? `<media:content medium="image" url="${site(source.slug)}/art/${PICTURES[title]}.svg"/>` : '';
     const link = `${site(source.slug)}/${slugOf(title)}`;
     const date = new Date(Date.now() - hours * 3600e3).toUTCString();
-    return `<item><title>${esc(title)}</title><link>${link}</link><guid>${link}</guid><pubDate>${date}</pubDate><description>${esc(text.map((p) => `<p>${esc(p)}</p>`).join(''))}</description></item>`;
+    return `<item><title>${esc(title)}</title><link>${link}</link><guid>${link}</guid><pubDate>${date}</pubDate><description>${esc(text.map((p) => `<p>${esc(p)}</p>`).join(''))}</description>${picture}</item>`;
   });
-  return `<?xml version="1.0"?><rss version="2.0"><channel><title>${esc(source.name)}</title><link>${site(source.slug)}/</link><description>${esc(source.name)}</description>${items.join('')}</channel></rss>`;
+  return `<?xml version="1.0"?><rss version="2.0" xmlns:media="http://search.yahoo.com/mrss/"><channel><title>${esc(source.name)}</title><link>${site(source.slug)}/</link><description>${esc(source.name)}</description>${items.join('')}</channel></rss>`;
 }
 
 /** The podcast's feed, the sound of its episode and what is said in it. */
@@ -334,7 +360,14 @@ function podcast(page) {
   }
   if (page !== 'feed.xml') return undefined;
   const at = site(slug);
-  return { type: 'application/rss+xml', body: `<?xml version="1.0"?><rss version="2.0" xmlns:itunes="http://www.itunes.com/dtds/podcast-1.0.dtd" xmlns:podcast="https://podcastindex.org/namespace/1.0"><channel><title>${name}</title><link>${at}/</link><description>${name}</description><item><title>${title}</title><guid>${at}/bell</guid><pubDate>${new Date(Date.now() - 3600e3).toUTCString()}</pubDate><description>${esc(`<p>${notes}</p>`)}</description><itunes:duration>${seconds}</itunes:duration><enclosure url="${at}/episode.wav" type="audio/wav" length="${44 + seconds * 8000}"/><podcast:transcript url="${at}/episode.vtt" type="text/vtt"/></item></channel></rss>` };
+  return { type: 'application/rss+xml', body: `<?xml version="1.0"?><rss version="2.0" xmlns:itunes="http://www.itunes.com/dtds/podcast-1.0.dtd" xmlns:podcast="https://podcastindex.org/namespace/1.0"><channel><title>${name}</title><link>${at}/</link><description>${name}</description><item><title>${title}</title><guid>${at}/bell</guid><pubDate>${new Date(Date.now() - 3600e3).toUTCString()}</pubDate><description>${esc(`<p>${notes}</p>`)}</description><itunes:image href="${at}/art/bell.svg"/><itunes:duration>${seconds}</itunes:duration><enclosure url="${at}/episode.wav" type="audio/wav" length="${44 + seconds * 8000}"/><podcast:transcript url="${at}/episode.vtt" type="text/vtt"/></item></channel></rss>` };
+}
+
+/** The feed of the long conversations. */
+function longTable() {
+  const at = site(LONG.slug);
+  const items = LONG.episodes.map(([hours, title, minutes], i) => `<item><title>${esc(title)}</title><guid>${at}/${i}</guid><pubDate>${new Date(Date.now() - hours * 3600e3).toUTCString()}</pubDate><description>A conversation, without a hurry.</description><itunes:duration>${minutes * 60}</itunes:duration><enclosure url="${at}/${i}.wav" type="audio/wav" length="40044"/></item>`);
+  return `<?xml version="1.0"?><rss version="2.0" xmlns:itunes="http://www.itunes.com/dtds/podcast-1.0.dtd"><channel><title>${LONG.name}</title><link>${at}/</link><description>${LONG.name}</description>${items.join('')}</channel></rss>`;
 }
 
 /** So many seconds of nothing, as a WAV of 8,000 bytes a second. */

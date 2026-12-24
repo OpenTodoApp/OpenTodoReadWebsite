@@ -6,20 +6,20 @@ summary: A plan, a deadline for comments, a public meeting. Let Read look for th
 features: [watchers, rules]
 steps:
   - title: Watch two words.
-    text: Choose + beside Watchers and write Harbour Street. From now on Read looks for it in every new article of your sources. The number in the sidebar says how many you have not seen.
+    text: In Explore choose New watcher and write Harbour Street. From now on Read looks for it in every new article of your sources. In the sidebar, a dot says that it found something.
     shot: learn-watch-found
-    focus: 0
+    focus: 10
     alt: The watcher Harbour Street in the sidebar, with the two articles it found from two sources
   - title: Hear every side.
     text: The local paper has the plan and the deadline. The cycling blog has what the plan leaves out. You would have opened only one of them.
     shot: learn-watch-read
-    focus: 100
-    alt: The cycling blog's article on the new cycle lane, open beside what the watcher found
+    focus: 50
+    alt: The cycling blog’s article on the new cycle lane, with the local paper’s one offered below it
   - title: Let it come to you.
     text: Choose Notify my devices, and your phone or laptop tells you when there is something new on your street. To send it elsewhere, such as a family chat, give the watcher an address too.
     shot: learn-watch-tell
     focus: 50
-    alt: The watcher's settings, with the words to look for, Notify my devices ticked and a field for an address
+    alt: The watcher’s settings, with the words to look for, Notify my devices ticked and a field for an address
 ---
 - Every word must be in the article, as in a search. Two or three are usually enough.
 - It works as well for a product, a law, a band or a person.

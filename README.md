@@ -61,10 +61,10 @@ GitHub Actions runs them, OpenSpec validation and a build of the image on every 
 ### New screenshots of the app
 
 The pictures of Home, Features (`phone-*`, `wide-*`) and Learn (`learn-*`) are taken by a script, from sources made up in `scripts/learn/sample.mjs`. Their addresses
-(`*.example`) go in `/etc/hosts` once: the top of `scripts/learn/shoot.mjs` has the line. Take them with a released app.
+(`*.example`) go in `/etc/hosts` once: the top of `scripts/learn/shoot.mjs` has the lines. Take them with a released app.
 
 ```bash
-OTR_BIN=/path/to/opentodoread node scripts/learn/shoot.mjs          # all of them, in about a minute
+OTR_BIN=/path/to/opentodoread node scripts/learn/shoot.mjs          # all of them, in about five minutes
 SHOT_LANG=it OTR_BIN=/path/to/opentodoread node scripts/learn/shoot.mjs  # those of Home and Features in Italian, <name>-it-…
 OTR_BIN=/path/to/opentodoread SERVE=1 node scripts/learn/shoot.mjs  # or only the app, ready to look at or to film
 ```

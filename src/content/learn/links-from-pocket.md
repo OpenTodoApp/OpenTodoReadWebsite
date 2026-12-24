@@ -7,7 +7,7 @@ features: [memory, marks, search]
 card: 1
 steps:
   - title: Choose the file as it is.
-    text: In Memory press + and choose the zip. Read tells you how many links are in it and how many are new before it brings in anything.
+    text: In Memory choose Keep a web page, then the zip. Read tells you how many links are in it and how many are new before it brings in anything.
     shot: learn-pocket-file
     focus: 50
     alt: The window Links from Pocket or Omnivore, with 12 links found, all new, and the button Bring them in

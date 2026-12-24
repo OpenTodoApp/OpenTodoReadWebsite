@@ -10,15 +10,20 @@ steps:
     shot: learn-school-page
     focus: 50
     alt: Add a source with the address of the school’s news, the articles found on the page and the button Follow Old Mill School
-  - title: Read it with the rest.
-    text: From now on a new link on that page is a new article, in the folder you chose, beside everything else you follow. Open it and the whole text is there, without the school’s menus.
+  - title: See its news as articles.
+    text: From now on a new link on that page is a new article, in the folder you chose, with everything else you follow.
+    shot: learn-school-list
+    focus: 20
+    alt: The six articles of the school in a list, from the winter timetable to reading week
+  - title: Read them here.
+    text: Open one and the whole text is there, without the school’s menus.
     shot: learn-school-read
-    focus: 100
-    alt: The school’s articles in a list, and the one on the winter timetable open beside it
+    focus: 50
+    alt: The school’s article on the winter timetable, open on the whole window
   - title: Wait for one thing only.
     text: You want to know when swimming starts, not what is for lunch. Search for swimming and add source:mill to look only there. Choose Watch, and the search goes on by itself.
     shot: learn-school-watch
-    focus: 31
+    focus: 45
     alt: The search swimming source:mill, with the one article it finds and the button Watch
 ---
 - Give it the page that lists the news, not the home page.

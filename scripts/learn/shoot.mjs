@@ -1,5 +1,5 @@
-// The pictures of the app, for Home, Features and Learn: starts a real OpenTodo Read on an empty folder, gives it the made-up sources of sample.mjs and
-// photographs the screens of each case, in light and dark, into src/assets/shots/ (2x): phone-* and wide-* for Home and
+// The pictures of the app, for Home, Features and Learn: for each case, starts a real OpenTodo Read on an empty folder,
+// gives it the made-up sources of sample.mjs and photographs the screens, in light and dark, into src/assets/shots/ (2x): phone-* and wide-* for Home and
 // Features, learn-* for Learn.
 //
 //   OTR_BIN=/path/to/opentodoread node scripts/learn/shoot.mjs [case ...]
@@ -9,8 +9,10 @@
 // Build the app first, in OpenTodoRead: (cd web && npm ci && npm run build) && go build -o /tmp/opentodoread ./cmd/opentodoread
 // The made-up sites have addresses of their own, on port 80 of this computer. Once, add to /etc/hosts:
 //
-//   127.0.0.1 warm-house.example slow-kitchen.example plain-systems.example on-call.example harbour-post.example two-wheels.example field-letter.example the-long-view.example old-mill-school.example low-tide-radio.example
+//   127.0.0.1 warm-house.example slow-kitchen.example plain-systems.example on-call.example harbour-post.example two-wheels.example field-letter.example the-long-view.example old-mill-school.example low-tide-radio.example the-long-table.example
+//   127.0.0.1 the-slow-line.example crumb.example house-notes.example two-feathers.example salt-water.example row-by-row.example street-level.example small-print.example
 //
+// SCHEME=light takes only the light ones, to try a scene out.
 // SERVE=1 leaves the app running after the seed, to look around or to film: the address and the sign-in are printed.
 import { spawn } from 'node:child_process';
 import fs from 'node:fs';
@@ -19,7 +21,8 @@ import os from 'node:os';
 import path from 'node:path';
 import { DatabaseSync } from 'node:sqlite';
 import { chromium } from '@playwright/test';
-import { CUP, KEPT, PODCAST, ROUTE, SCHOOL, SOURCES, answer, pocketFile, site } from './sample.mjs';
+import { CUP, KEPT, LONG, PODCAST, ROUTE, SCHOOL, SOURCES, answer, pocketFile, site } from './sample.mjs';
+import { STARS } from './stars.mjs';
 
 const bin = process.env.OTR_BIN;
 if (!bin) throw new Error('OTR_BIN: the path of the app to photograph (see the top of this file)');
@@ -30,11 +33,12 @@ const only = process.argv.slice(2);
 const lang = process.env.SHOT_LANG ?? 'en';
 /** What the pictures of the pages look for in the app, in each language. */
 const WORDS = {
-  en: { card: /^The database that fits in one file/, why: /^Why and what to do: The database/, later: /^Later/, ask: 'Ask or search', search: 'Search what you follow', memory: /^Memory/, find: 'Search texts, highlights and notes', know: /^What do I know about/, yours: 'Your words', add: /^Add a source/, address: 'https://go.dev/blog', look: 'Look' },
-  it: { card: /^The database that fits in one file/, why: /^Perché e cosa farne: The database/, later: /^Più tardi/, ask: 'Chiedi o cerca', search: 'Cerca in quello che segui', memory: /^Memoria/, find: 'Cerca nel testo, nelle sottolineature e nelle note', know: /^Cosa so di/, yours: 'Le tue parole', add: /^Aggiungi una fonte/, address: 'https://go.dev/blog', look: 'Guarda' },
+  en: { later: /^Later/, ask: 'Ask or search', search: 'Search what you follow', listen: 'Listen', memory: 'Memory', explore: 'Explore', all: /^All the memory/, find: 'Search texts, highlights and notes', know: /^What do I know about/, yours: 'Your words', add: /^Add a source/, address: 'https://go.dev/blog', look: 'Look' },
+  it: { later: /^Più tardi/, ask: 'Chiedi o cerca', search: 'Cerca in quello che segui', listen: 'Ascolta', memory: 'Memoria', explore: 'Esplora', all: /^Tutta la memoria/, find: 'Cerca nel testo, nelle sottolineature e nelle note', know: /^Cosa so di/, yours: 'Le tue parole', add: /^Aggiungi una fonte/, address: 'https://go.dev/blog', look: 'Guarda' },
 }[lang];
 /** Nine in the morning somewhere, whatever the time here: "Tonight" is there to choose, and the day's articles are of today. */
-const hours = 9 - new Date().getUTCHours();
+const now = new Date().getUTCHours();
+const hours = now > 21 ? 33 - now : 9 - now; // time zones go from 12 behind to 14 ahead
 const morning = `Etc/GMT${hours > 0 ? '-' : '+'}${Math.abs(hours)}`; // its sign is the other way round
 
 const browser = await chromium.launch(process.env.CHROMIUM ? { executablePath: process.env.CHROMIUM } : {});
@@ -54,14 +58,17 @@ const until = async (what, ask) => {
 };
 
 try {
-  // A scene reads and puts off articles, so each scheme starts from an app of its own.
-  for (const scheme of process.env.SERVE ? ['light'] : ['light', 'dark']) await run(scheme);
+  // A scene reads and puts off articles, so each starts from an app of its own.
+  const scenes = Object.entries(lang === 'it' ? { phone, wide } : { phone, wide, five, find, watch, route, school, train, rules, listen, pocket, mute, galaxy });
+  const wanted = scenes.filter(([name]) => !only.length || only.includes(name));
+  if (process.env.SERVE) await run('light');
+  else for (const scheme of process.env.SCHEME ? [process.env.SCHEME] : ['light', 'dark']) for (const [name, scene] of wanted) await run(scheme, name, scene);
 } finally {
   await browser.close();
   web.close();
 }
 
-async function run(scheme) {
+async function run(scheme, name, scene) {
   CUP.started = false;
   const data = fs.mkdtempSync(path.join(os.tmpdir(), 'read-learn-'));
   const app = spawn(bin, { stdio: ['ignore', 'ignore', 'inherit'], env: { PATH: process.env.PATH, HOME: data, OTR_DATA_DIR: data, OTR_ADDR: '127.0.0.1:4402', OTR_PUBLIC_URL: APP, OTR_ALLOW_PRIVATE: 'true', OTR_SETUP_CODE: ACCOUNT.code, OTR_BACKUPS: '0', OTR_LOG_LEVEL: 'error' } });
@@ -80,7 +87,7 @@ async function run(scheme) {
       console.log(`${APP}  ${ACCOUNT.email}  ${ACCOUNT.password}  (Ctrl+C to stop)`);
       await new Promise((stop) => process.once('SIGINT', stop));
     } else {
-      await shoot(scheme, call, await owner.storageState());
+      await shoot(scheme, name, scene, call, await owner.storageState());
     }
   } finally {
     app.kill();
@@ -116,32 +123,37 @@ async function seed(call, data) {
   for (const [title, bond, text] of ROUTE) await call('POST', `/routes/${route.id}/steps`, { keptId: kept.get(title), bond, text });
 }
 
-/** Plays each case's scene; `take` writes a picture of the window. */
-async function shoot(scheme, call, storageState) {
-  for (const [name, scene] of Object.entries(lang === 'it' ? { phone, wide } : { phone, wide, five, find, watch, route, end, school, train, pocket, mute, listen })) {
-    if (only.length && !only.includes(name)) continue;
-    const open = async (device = {}) => {
-      const context = await browser.newContext({ baseURL: APP, storageState, locale: lang === 'it' ? 'it-IT' : 'en-US', timezoneId: morning, colorScheme: scheme, viewport: { width: 1280, height: 800 }, deviceScaleFactor: 2, reducedMotion: 'reduce', ...device });
-      const page = await context.newPage();
-      page.setDefaultTimeout(8000);
-      await page.goto('/');
-      const take = async (shot) => {
-        await page.waitForTimeout(600);
-        await page.screenshot({ path: path.join(out, `${/^(phone|wide)$/.test(name) ? `${shot}${lang === 'en' ? '' : `-${lang}`}` : `learn-${name}${shot && `-${shot}`}`}-${scheme}.png`) });
-      };
-      return { page, context, take, button: (label) => page.getByRole('button', { name: label }).filter({ visible: true }) };
+/** Enough articles for a map: eight more sources. */
+async function season(call) {
+  for (const s of STARS) await call('POST', '/sources', { url: `${site(s.slug)}/feed.xml`, folder: 'More' });
+}
+
+/** Plays a case's scene; `take` writes a picture of the window. */
+async function shoot(scheme, name, scene, call, storageState) {
+  const open = async (device = {}) => {
+    const context = await browser.newContext({ baseURL: APP, storageState, locale: lang === 'it' ? 'it-IT' : 'en-US', timezoneId: morning, colorScheme: scheme, viewport: { width: 1280, height: 800 }, deviceScaleFactor: 2, reducedMotion: 'reduce', ...device });
+    const page = await context.newPage();
+    page.setDefaultTimeout(8000);
+    await page.goto('/');
+    const take = async (shot) => {
+      await page.waitForTimeout(600);
+      await page.screenshot({ path: path.join(out, `${/^(phone|wide)$/.test(name) ? `${shot}${lang === 'en' ? '' : `-${lang}`}` : `learn-${name}${shot && `-${shot}`}`}-${scheme}.png`) });
     };
-    await scene(open, call).catch(async (e) => {
-      throw new Error(`${name}, ${scheme}: ${e.message}`);
-    });
-  }
+    return { page, context, take, button: (label) => page.getByRole('button', { name: label }).filter({ visible: true }) };
+  };
+  await scene(open, call).catch((e) => {
+    throw new Error(`${name}, ${scheme}: ${e.message}`);
+  });
 }
 
 /** The wide pictures of Home and Features. */
-async function wide(open) {
+async function wide(open, call) {
   const { page, take, button } = await open();
-  await button(/^Three winters/).first().click();
   await take('wide-today');
+  await button(WORDS.memory).first().click();
+  await take('wide-memory');
+  await button(WORDS.explore).first().click();
+  await take('wide-explore');
   await page.goto('/settings/opentodo');
   await page.waitForLoadState('networkidle');
   await take('wide-opentodo');
@@ -149,11 +161,11 @@ async function wide(open) {
   await button(/^Is a heat pump right/).click();
   await button(/^What a heat pump and a small server/).waitFor();
   await take('wide-route');
-  await page.goto('/');
-  await button(WORDS.memory).first().click();
-  await page.getByText('The case for writing in the margins').first().click();
-  await page.locator('mark').first().waitFor();
-  await take('wide-memory');
+  await season(call);
+  await page.goto('/galaxy');
+  await button(/^Birds/).first().waitFor({ timeout: 60000 });
+  await page.waitForTimeout(3000);
+  await take('wide-galaxy');
 }
 
 /** Holds a finger on an element, as long as a phone takes for a long press. */
@@ -166,56 +178,62 @@ async function hold(page, target) {
 }
 
 /** The phone pictures of Home and Features. */
-async function phone(open) {
+async function phone(open, call) {
+  await call('POST', '/sources', { url: `${site(PODCAST.slug)}/feed.xml`, folder: 'Curious' });
   const { page, take, button } = await open({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
-  await take('phone-today');
-  // On a phone a card's actions and its reasons open by holding it (0.6.0): a finger held still on the title.
-  await hold(page, button(WORDS.card).first());
-  await page.getByRole('dialog').waitFor();
-  await take('phone-why');
-  await page.keyboard.press('Escape');
   const at = async (path, shot) => {
     await page.goto(path);
     await page.waitForLoadState('networkidle');
-    await take(shot);
+    if (shot) await take(shot);
   };
-  await at('/settings/today', 'phone-how');
-  await page.goto('/sources');
-  await button('Menu').click();
-  await button(/^Harbour Street/).first().click();
+  const go = async (place) => {
+    await at('/');
+    await button(place).last().click(); // the bar at the bottom
+  };
+  await take('phone-today');
+  await hold(page, button(/^The database that fits/).first());
+  await page.getByRole('dialog').waitFor();
+  await take('phone-why');
+  await go(WORDS.listen);
+  await button(/^The bell that rings/).first().waitFor();
+  await take('phone-listen');
+  await go(WORDS.explore);
+  await button('Harbour Street').last().click();
   await take('phone-watcher');
+  await at('/settings/today', 'phone-how');
+  await at('/settings/rules');
+  await button(/Databases/).first().click();
+  await page.getByRole('status').first().waitFor();
+  await take('phone-rules');
   await at('/sources', 'phone-sources');
   await button(WORDS.add).first().click();
   await page.getByPlaceholder(WORDS.address).fill(`${site(SCHOOL.slug)}/news`);
   await button(WORDS.look).click();
   await page.getByText('Winter timetable').first().waitFor();
   await take('phone-add');
-  await page.goto('/');
-  await button(WORDS.ask).first().click();
+  await go(WORDS.ask);
   await page.getByPlaceholder(WORDS.search).fill('winter');
   await page.waitForTimeout(800);
   await take('phone-search');
-  await page.goto('/routes');
+  await at('/routes');
   await button(/^Is a heat pump right/).click();
   await button(/^What a heat pump and a small server/).waitFor();
   await take('phone-route');
-  await page.goto('/');
-  await button(WORDS.memory).first().click();
+  await go(WORDS.memory);
+  await button(WORDS.all).click();
   await page.getByPlaceholder(WORDS.find).fill('heat pump');
   await button(WORDS.know).click();
   await page.getByText(WORDS.yours).waitFor();
   await take('phone-know');
-  await page.goto('/');
-  await button(WORDS.memory).first().click();
-  await page.getByText('The case for writing in the margins').first().click();
+  await go(WORDS.memory);
+  await button(WORDS.all).click();
+  await button(/The case for writing/).first().click();
   await page.locator('mark').first().waitFor();
   await take('phone-kept');
-  await page.goto('/');
+  await at('/');
   await button(/^Three winters/).first().click();
   await take('phone-article');
-  await page.goto('/');
-  await button(/^A loaf that waits/).first().click();
-  await button(WORDS.later).click();
+  await button(WORDS.later).last().click();
   await take('phone-later');
 }
 
@@ -225,17 +243,20 @@ async function five(open) {
   await take('list');
   await button(/^Three winters/).first().click();
   await take('article');
-  const row = page.locator('li', { hasText: 'A loaf that waits for you' }).first();
-  await row.hover();
-  await row.getByRole('button', { name: /^Later/ }).click();
-  await take('later');
+  await page.goto('/');
+  await button('Why these?').scrollIntoViewIfNeeded();
+  await take('over');
+  await button('Why these?').click();
+  await page.getByRole('dialog').waitFor();
+  await take('why');
 }
 
 /** You read it somewhere, months ago. */
 async function find(open) {
   const { page, take, button } = await open();
   await button('Memory').click();
-  await page.getByPlaceholder('Search texts, highlights and notes').fill('heat pump');
+  await take('front');
+  await page.getByPlaceholder('Search what you kept').fill('heat pump');
   await button(/What do I know about/).waitFor();
   await take('ask');
   await button(/What do I know about/).click();
@@ -253,6 +274,7 @@ async function watch(open) {
   await take('found');
   await button(/^A cycle lane by the water/).first().click();
   await take('read');
+  await button('Back').first().click();
   await button('Edit watcher').click();
   await page.getByText('Notify my devices').click();
   await take('tell');
@@ -261,7 +283,7 @@ async function watch(open) {
 /** A decision that takes months: a route through what was kept. */
 async function route(open) {
   const { page, take, button } = await open();
-  await button('Routes').first().click();
+  await page.goto('/routes');
   await button(/^Is a heat pump right/).click();
   await button(/^What a heat pump and a small server/).waitFor();
   await take('line');
@@ -281,16 +303,6 @@ async function route(open) {
   await take('walk');
 }
 
-/** The five are read, one of them kept: last, because nothing is left to read after it. */
-async function end(open, call) {
-  const { page, take, button } = await open();
-  const { picks } = await call('GET', '/today');
-  for (const p of picks.filter((p) => !p.read)) await button(p.title).first().click();
-  await call('POST', '/memory', { itemId: picks[0].id });
-  await page.goto('/');
-  await take('');
-}
-
 /** A site without a feed: Read follows its page of news. */
 async function school(open) {
   const { page, take, button } = await open();
@@ -301,10 +313,16 @@ async function school(open) {
   await page.getByText('Winter timetable').first().waitFor();
   await take('page');
   await button(/^Follow Old Mill/).click();
-  await button(/^Winter timetable/).first().click();
-  await page.getByText('The bus from the harbour').waitFor();
-  await take('read');
+  await page.getByText('You follow Old Mill School').waitFor();
+  await button('Explore').first().click();
   await button('Everything').first().click();
+  await page.getByPlaceholder('Search what you follow').fill('source:mill');
+  await button(/^Winter timetable/).first().waitFor();
+  await take('list');
+  await button(/^Winter timetable/).first().click();
+  await page.getByText('The bus from the harbour').last().waitFor();
+  await take('read');
+  await button('Back').first().click();
   await page.getByPlaceholder('Search what you follow').fill('swimming source:mill');
   await button(/^Watch$/).waitFor();
   await take('watch');
@@ -324,11 +342,14 @@ async function train(open) {
   await page.waitForTimeout(3000);
   await context.setOffline(true);
   await page.reload();
-  await button(/^Curious/).first().click();
-  await button(/^Why we remember/).first().click();
-  await page.getByRole('article').getByText('Memory keeps edges').waitFor();
+  await button(/^Three winters/).first().waitFor();
+  await take('today');
+  await button(/^Three winters/).first().click();
+  await page.getByRole('article').getByText('Would we do it again').waitFor();
   await take('read');
+  await page.goBack();
   await button('Memory').first().click();
+  await button(/^All the memory/).click();
   await page.getByText('The case for writing in the margins').first().click();
   await page.locator('mark').first().waitFor();
   await take('memory');
@@ -371,7 +392,9 @@ async function listen(open, call) {
     window.SpeechSynthesisUtterance = class { constructor(text) { this.text = text; } };
   });
   await page.reload();
-  await button(/^Curious/).first().click();
+  await button('Listen').first().click();
+  await button(/^The bell that rings/).first().waitFor();
+  await take('place');
   await button(/^The bell that rings/).first().click();
   await page.getByText('It is five to six').waitFor();
   await take('read');
@@ -379,8 +402,8 @@ async function listen(open, call) {
   await page.waitForTimeout(2000);
   await take('follow');
   await button('Close the player').first().click();
-  await button(/^The bird that learned/).first().click();
-  await button('Listen').first().click();
+  await button('Back').first().click();
+  await button(/A loaf that waits/).last().click();
   await page.waitForTimeout(1000);
   await take('article');
 }
@@ -391,6 +414,7 @@ async function mute(open, call) {
   for (const { id } of (await call('GET', '/sources')).sources) await call('POST', `/sources/${id}/refresh`);
   await until('the World Cup', async () => (await call('GET', '/items?show=all&limit=100')).items.filter((i) => /World Cup/.test(i.title)).length > 8);
   const { page, take, button } = await open();
+  await button('Explore').first().click();
   await button('Everything').first().click();
   await page.getByPlaceholder('Search what you follow').fill('"world cup"');
   await button(/^Mute/).click();
@@ -400,10 +424,51 @@ async function mute(open, call) {
   await button('Mute').last().click();
   await page.waitForTimeout(1500);
   await page.goto('/');
+  await button('Explore').first().click();
   await button('Everything').first().click();
   await page.getByText('A loaf that waits').first().waitFor();
   await take('quiet');
   await page.goto('/settings/rules');
   await page.getByText('Muted', { exact: true }).first().waitFor();
   await take('end');
+}
+
+/** Long episodes wait for the weekend: a rule built in blocks. */
+async function rules(open, call) {
+  await call('POST', '/sources', { url: `${site(LONG.slug)}/feed.xml`, folder: 'Podcasts' });
+  const { page, take, button } = await open();
+  await page.goto('/settings/rules');
+  await button('New rule').click();
+  await button('Kind').click();
+  await page.getByRole('button', { name: 'Podcast', exact: true }).click();
+  await button('Remove the condition Title').click();
+  await button('Length').click();
+  await page.getByLabel('minutes').fill('30');
+  await button('Later').last().click();
+  await page.getByRole('radio', { name: 'Weekend' }).check({ force: true });
+  await page.getByText('News from the table').waitFor({ state: 'detached' });
+  await take('blocks');
+  await button('Create the rule').click();
+  await page.waitForTimeout(1500);
+  await take('list');
+  await page.goto('/');
+  await button('Later').first().click();
+  await page.waitForTimeout(800);
+  await take('later');
+}
+
+/** What a whole season said, on a map. */
+async function galaxy(open, call) {
+  await season(call);
+  const { page, take, button } = await open();
+  await page.goto('/galaxy');
+  await button(/^Birds/).first().waitFor({ timeout: 60000 });
+  await page.waitForTimeout(3000);
+  await take('map');
+  await button(/^Night train/).first().click();
+  await page.waitForTimeout(1500);
+  await take('theme');
+  await button(/^Which berth to choose/).first().click();
+  await page.waitForTimeout(1500);
+  await take('article');
 }
