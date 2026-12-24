@@ -1,6 +1,6 @@
 ---
 title: "Routes"
-order: 4
+order: 6
 ---
 
 A category says where an article goes. A route says why one article led you to another. It is a line through what you keep, that turns where an article contradicts the others. In a year you can walk it again and see how you got there.

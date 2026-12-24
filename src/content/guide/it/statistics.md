@@ -1,6 +1,6 @@
 ---
 title: "Statistiche"
-order: 15
+order: 18
 ---
 
 Quanto arriva, quanto ne leggi, e che cosa rimane. La pagina ti aiuta a capire se segui troppo, e quali fonti meritano il loro posto.

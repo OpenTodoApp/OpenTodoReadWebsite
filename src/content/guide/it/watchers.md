@@ -1,13 +1,13 @@
 ---
 title: "Osservatori"
-order: 6
+order: 9
 ---
 
-Un osservatore è una ricerca che continua a cercare. Dagli delle parole, come un prodotto, una legge o una persona, e trova ogni nuovo articolo delle tue fonti che le contiene. La barra laterale conta quelli che non hai ancora visto.
+Un osservatore è una ricerca che continua a cercare. Dagli delle parole, come un prodotto, una legge o una persona, e trova ogni nuovo articolo delle tue fonti che le contiene. Un punto accanto al suo nome dice che c’è qualcosa che non hai ancora visto.
 
 ## Crearne uno
 
-Cerca qualcosa e scegli **Osserva**, l’occhio accanto al campo, o scegli **Nuovo osservatore** nella barra laterale. Si scrive come una [ricerca](/it/docs/guide/search/): nell’articolo devono esserci tutte le parole, le `"parole esatte"` vanno tra virgolette, `-parola` esclude e `fonte:` cerca in una fonte sola. Per esempio, `apple -ricetta fonte:verge`. Aprire l’osservatore mostra che cosa ha trovato e fa ripartire il conto.
+Cerca qualcosa e scegli **Osserva**, l’occhio accanto al campo, o scegli **Nuovo osservatore** in [Esplora](/it/docs/guide/explore/). Si scrive come una [ricerca](/it/docs/guide/search/): nell’articolo devono esserci tutte le parole, le `"parole esatte"` vanno tra virgolette, `-parola` esclude e `fonte:` cerca in una fonte sola. Per esempio, `apple -ricetta fonte:verge`. Aprire l’osservatore mostra che cosa ha trovato e toglie il punto.
 
 ## Notifiche
 
@@ -15,6 +15,7 @@ Spunta **Avvisa i miei dispositivi** su un osservatore e, quando trova qualcosa,
 
 - Ogni dispositivo si autorizza per conto suo: spuntare la casella lo chiede al browser che stai usando. In **Impostazioni › Notifiche** ci sono tutti, con un interruttore per ogni osservatore e una prova.
 - Più articoli trovati vicini fanno una notifica sola, al massimo ogni 5 minuti, e una nuova prende il posto dell’ultima. Toccarla apre quello che l’osservatore ha trovato.
+- Se la prova non arriva, la pagina dice dove si è fermata. Se è arrivata e non hai visto niente, la nasconde il computer o il telefono: su un Mac guarda in **Impostazioni di Sistema › Notifiche** il tuo browser, e controlla che non ci sia una Full immersion attiva.
 - Su iPhone o iPad aggiungi prima Read alla schermata Home (**Condividi**, poi **Aggiungi alla schermata Home**) e aprilo da lì. Read deve essere a un indirizzo https.
 - Le app degli store non possono ricevere notifiche: servirebbe un nostro server nel mezzo, e non c’è. Consentile invece nel browser del telefono.
 - Uscire su un dispositivo, o cambiare la password da un altro, ferma le sue notifiche. Lo stesso se lì non apri Read per 90 giorni.

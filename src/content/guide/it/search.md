@@ -1,6 +1,6 @@
 ---
 title: "Ricerca per significato"
-order: 10
+order: 13
 ---
 
 Spesso ricordi che cosa diceva un articolo, non le parole che usava. Read confronta i significati: «auto elettriche» trova un articolo sui veicoli a batteria, anche se è in un’altra lingua. Lo fa nella tua [memoria](/it/docs/guide/memory/), nelle domande alla AI e per gli articoli simili.

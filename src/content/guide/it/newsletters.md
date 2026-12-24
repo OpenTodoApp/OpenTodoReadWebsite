@@ -1,6 +1,6 @@
 ---
 title: "Newsletter"
-order: 8
+order: 11
 ---
 
 Le newsletter si perdono tra bollette e lavoro. Read può prenderle dalla tua casella e mostrare ognuna come una [fonte](/it/docs/guide/sources/), accanto ai tuoi siti e blog. La tua casella resta esattamente com’è.

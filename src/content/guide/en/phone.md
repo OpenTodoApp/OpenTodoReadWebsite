@@ -1,6 +1,6 @@
 ---
 title: "Read on your phone"
-order: 17
+order: 20
 ---
 
 The Read app for Android and iPhone opens your own server, with what only an app can add: Read in the share menu, a widget with your five, and Back that closes an article. For example, share a link from the browser to Read to follow its site.

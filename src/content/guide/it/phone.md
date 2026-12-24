@@ -1,6 +1,6 @@
 ---
 title: "Read sul telefono"
-order: 17
+order: 20
 ---
 
 L'app Read per Android e iPhone apre il tuo server, con ciò che solo un'app può aggiungere: Read nel menu Condividi, un widget con i tuoi cinque, e Indietro che chiude un articolo. Per esempio, condividi un link dal browser con Read per seguire il suo sito.

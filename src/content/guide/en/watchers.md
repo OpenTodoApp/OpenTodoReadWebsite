@@ -1,13 +1,13 @@
 ---
 title: "Watchers"
-order: 6
+order: 9
 ---
 
-A watcher is a search that keeps looking. Give it words, such as a product, a law or a person, and it finds every new article of your sources that has them. The sidebar counts those you have not seen yet.
+A watcher is a search that keeps looking. Give it words, such as a product, a law or a person, and it finds every new article of your sources that has them. A dot beside its name says that there is something you have not seen yet.
 
 ## Making one
 
-Search for something and choose **Watch**, the eye beside the field, or choose **New watcher** in the sidebar. It is written as a [search](/docs/guide/search/): every word must be in the article, `"exact words"` go in quotes, `-word` leaves out and `source:` looks in one source. For example, `apple -recipe source:verge`. Opening the watcher shows what it found and starts the count again.
+Search for something and choose **Watch**, the eye beside the field, or choose **New watcher** in [Explore](/docs/guide/explore/). It is written as a [search](/docs/guide/search/): every word must be in the article, `"exact words"` go in quotes, `-word` leaves out and `source:` looks in one source. For example, `apple -recipe source:verge`. Opening the watcher shows what it found and clears the dot.
 
 ## Notifications
 
@@ -15,6 +15,7 @@ Tick **Notify my devices** on a watcher and, when it finds something, your phone
 
 - Each device is allowed on its own: ticking the box asks the browser you are using. **Settings › Notifications** has all of them, a switch for each watcher and a test.
 - Several finds close together make one notification, at most every 5 minutes, and a new one takes the place of the last. Touching it opens what the watcher found.
+- If the test does not arrive, the page says where it stopped. When it did arrive and you saw nothing, the computer or phone is hiding it: on a Mac, look in **System Settings › Notifications** for your browser, and check that no Focus is on.
 - On an iPhone or iPad, first add Read to the Home Screen (**Share**, then **Add to Home Screen**) and open it from there. Read must be at an https address.
 - The apps from the stores cannot be notified: that would need a server of ours in the middle, and there is none. Allow Read in the phone's browser instead.
 - Signing out on a device, or changing your password on another one, ends its notifications. So does not opening Read there for 90 days.

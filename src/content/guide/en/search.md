@@ -1,6 +1,6 @@
 ---
 title: "Search by meaning"
-order: 10
+order: 13
 ---
 
 You often remember what an article said, not the words it used. Read compares meanings: “electric cars” finds an article on battery vehicles, also when it is in another language. It does so in your [memory](/docs/guide/memory/), in questions to the AI and for similar articles.

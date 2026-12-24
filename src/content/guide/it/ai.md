@@ -1,6 +1,6 @@
 ---
 title: "La AI"
-order: 11
+order: 14
 ---
 
 Read funziona senza AI: i tuoi 5, la memoria, le rotte e le regole non ne hanno bisogno. Con una tua chiave, un modello può anche riassumere, rispondere dai tuoi articoli e metterli in ordine.
@@ -26,7 +26,7 @@ Se non dici una lingua, il riassunto è nella lingua dell’app. Read aggiunge s
 
 ## Solo se lo accendi
 
-Due analisi leggono ogni nuovo articolo, e per ognuno consumano token: una trova le persone, i luoghi e i temi di cui **Se ne parla**, l’altra mette gli articoli nelle tue [raccolte](/it/docs/guide/collections/). Sono spente finché non le accendi.
+Due analisi leggono ogni nuovo articolo, e per ognuno consumano token: una trova le persone, i luoghi e i temi di cui **Se ne parla**, l’altra mette gli articoli nelle tue [raccolte](/it/docs/guide/collections/). Sono spente finché non le accendi, sotto **Quando arrivano gli articoli**; ogni interruttore vale subito.
 
 ## Che cosa non può fare
 

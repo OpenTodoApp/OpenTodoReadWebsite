@@ -1,6 +1,6 @@
 ---
 title: "Rotte"
-order: 4
+order: 6
 ---
 
 Una categoria dice dove sta un articolo. Una rotta dice perché un articolo ti ha portato a un altro. È una linea che attraversa ciò che conservi, e cambia lato dove un articolo contraddice gli altri. Tra un anno puoi ripercorrerla e vedere come ci sei arrivato.

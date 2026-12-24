@@ -1,6 +1,6 @@
 ---
 title: "Fonti"
-order: 7
+order: 10
 ---
 
 Una fonte è qualunque cosa segui: un sito, un blog, un podcast, un feed o una [newsletter](/it/docs/guide/newsletters/). Questa pagina ti aiuta a seguirne tante senza farti sommergere: mostra quanto scrive ognuna, e quanto ne leggi.

@@ -1,6 +1,6 @@
 ---
 title: "Sources"
-order: 7
+order: 10
 ---
 
 A source is anything you follow: a site, a blog, a podcast, a feed or a [newsletter](/docs/guide/newsletters/). This page helps you follow many of them without being buried: it shows how much each one writes, and how much of it you read.

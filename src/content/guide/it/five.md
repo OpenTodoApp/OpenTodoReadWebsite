@@ -3,7 +3,7 @@ title: "I tuoi 5"
 order: 1
 ---
 
-Ogni giorno arrivano tanti articoli e pochi meritano il tuo tempo. Una volta al giorno Read ne sceglie cinque, e per ognuno dice perché. Quando li hai passati tutti puoi fermarti: il resto rimane in **Tutto**, e non si perde niente.
+Ogni giorno arrivano tanti articoli e pochi meritano il tuo tempo. Una volta al giorno Read ne sceglie cinque, e per ognuno dice perché. Quando li hai passati tutti puoi fermarti: il resto rimane in [Esplora](/it/docs/guide/explore/), e non si perde niente.
 
 ## Come vengono scelti
 
@@ -18,19 +18,26 @@ Read guarda gli articoli non letti degli ultimi tre giorni e somma dei segnali, 
 
 Quando di nuovo c’è poco, i cinque si completano con articoli meno recenti, che dicono **Di prima**. Quando segui una nuova fonte, quelli che non hai ancora letto vengono scelti di nuovo, così i suoi articoli hanno la loro occasione lo stesso giorno.
 
-Con [la AI](/it/docs/guide/ai/) configurata puoi anche scrivere che cosa vuoi leggere, con parole tue. La AI sceglie allora tra i migliori secondo i segnali.
+## Con parole tue
 
-## La giornata accanto
+Con [la AI](/it/docs/guide/ai/) configurata, scrivi che cosa vuoi leggere in **Impostazioni › I tuoi 5**: che cosa ti interessa e che cosa lasciare fuori. Ogni giorno la AI legge la tua richiesta insieme ai 40 articoli migliori secondo i segnali, ne sceglie cinque e dice il perché di ognuno.
 
-Ogni scheda dice perché è lì in una parola o due; fermati sopra per leggere il motivo intero. Accanto ai cinque, o sotto di loro sul telefono:
+- **Prova sugli articoli di oggi** mostra i cinque che sceglierebbe adesso, quali sono nuovi e quali uscirebbero. Non cambia niente finché non scegli **Usa da oggi**, o **Solo da domani**.
+- **Aggiungi cosa dicono i miei pollici** riscrive la richiesta con quello che hai chiesto di più o di meno. Il nuovo testo è nello stesso campo: cambialo come vuoi, o torna al tuo. Un pollice conta per 30 giorni; quello che è scritto nella richiesta resta.
 
-- **Come ho scelto**: da quanti articoli vengono, e che cosa ha contato di più;
-- **I prossimi**: i tre che seguono;
-- **Ancora da leggere**: quanti altri aspettano in ogni cartella. Toccane una per andarci.
+Se la lasci vuota, scelgono solo i segnali.
+
+## La pagina di oggi
+
+Un articolo è grande e gli altri sono piccoli: leggi quello che vuoi, nell’ordine che vuoi. Letto il primo, il prossimo prende il posto grande. Dopo di loro c’è qualcosa che hai sottolineato nella tua [memoria](/it/docs/guide/memory/), ogni giorno un’altra, e poi la pagina finisce: **Altri 5** se ti va, oppure **Esplora il resto**.
+
+Quello che hai lasciato a metà nelle ultime due settimane, un articolo o un episodio, è una riga in cima. La croce lo lascia andare.
+
+**Perché queste?**, in fondo, dice il motivo di ognuna e fra quanti articoli sono state scelte. Da lì puoi cambiare che cosa conta, o farle scegliere di nuovo.
 
 ## Correggerli
 
-**Di più così** e **Meno così** compaiono quando passi sopra un articolo; sul telefono sono sotto i suoi tre puntini. Su uno dei cinque, «Meno così» lascia il posto al prossimo. Dopo qualche correzione Read può proporti una regola, o più o meno spazio a una fonte, e lo fa solo se dici di sì.
+**Di più così** e **Meno così** sono dietro i tre puntini che compaiono quando passi sopra un articolo, insieme al perché è lì, a **Più tardi** e a **Salta**; sul telefono tieni premuto l’articolo, o scorrilo di lato. «Meno così» lascia il posto al prossimo. Dopo qualche correzione Read può proporti una regola, o più o meno spazio a una fonte, e lo fa solo se dici di sì.
 
 ## Cambiare cosa conta
 
@@ -38,4 +45,4 @@ Ogni scheda dice perché è lì in una parola o due; fermati sopra per leggere i
 
 ## Da altre parti
 
-`otr today`, l’API e un agente via MCP mostrano i cinque, li scelgono di nuovo e li correggono.
+`otr today`, l’API e un agente via MCP mostrano i cinque, li scelgono di nuovo e li correggono. `otr halfway` elenca quello che hai lasciato a metà, e `otr highlights` qualche tua sottolineatura.
