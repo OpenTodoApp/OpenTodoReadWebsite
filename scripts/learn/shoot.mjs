@@ -30,8 +30,8 @@ const only = process.argv.slice(2);
 const lang = process.env.SHOT_LANG ?? 'en';
 /** What the pictures of the pages look for in the app, in each language. */
 const WORDS = {
-  en: { why: /^Why and what to do: The database/, later: /^Later/, ask: 'Ask or search', search: 'Search what you follow', memory: /^Memory/, find: 'Search texts, highlights and notes', know: /^What do I know about/, yours: 'Your words', add: /^Add a source/, address: 'https://go.dev/blog', look: 'Look' },
-  it: { why: /^Perché e cosa farne: The database/, later: /^Più tardi/, ask: 'Chiedi o cerca', search: 'Cerca in quello che segui', memory: /^Memoria/, find: 'Cerca nel testo, nelle sottolineature e nelle note', know: /^Cosa so di/, yours: 'Le tue parole', add: /^Aggiungi una fonte/, address: 'https://go.dev/blog', look: 'Guarda' },
+  en: { card: /^The database that fits in one file/, why: /^Why and what to do: The database/, later: /^Later/, ask: 'Ask or search', search: 'Search what you follow', memory: /^Memory/, find: 'Search texts, highlights and notes', know: /^What do I know about/, yours: 'Your words', add: /^Add a source/, address: 'https://go.dev/blog', look: 'Look' },
+  it: { card: /^The database that fits in one file/, why: /^Perché e cosa farne: The database/, later: /^Più tardi/, ask: 'Chiedi o cerca', search: 'Cerca in quello che segui', memory: /^Memoria/, find: 'Cerca nel testo, nelle sottolineature e nelle note', know: /^Cosa so di/, yours: 'Le tue parole', add: /^Aggiungi una fonte/, address: 'https://go.dev/blog', look: 'Guarda' },
 }[lang];
 /** Nine in the morning somewhere, whatever the time here: "Tonight" is there to choose, and the day's articles are of today. */
 const hours = 9 - new Date().getUTCHours();
@@ -156,12 +156,24 @@ async function wide(open) {
   await take('wide-memory');
 }
 
+/** Holds a finger on an element, as long as a phone takes for a long press. */
+async function hold(page, target) {
+  const box = await target.boundingBox();
+  const at = { pointerType: 'touch', isPrimary: true, pointerId: 1, clientX: box.x + 20, clientY: box.y + 10, bubbles: true };
+  await target.dispatchEvent('pointerdown', at);
+  await page.waitForTimeout(700);
+  await target.dispatchEvent('pointerup', at);
+}
+
 /** The phone pictures of Home and Features. */
 async function phone(open) {
   const { page, take, button } = await open({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
   await take('phone-today');
-  await button(WORDS.why).click();
+  // On a phone a card's actions and its reasons open by holding it (0.6.0): a finger held still on the title.
+  await hold(page, button(WORDS.card).first());
+  await page.getByRole('dialog').waitFor();
   await take('phone-why');
+  await page.keyboard.press('Escape');
   const at = async (path, shot) => {
     await page.goto(path);
     await page.waitForLoadState('networkidle');
