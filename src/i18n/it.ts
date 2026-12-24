@@ -21,10 +21,10 @@ export const it: Words = {
     h1: 'Leggi meno.', h1b: 'Ricorda di più.',
     lede: 'Una memoria a lungo termine per quello che segui, con un’AI che legge per prima. Open source, sul tuo server, come OpenTodo.',
     beta: 'Beta', betaText: 'Read è in beta: che cos’è e perché',
-    wideAlt: 'OpenTodo Read al computer: i tuoi 5 di oggi accanto all’articolo aperto', phoneAlt: 'I tuoi 5 di oggi sul telefono, ognuno con il suo motivo, e sotto come sono stati scelti',
+    wideAlt: 'OpenTodo Read al computer: Oggi, con un articolo grande e quattro più piccoli', phoneAlt: 'Oggi sul telefono: un articolo grande con la sua immagine, e sotto quelli più piccoli',
     three: {
       five: { title: 'L’AI legge per prima.', text: 'Pochi articoli al giorno, ognuno con il motivo della scelta. Un pollice le insegna.', alt: 'Perché un articolo è qui: una regola e quanto è recente, poi più tardi, salta, di più o di meno così' },
-      memory: { title: 'Conservi quello che conta.', text: 'Il testo intero, per sempre, con le tue sottolineature e note, in ordine.', alt: 'La memoria: le categorie, gli articoli conservati e uno aperto con una frase sottolineata' },
+      memory: { title: 'Conservi quello che conta.', text: 'Il testo intero, per sempre, con le tue sottolineature e note, in ordine.', alt: 'La memoria: la ricerca, tre frasi sottolineate mesi fa e le categorie come scaffali' },
       know: { title: 'Chiedi che cosa sai.', text: 'Risponde la tua memoria, prima con le tue note, e dice che cosa c’è di nuovo.', alt: 'Cosa so di «heat pump»: prima le tue parole, poi quello che hai conservato e dove se ne parla di nuovo' },
     },
     yours: 'Tuo, come OpenTodo.',
@@ -111,7 +111,7 @@ export const it: Words = {
     ],
   },
   guide: {
-    title: 'Guida', description: 'A che cosa serve ogni parte di OpenTodo Read e come si usa: i tuoi 5, la memoria, le rotte, le raccolte, le fonti, le regole e l’AI.',
+    title: 'Guida', description: 'A che cosa serve ogni parte di OpenTodo Read e come si usa: i tuoi 5, l’ascolto, la memoria, le rotte, la galassia, le fonti, le regole e l’AI.',
     lede: 'A che cosa serve ogni parte di Read. Il punto interrogativo accanto a un titolo, nell’app, apre le stesse pagine.', next: 'Poi:',
   },
 };

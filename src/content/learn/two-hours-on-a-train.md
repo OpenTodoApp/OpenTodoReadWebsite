@@ -9,13 +9,18 @@ steps:
   - title: Choose what comes along.
     text: Your five, what you put off and what you keep are copied anyway. For a source you like to read on the way, open it in Sources and choose “As soon as it arrives, also offline”.
     shot: learn-train-choose
-    focus: 85
+    focus: 100
     alt: The page of a source, with Read the whole text set to As soon as it arrives, also offline
   - title: Lose the signal.
-    text: A line at the top says that this is the copy on your device. The lists are where they were, and the articles open whole. What you read here is marked read when the network is back.
+    text: A line at the top says that this is the copy on your device. Today is where it was, pictures included.
+    shot: learn-train-today
+    focus: 60
+    alt: Today without a network, with its five articles, under a line that says No network, this is the copy on this device
+  - title: Read as you would at home.
+    text: The articles open whole. What you read here is marked read when the network is back.
     shot: learn-train-read
-    focus: 100
-    alt: An article open without a network, under a line that says No network, this is the copy on this device
+    focus: 50
+    alt: An article open on the whole window without a network
   - title: Go back to what you kept.
     text: The memory travels too, with the lines you highlighted and the notes you wrote.
     shot: learn-train-memory

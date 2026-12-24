@@ -6,14 +6,14 @@ summary: Is a heat pump right for our house? Put what you read on one line, with
 features: [routes, memory, marks]
 steps:
   - title: Write the question once.
-    text: Open Routes and write what you want to find out. Then add the articles you kept, one touch each. After every stop, Read offers others from your memory that could come next, the closest first.
+    text: In Memory open Routes and write what you want to find out. Then add the articles you kept, one touch each. After every stop, Read offers others from your memory that could come next, the closest first.
     shot: learn-route-line
-    focus: 60
+    focus: 50
     alt: The route Is a heat pump right for our house, a line through three kept articles, with others offered below
   - title: Let something disagree.
     text: One article found that the worst week in February costs more than expected. Mark it as “contradicts” and the line turns there. Add a few words on why, or none.
     shot: learn-route-turn
-    focus: 60
+    focus: 50
     alt: The second stop open, marked as contradicts, with the reason written in a few words
   - title: Go on when something new comes.
     text: Months later, today's five bring three winters of real numbers. Keep the article, and one touch puts it on the route.

@@ -22,10 +22,10 @@ export const en = {
     h1: 'Read less.', h1b: 'Remember more.',
     lede: 'A long-term memory for what you follow, with an AI that reads first. Open source, on your own server, like OpenTodo.',
     beta: 'Beta', betaText: 'Read is in beta: what it is and why',
-    wideAlt: 'OpenTodo Read on a computer: your five of today beside the article that is open', phoneAlt: 'Your five of today on a phone, each with its reason, and below how they were chosen',
+    wideAlt: 'OpenTodo Read on a computer: Today, with one large article and four smaller ones', phoneAlt: 'Today on a phone, with one large article and its picture, and the smaller ones below',
     three: {
       five: { title: 'The AI reads first.', text: 'A few articles a day, each with why it was chosen. A thumb teaches it.', alt: 'Why an article is here: a rule and how recent it is, then later, skip, more or less like this' },
-      memory: { title: 'You keep what matters.', text: 'The full text, for good, with your highlights and notes, in order.', alt: 'The memory: categories, kept articles and one of them open with a highlight' },
+      memory: { title: 'You keep what matters.', text: 'The full text, for good, with your highlights and notes, in order.', alt: 'The memory: a search field, three sentences highlighted months ago, and the categories as shelves' },
       know: { title: 'Ask what you know.', text: 'Your memory answers, your own notes first, and says what is new.', alt: 'What do I know about heat pump: your own highlights and notes first, then what was kept' },
     },
     yours: 'Yours, like OpenTodo.',
@@ -115,7 +115,7 @@ export const en = {
     ] as [string, string][],
   },
   guide: {
-    title: 'Guide', description: 'What each part of OpenTodo Read is for and how to use it: the five, the memory, routes, collections, sources, rules and the AI.',
+    title: 'Guide', description: 'What each part of OpenTodo Read is for and how to use it: the five, listening, the memory, routes, the galaxy, sources, rules and the AI.',
     lede: 'What each part of Read is for. The question mark beside a title in the app opens the same pages.', next: 'Next:',
   },
 };
