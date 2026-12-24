@@ -9,7 +9,7 @@
 // Build the app first, in OpenTodoRead: (cd web && npm ci && npm run build) && go build -o /tmp/opentodoread ./cmd/opentodoread
 // The made-up sites have addresses of their own, on port 80 of this computer. Once, add to /etc/hosts:
 //
-//   127.0.0.1 warm-house.example slow-kitchen.example plain-systems.example on-call.example harbour-post.example two-wheels.example field-letter.example the-long-view.example old-mill-school.example
+//   127.0.0.1 warm-house.example slow-kitchen.example plain-systems.example on-call.example harbour-post.example two-wheels.example field-letter.example the-long-view.example old-mill-school.example low-tide-radio.example
 //
 // SERVE=1 leaves the app running after the seed, to look around or to film: the address and the sign-in are printed.
 import { spawn } from 'node:child_process';
@@ -19,7 +19,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { DatabaseSync } from 'node:sqlite';
 import { chromium } from '@playwright/test';
-import { KEPT, ROUTE, SCHOOL, SOURCES, answer, site } from './sample.mjs';
+import { CUP, KEPT, PODCAST, ROUTE, SCHOOL, SOURCES, answer, pocketFile, site } from './sample.mjs';
 
 const bin = process.env.OTR_BIN;
 if (!bin) throw new Error('OTR_BIN: the path of the app to photograph (see the top of this file)');
@@ -62,6 +62,7 @@ try {
 }
 
 async function run(scheme) {
+  CUP.started = false;
   const data = fs.mkdtempSync(path.join(os.tmpdir(), 'read-learn-'));
   const app = spawn(bin, { stdio: ['ignore', 'ignore', 'inherit'], env: { PATH: process.env.PATH, HOME: data, OTR_DATA_DIR: data, OTR_ADDR: '127.0.0.1:4402', OTR_PUBLIC_URL: APP, OTR_ALLOW_PRIVATE: 'true', OTR_SETUP_CODE: ACCOUNT.code, OTR_BACKUPS: '0', OTR_LOG_LEVEL: 'error' } });
   const stopped = new Promise((done) => app.once('exit', done));
@@ -117,7 +118,7 @@ async function seed(call, data) {
 
 /** Plays each case's scene; `take` writes a picture of the window. */
 async function shoot(scheme, call, storageState) {
-  for (const [name, scene] of Object.entries(lang === 'it' ? { phone, wide } : { phone, wide, five, find, watch, route, end, school, train })) {
+  for (const [name, scene] of Object.entries(lang === 'it' ? { phone, wide } : { phone, wide, five, find, watch, route, end, school, train, pocket, mute, listen })) {
     if (only.length && !only.includes(name)) continue;
     const open = async (device = {}) => {
       const context = await browser.newContext({ baseURL: APP, storageState, locale: lang === 'it' ? 'it-IT' : 'en-US', timezoneId: morning, colorScheme: scheme, viewport: { width: 1280, height: 800 }, deviceScaleFactor: 2, reducedMotion: 'reduce', ...device });
@@ -241,7 +242,7 @@ async function watch(open) {
   await button(/^A cycle lane by the water/).first().click();
   await take('read');
   await button('Edit watcher').click();
-  await page.getByPlaceholder('https://ntfy.sh/').fill('https://ntfy.example.com/harbour-street');
+  await page.getByText('Notify my devices').click();
   await take('tell');
 }
 
@@ -313,10 +314,84 @@ async function train(open) {
   await page.reload();
   await button(/^Curious/).first().click();
   await button(/^Why we remember/).first().click();
-  await page.getByText('Memory keeps edges').waitFor();
+  await page.getByRole('article').getByText('Memory keeps edges').waitFor();
   await take('read');
   await button('Memory').first().click();
   await page.getByText('The case for writing in the margins').first().click();
   await page.locator('mark').first().waitFor();
   await take('memory');
+}
+
+/** The links saved in Pocket for years, from the file it gave. */
+async function pocket(open) {
+  const { page, take, button } = await open();
+  await button('Memory').first().click();
+  await button('Keep a web page').click();
+  await page.locator('input[type=file]').setInputFiles({ name: 'pocket.zip', mimeType: 'application/zip', buffer: pocketFile() });
+  await button('Bring them in').waitFor();
+  await take('file');
+  await button('Bring them in').click();
+  const left = page.getByText(/still to read from their pages/);
+  await left.waitFor();
+  await left.waitFor({ state: 'detached', timeout: 90000 }); // one page every two seconds
+  await button(/^travel/).first().click();
+  await take('memory');
+  await page.getByPlaceholder('Search texts, highlights and notes').fill('night train');
+  await button(/What do I know about/).waitFor();
+  await page.getByText('A night train is a hotel').first().click();
+  await page.locator('mark').first().waitFor();
+  await take('open');
+}
+
+/** A podcast to read, an article to hear. */
+async function listen(open, call) {
+  await call('POST', '/sources', { url: `${site(PODCAST.slug)}/feed.xml`, folder: 'Curious' });
+  const { page, context, take, button } = await open();
+  // This browser has no voice of its own, as a phone or a laptop has: one that only says when it speaks stands in.
+  await context.addInitScript(() => {
+    const voice = { name: 'A voice', lang: 'en-US', voiceURI: 'a-voice', localService: true, default: true };
+    const synth = Object.assign(new EventTarget(), {
+      getVoices: () => [voice],
+      speak: (u) => setTimeout(() => u.onstart?.(), 50),
+      cancel() {}, pause() {}, resume() {},
+    });
+    Object.defineProperty(window, 'speechSynthesis', { value: synth });
+    window.SpeechSynthesisUtterance = class { constructor(text) { this.text = text; } };
+  });
+  await page.reload();
+  await button(/^Curious/).first().click();
+  await button(/^The bell that rings/).first().click();
+  await page.getByText('It is five to six').waitFor();
+  await take('read');
+  await page.getByText('He came at six').click();
+  await page.waitForTimeout(2000);
+  await take('follow');
+  await button('Close the player').first().click();
+  await button(/^The bird that learned/).first().click();
+  await button('Listen').first().click();
+  await page.waitForTimeout(1000);
+  await take('article');
+}
+
+/** One subject is everywhere: muted for a while. */
+async function mute(open, call) {
+  CUP.started = true;
+  for (const { id } of (await call('GET', '/sources')).sources) await call('POST', `/sources/${id}/refresh`);
+  await until('the World Cup', async () => (await call('GET', '/items?show=all&limit=100')).items.filter((i) => /World Cup/.test(i.title)).length > 8);
+  const { page, take, button } = await open();
+  await button('Everything').first().click();
+  await page.getByPlaceholder('Search what you follow').fill('"world cup"');
+  await button(/^Mute/).click();
+  await page.getByText(/unread articles leave/).waitFor();
+  await page.getByText('1 month', { exact: true }).click();
+  await take('month');
+  await button('Mute').last().click();
+  await page.waitForTimeout(1500);
+  await page.goto('/');
+  await button('Everything').first().click();
+  await page.getByText('A loaf that waits').first().waitFor();
+  await take('quiet');
+  await page.goto('/settings/rules');
+  await page.getByText('Muted', { exact: true }).first().waitFor();
+  await take('end');
 }

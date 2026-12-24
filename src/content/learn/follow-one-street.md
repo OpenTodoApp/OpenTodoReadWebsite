@@ -16,12 +16,13 @@ steps:
     focus: 100
     alt: The cycling blog's article on the new cycle lane, open beside what the watcher found
   - title: Let it come to you.
-    text: Give the watcher an address, such as ntfy for a notification on your phone, and Read sends it the new titles and links, at most every five minutes.
+    text: Choose Notify my devices, and your phone or laptop tells you when there is something new on your street. To send it elsewhere, such as a family chat, give the watcher an address too.
     shot: learn-watch-tell
     focus: 50
-    alt: The watcher's settings, with the words to look for and the address to tell
+    alt: The watcher's settings, with the words to look for, Notify my devices ticked and a field for an address
 ---
 - Every word must be in the article, as in a search. Two or three are usually enough.
 - It works as well for a product, a law, a band or a person.
+- Each device asks once whether Read may notify you. On an iPhone, add Read to the Home Screen first.
 - A watcher only shows you articles. To file or skip them, make a [rule](/docs/guide/rules/) instead.
 - More in the guide: [Watchers](/docs/guide/watchers/).
