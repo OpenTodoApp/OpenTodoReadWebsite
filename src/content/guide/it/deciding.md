@@ -7,12 +7,12 @@ Per quasi tutti gli articoli basta il titolo per decidere, senza aprirli. Ogni r
 
 ## Le scelte
 
-- **Aprilo**: fai clic sulla riga. Si apre accanto alla lista ed è segnato come letto.
+- **Aprilo**: fai clic sulla riga. Si apre a tutta finestra ed è segnato come letto. Per tenere la lista accanto sul computer, premi `]` o il pulsante in cima alla lista.
 - **Più tardi**: esce dalla lista e torna stasera, domani o nel weekend, oppure resta in **Più tardi** finché hai tempo.
 - **In una raccolta**: lo metti sotto un nome [tuo](/it/docs/guide/collections/).
 - **Salta**: è segnato come letto senza aprirlo.
 
-I pulsanti compaiono quando passi sopra una riga. Sul telefono i suoi tre puntini li aprono per nome; oppure fai scorrere la riga a destra per più tardi e a sinistra per saltarla. Ogni scelta si può annullare per qualche secondo.
+I pulsanti compaiono quando passi sopra una riga. Sul telefono i suoi tre puntini li aprono per nome; oppure fai scorrere la riga a destra per più tardi e a sinistra per saltarla. Ogni scelta si può annullare per qualche secondo. Ciò che hai rimandato torna subito con **Più tardi › Adesso**.
 
 ## Prima i più vecchi
 
@@ -33,6 +33,14 @@ La voce è quella del tuo dispositivo, nella lingua dell’articolo: sotto il ti
 Un telefono può fermare la voce quando si blocca lo schermo. L’app Android non può ancora usare le voci del dispositivo: apri Read nel browser del telefono.
 
 Per una voce migliore, che continua a schermo bloccato e c’è anche nell’app Android, impostane una in **Impostazioni › Ascolto**: un fornitore, o un server in casa come Kokoro-FastAPI, speaches o LocalAI. Poi **Ascoltalo con una voce migliore**, sotto un articolo, ti dice quanto testo va e dove, e parte solo se lo confermi. L’audio si prepara una volta: da lì in poi le cuffie usano quello, e un dispositivo che l’ha già suonato lo fa anche senza rete.
+
+## Trascinare un articolo
+
+Sul computer, prendi una riga con il mouse e trascinala: al posto della barra laterale trovi quando leggerlo, le tue [raccolte](/it/docs/guide/collections/) e le categorie della tua [memoria](/it/docs/guide/memory/). Lascialo dove vuoi, o premi `Esc` per lasciar perdere. Una spunta dice dove si trova già: lasciato su una raccolta con la spunta, ne esce. Dalla lista di una raccolta passa all’altra. Nella memoria, trascina ciò che hai conservato su una categoria.
+
+## Ritrovare ciò che hai rimandato
+
+Tutto ciò che rimandi è in **Più tardi**, nella barra laterale; sul telefono è l’orologio nella barra in basso. Dopo aver rimandato un articolo, **Mostra** ti porta lì. Aprirne uno non lo toglie da Più tardi: esce quando arrivi in fondo, lo segni come letto o lo salti.
 
 ## Più tardi o conserva?
 

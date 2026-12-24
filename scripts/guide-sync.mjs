@@ -1,12 +1,13 @@
 // Copies the guide of Read (docs/guide/*.md in the app's repository, in English, and in Italian in it/) into
 // src/content/guide/<language>, from which /docs/guide/ and /it/docs/guide/ are built. The app opens the same pages from the question marks beside its titles, and links here.
-// Source: the app's main branch, or a checkout: npm run guide:sync [-- ../OpenTodoRead]
+// Source: a release, the app's main branch (without an argument) or a checkout: npm run guide:sync [-- v0.7.0 | ../OpenTodoRead]
 import fs from 'node:fs';
 import path from 'node:path';
-const local = process.argv[2];
+const from = process.argv[2] ?? 'main';
+const local = fs.existsSync(from) && from;
 const get = async (name) => {
   if (local) return fs.readFileSync(path.join(local, 'docs/guide', name), 'utf8');
-  const url = `https://raw.githubusercontent.com/OpenTodoApp/OpenTodoRead/main/docs/guide/${name}`;
+  const url = `https://raw.githubusercontent.com/OpenTodoApp/OpenTodoRead/${from}/docs/guide/${name}`;
   const res = await fetch(url);
   if (!res.ok) throw new Error(`${url}: ${res.status}`);
   return res.text();

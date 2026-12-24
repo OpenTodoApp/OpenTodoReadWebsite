@@ -3,7 +3,7 @@ title: "Your five"
 order: 1
 ---
 
-Many articles arrive every day and few deserve your time. Once a day Read chooses five of them and says why for each. When you have gone through the five you can stop: the rest stays in **Everything**, and nothing is lost.
+Many articles arrive every day and few deserve your time. Once a day Read chooses five of them and says why for each. When you have gone through the five you can stop: the rest stays in [Explore](/docs/guide/explore/), and nothing is lost.
 
 ## How they are chosen
 
@@ -18,19 +18,26 @@ Read looks at the unread articles of the last three days and adds up signals, wi
 
 When little is new, older articles fill the five and say **From before**. When you follow a new source, those you have not read yet are chosen again, so its articles have their chance the same day.
 
-With [the AI](/docs/guide/ai/) set up you can also write what you want to read, in your own words. The AI then chooses among the best by the signals.
+## In your words
 
-## The day beside them
+With [the AI](/docs/guide/ai/) set up, write what you want to read in **Settings › Your five**: what matters to you, and what to leave out. Each day the AI reads your request together with the 40 best articles by the signals, chooses five and says why for each.
 
-Each card says why it is there in a word or two; rest on it for the whole reason. Beside the five, or after them on a phone:
+- **Try it on today’s articles** shows the five it would choose now, which are new and which would leave. Nothing changes until you choose **Use from today**, or **Only from tomorrow**.
+- **Add what my thumbs say** rewrites your request with what you asked more or less of. The new text is in the same field: change it as you like, or go back to yours. A thumb counts for 30 days; what is written in the request stays.
 
-- **How I chose**: how many articles they come from, and what counted most;
-- **Next in line**: the next three;
-- **Still to read**: how many others wait in each folder. Touch one to go there.
+Leave it empty and the signals choose alone.
+
+## The page of today
+
+One article is large and the others are small: read what you like, in any order. The next one takes the large place when you have read the first. After them comes something you highlighted in your [memory](/docs/guide/memory/), another every day, and then the page is over: **Five more** if you want them, or **Explore the rest**.
+
+What you left halfway in the last two weeks, an article or an episode, is one line at the top. The cross lets it go.
+
+**Why these?** at the end gives the reason for each, and out of how many articles they were chosen. From there you can change what counts, or have them chosen again.
 
 ## Correcting them
 
-**More like this** and **Less like this** show when you point at an article; on a phone they are under its three dots. On one of the five, less gives its place to the next. After a few corrections Read may propose a rule, or more or less of a source, and does it only if you say yes.
+**More like this** and **Less like this** are behind the three dots that show when you point at an article, with why it is here, **Later** and **Skip**; on a phone hold the article, or swipe it. Less gives its place to the next. After a few corrections Read may propose a rule, or more or less of a source, and does it only if you say yes.
 
 ## Changing what counts
 
@@ -38,4 +45,4 @@ Each card says why it is there in a word or two; rest on it for the whole reason
 
 ## From elsewhere
 
-`otr today`, the API and an agent over MCP show the five, choose again and correct them.
+`otr today`, the API and an agent over MCP show the five, choose again and correct them. `otr halfway` lists what you left halfway, and `otr highlights` a few of your highlights.

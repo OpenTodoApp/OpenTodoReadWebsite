@@ -1,7 +1,7 @@
 // Copies Read's OpenAPI description into src/data/openapi.json, from which /docs/api/ is built.
-// Source: the app's main branch (docs/openapi.json), as the site describes main. Run: npm run api:sync
+// Source: docs/openapi.json of a release, or of the app's main branch without an argument: npm run api:sync [-- v0.7.0]
 import fs from 'node:fs';
-const url = 'https://raw.githubusercontent.com/OpenTodoApp/OpenTodoRead/main/docs/openapi.json';
+const url = `https://raw.githubusercontent.com/OpenTodoApp/OpenTodoRead/${process.argv[2] ?? 'main'}/docs/openapi.json`;
 const res = await fetch(url);
 if (!res.ok) throw new Error(`${url}: ${res.status}`);
 const doc = await res.json();

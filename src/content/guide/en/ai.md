@@ -1,6 +1,6 @@
 ---
 title: "The AI"
-order: 11
+order: 14
 ---
 
 Read works without an AI: your five, the memory, routes and rules need none. With your own key, a model can also summarise, answer from your articles and put them in order.
@@ -26,7 +26,7 @@ Without a language in it, a summary is in the language of the app. Read always a
 
 ## Only if you turn it on
 
-Two analyses read every new article, and cost tokens for each: one finds the people, places and topics **Talked about**, the other puts articles in your [collections](/docs/guide/collections/). They are off until you turn them on.
+Two analyses read every new article, and cost tokens for each: one finds the people, places and topics **Talked about**, the other puts articles in your [collections](/docs/guide/collections/). They are off until you turn them on, under **When articles arrive**; each switch works at once.
 
 ## What it cannot do
 

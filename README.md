@@ -45,9 +45,9 @@ GitHub Actions runs them, OpenSpec validation and a build of the image on every 
 - The blog is on OpenTodo's website, one for the three apps: a post about Read goes there, in the category `read`
   (`src/content/blog/` of OpenTodoWebsite). `nginx.conf` sends the old addresses there.
 - `src/data/openapi.json`: Read's OpenAPI description, from which `/docs/api/` is built (`src/lib/openapi.ts`, ported from
-  OpenTodo's website). Refresh it from the app's main branch with `npm run api:sync`.
+  OpenTodo's website). Refresh it from a release with `npm run api:sync -- v0.7.0`.
 - `src/content/guide/`: the app's guide (`docs/guide` in its repository) in English and Italian, shown at `/docs/guide/` and `/it/docs/guide/`, where the app's question
-  marks link. Never edit it here: refresh it with `npm run guide:sync`.
+  marks link. Never edit it here: refresh it from a release with `npm run guide:sync -- v0.7.0`.
 - `src/i18n/`: the words of the site in English and Italian, the same shape, and the features' in Italian
   (`features.it.ts`); the pages that use them are in `src/views/`, shown by `src/pages/` and `src/pages/it/`. Change both
   languages together. Learn, the API reference and the pages for agents are in English only.

@@ -1,6 +1,6 @@
 ---
 title: "Newsletters"
-order: 8
+order: 11
 ---
 
 Newsletters get lost between bills and work. Read can take them from your mailbox and show each one as a [source](/docs/guide/sources/), beside your sites and blogs. Your mailbox stays exactly as it is.

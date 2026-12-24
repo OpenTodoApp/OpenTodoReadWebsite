@@ -1,6 +1,6 @@
 ---
 title: "OpenTodo"
-order: 14
+order: 17
 ---
 
 Se organizzi le tue giornate in [OpenTodo](https://open-todo.app), quello che decidi di leggere può stare anche lì, come attività. Fatto da una parte, fatto anche dall’altra.
