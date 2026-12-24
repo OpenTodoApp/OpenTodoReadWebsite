@@ -20,7 +20,7 @@ steps:
     text: Nothing was deleted or marked as read, and a search still finds it all. In Settings › Rules you see until when it lasts, and End now brings the articles back.
     shot: learn-mute-end
     focus: 35
-    alt: The settings of the rules, with world cup muted until 23 January, ten articles hidden and the button End now
+    alt: The settings of the rules, with world cup muted until 24 January, ten articles hidden and the button End now
 ---
 - Quotes keep words together: "world cup" does not hide an article on coffee cups around the world.
 - When the time is over, new articles on it come in again by themselves. The old ones stay out, so that you do not find them all at once.

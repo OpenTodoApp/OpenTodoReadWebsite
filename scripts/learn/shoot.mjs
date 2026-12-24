@@ -314,7 +314,7 @@ async function train(open) {
   await page.reload();
   await button(/^Curious/).first().click();
   await button(/^Why we remember/).first().click();
-  await page.getByText('Memory keeps edges').waitFor();
+  await page.getByRole('article').getByText('Memory keeps edges').waitFor();
   await take('read');
   await button('Memory').first().click();
   await page.getByText('The case for writing in the margins').first().click();
