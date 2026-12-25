@@ -29,7 +29,7 @@
     "node-html-parser": "9.0.22",
     "playwright-core": "1.56.1",
     "sharp": "0.35.6",
-    "typescript": "5.9.3"
+    "typescript": "7.0.2"
   },
   "overrides": {
     "css-select": "7.0.0",
