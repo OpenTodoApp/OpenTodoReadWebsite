@@ -1,0 +1,3 @@
+- [x] The section on `/run/` and `/it/run/`: `npm run check`, `npm run build`, `npm run check:dist`
+- [x] The card on `/run/install/`: `npm run check:dist`, and the card is at `#instapods`
+- [x] A browser check at 360 px without JavaScript: `npm run test:browser`

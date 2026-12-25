@@ -2,6 +2,8 @@
 // guide when it changes. A platform whose app is not in its store yet says so in `soon`, in the guide's words;
 // never describe it as listed. Runtipi, Home Assistant and Unraid use OpenTodo's own store, add-on repository and templates, not the platforms' catalogues.
 // These ways need Read 0.2.0 or later.
+import { INSTAPODS } from './hosting';
+
 const BLOB = 'https://github.com/OpenTodoApp/OpenTodoRead/blob/main';
 const RAW = 'https://raw.githubusercontent.com/OpenTodoApp/OpenTodoRead/main';
 const RELEASES = 'https://github.com/OpenTodoApp/OpenTodoRead/releases/latest';
@@ -91,8 +93,12 @@ mkdir -p /mnt/user/appdata/opentodo-read && chown 65532:65532 /mnt/user/appdata/
     ],
   },
   {
-    id: 'cloud', title: 'Cloud', have: 'A cloud account and no server', icon: 'cloud',
+    id: 'cloud', title: 'Cloud', have: 'No server', icon: 'cloud',
     platforms: [
+      { id: 'instapods', name: INSTAPODS.name, how: 'Hosted for you', blocks: [
+        { p: `<strong>Deploy</strong> on <a href="${INSTAPODS.url}">InstaPods’ page for Read</a>, from $3 a month. Open your pod and enter the setup code it emails you. To update, use your pod’s page: it copies your data first. For an address of your own, add it under <strong>Domains</strong> and press <strong>Use for OpenTodo Read</strong>.` },
+        { p: 'The link is a referral: InstaPods gives the OpenTodo project a share of what you pay.' },
+      ] },
       { id: 'render', name: 'Render', how: 'Blueprint', blocks: [
         { p: `<a href="https://render.com/deploy?repo=https://github.com/OpenTodoApp/OpenTodoRead&amp;path=deploy/render/render.yaml">Deploy to Render</a> with ${file('deploy/render/render.yaml')}. It needs a paid instance, because the free ones cannot keep data. The setup code is <code>OTR_SETUP_CODE</code> under <strong>Environment</strong>. To update: <strong>Manual Deploy → Deploy latest reference</strong>.` },
       ] },

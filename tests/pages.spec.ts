@@ -39,6 +39,19 @@ test('the menu opens without JavaScript', async ({ browser }) => {
   await ctx.close();
 });
 
+test('a host for Read, without JavaScript, says its link is a referral', async ({ browser }) => {
+  const ctx = await browser.newContext({ javaScriptEnabled: false, viewport: { width: 360, height: 800 } });
+  const page = await ctx.newPage();
+  await page.route('https://analytics.pixari.dev/**', (r) => r.fulfill({ status: 200, contentType: 'text/javascript', body: '' }));
+  for (const [path, said] of [['/run/', 'Referral link'], ['/it/run/', 'Link di affiliazione']] as const) {
+    await page.goto(path);
+    const host = page.locator('.run-hosts article', { hasText: 'InstaPods' });
+    await expect(host.getByRole('link', { name: 'Deploy on InstaPods' })).toHaveAttribute('href', 'https://instapods.com/apps/opentodo-read/?r=opentodo');
+    await expect(host).toContainText(said);
+  }
+  await ctx.close();
+});
+
 test('from a page to its Italian version and back, and pages in English only say so', async ({ page }) => {
   await page.route('https://analytics.pixari.dev/**', (r) => r.fulfill({ status: 200, contentType: 'text/javascript', body: '' }));
   await page.goto('/docs/guide/routes/');

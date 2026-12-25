@@ -1,13 +1,15 @@
 ---
-// Run it: start it with Docker or pick a platform (/run/install/), make your account, the variables, the AI,
+// Run it: your own server beside a host, start it with Docker or pick a platform (/run/install/), make your account, the variables, the AI,
 // backups. Facts from the app's README.md and docs/install.md.
 import Base from '../layouts/Base.astro';
 import Icon from '../components/Icon.astro';
 import { GROUPS } from '../lib/install';
+import { INSTAPODS } from '../lib/hosting';
 import type { IconName } from '../lib/icons';
 import { site } from '../i18n';
 const { t, hreflang } = site(Astro.url.pathname);
 const w = t.run;
+const h = w.hosting;
 const en = hreflang('/run/install/');
 const code = (s: string) => s.replace(/`([^`]+)`/g, '<code>$1</code>');
 ---
@@ -19,8 +21,27 @@ const code = (s: string) => s.replace(/`([^`]+)`/g, '<code>$1</code>');
     </div>
   </div>
   <div class="wrap narrow prose run">
+    <section class="run-hosting" aria-labelledby="hosting">
+      <h2 id="hosting">{h.title}</h2>
+      <div class="run-hosts">
+        <article>
+          <h3>{h.own.name}</h3>
+          <p class="run-price">{h.own.price}</p>
+          <dl>{h.facts.map(([what, own]) => <div><dt>{what}</dt><dd>{own}</dd></div>)}</dl>
+          <p class="run-go"><a class="btn btn-secondary" href="#docker">{h.own.start}</a></p>
+        </article>
+        <article>
+          <h3>{INSTAPODS.name}</h3>
+          <p class="run-price">{h.hosted.price}</p>
+          <dl>{h.facts.map(([what, , hosted]) => <div><dt>{what}</dt><dd>{hosted}</dd></div>)}</dl>
+          <p class="run-go"><a class="run-badge" href={INSTAPODS.url} hreflang={en}><img {...INSTAPODS.badge} /></a></p>
+          <p class="meta">{h.hosted.referral}</p>
+        </article>
+      </div>
+    </section>
+
     <ol class="run-steps">
-      <li>
+      <li id="docker">
         <h2><Icon name="terminal" size={20} />{w.docker}</h2>
         <pre tabindex="0"><code>docker run -d --name read --restart unless-stopped -p 8082:8080 -v read:/data ghcr.io/opentodoapp/opentodoread
 docker logs read 2>&1 | grep code=</code></pre>

@@ -43,9 +43,20 @@ export const it: Words = {
     description: 'OpenTodo Read è un solo programma con dentro il suo database: un comando Docker, o una scheda per la tua piattaforma, da Umbrel e Unraid a Coolify, Kubernetes e un pacchetto Debian.',
     h1: 'Un container, sul tuo server.',
     lede: 'Read è un server Go con dentro SQLite e l’app, come OpenTodo. Nessun altro servizio, nessuna variabile obbligatoria, e niente va altrove, tranne che alle fonti e all’AI che scegli.',
+    hosting: {
+      title: 'Sul tuo server, o già pronto',
+      own: { name: 'Il tuo server', price: 'Gratis', start: 'Inizia con Docker' },
+      hosted: { price: 'Da 3 $ al mese', referral: 'Link di affiliazione: InstaPods dà al progetto OpenTodo una parte di quello che paghi.' },
+      facts: [
+        ['Server', 'Un computer, un server di casa o uno a noleggio', '512 MB di memoria e 10 GB di disco. Per una raccolta molto grande, 2 GB di memoria a 7 $'],
+        ['Installazione', 'Un container e un volume', 'Già fatta, con https. Il codice di installazione arriva per email'],
+        ['Aggiornamenti', 'Scarichi la nuova immagine', 'Dalla pagina del tuo pod. Prima i dati vengono copiati'],
+        ['Backup', 'Uno al giorno, sette conservati, sullo stesso disco', 'Uno al giorno, conservato l’ultimo'],
+      ],
+    },
     docker: 'Con Docker', dockerHtml: 'Apri <code>http://localhost:8082</code>: la porta 8082, così Read può stare accanto a OpenTodo sulla 8080. Non c’è niente da compilare: l’immagine, i pacchetti e i programmi escono con ogni versione.',
     platform: 'Oppure sulla tua piattaforma', cards: 'Una scheda per piattaforma, in inglese',
-    groups: { docker: 'Un computer o un server con Docker', home: 'Un server di casa', panels: 'Un pannello per server', cloud: 'Un account cloud e nessun server', kubernetes: 'Un cluster Kubernetes', 'no-docker': 'Niente Docker' },
+    groups: { docker: 'Un computer o un server con Docker', home: 'Un server di casa', panels: 'Un pannello per server', cloud: 'Nessun server', kubernetes: 'Un cluster Kubernetes', 'no-docker': 'Niente Docker' },
     account: 'Crea il tuo account', accountHtml: 'La prima volta Read chiede un codice di installazione: quello che hai scelto (<code>OTR_SETUP_CODE</code>), quello creato dalla tua piattaforma, o quello nel log dopo <code>code=</code>. Poi scrivi nome, email e password: è il tuo account. Un server è per una persona sola: chi altro vuole Read ne usa uno suo.',
     variables: 'Variabili', optional: 'Tutte facoltative.', variable: 'Variabile', byDefault: 'Predefinito', does: 'Che cosa fa',
     vars: [

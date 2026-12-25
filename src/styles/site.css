@@ -665,6 +665,20 @@ a.btn-sponsor, a.btn-sponsor:hover, a.btn-sponsor:visited { color: #24292f; text
 .inst-card > p { margin: 0.75rem 0 0; font-size: 0.9375rem; line-height: 1.6; overflow-wrap: anywhere; }
 .inst-card pre { margin: 0.75rem 0 0; padding: 0.85rem 1rem; }
 .inst-card pre code { font-size: 0.8125rem; }
+.run-hosting { margin-bottom: 3rem; }
+.run-hosting h2 { margin-top: 0; }
+.run-hosts { display: grid; gap: 1rem; }
+@media (min-width: 640px) { .run-hosts { grid-template-columns: 1fr 1fr; } }
+.run-hosts article { display: flex; flex-direction: column; padding: 1.25rem; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); }
+.run-hosts h3 { margin: 0; font-size: 1rem; }
+.run-hosts .run-price { margin: 0.15rem 0 1rem; color: var(--strong); font-size: 1.5rem; font-weight: 700; }
+.run-hosts dl { margin: 0 0 1.25rem; display: grid; gap: 0.75rem; }
+.run-hosts dt { color: var(--muted); font-size: 0.875rem; }
+.run-hosts dd { margin: 0; }
+.run-hosts .run-go { margin: auto 0 0; }
+.run-hosts .meta { margin: 0.75rem 0 0; }
+.run-badge { display: inline-block; border-radius: 6px; }
+.run-badge img { display: block; }
 .run-platforms { list-style: none; padding: 0 !important; margin: 0 0 1rem; display: grid; gap: 0.5rem; }
 .run-platforms li { margin: 0; }
 .run-platforms a { display: flex; gap: 0.75rem; align-items: flex-start; padding: 0.75rem 1rem; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); color: var(--text); text-decoration: none; }
