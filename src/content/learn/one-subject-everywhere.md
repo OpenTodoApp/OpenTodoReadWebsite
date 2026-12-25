@@ -14,7 +14,7 @@ steps:
   - title: Read the rest.
     text: The council’s plan, the bread, the crows at the traffic lights. Everything else is where it was, and new articles on the World Cup do not come in between.
     shot: learn-mute-quiet
-    focus: 25
+    focus: 48
     alt: Everything, without a single article on the World Cup
   - title: Change your mind when you like.
     text: Nothing was deleted or marked as read, and a search still finds it all. In Settings › Rules you see until when it lasts, and End now brings the articles back.

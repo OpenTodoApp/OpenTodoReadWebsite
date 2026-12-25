@@ -9,7 +9,7 @@ steps:
   - title: Start from Listen.
     text: The new episodes of the podcasts you follow are here, beside today’s articles read aloud. When you stop halfway, the episode waits at the top, where you left it.
     shot: learn-listen-place
-    focus: 60
+    focus: 52
     alt: Listen, with a new episode on the left and today’s articles to hear on the right
   - title: Read the episode.
     text: Many podcasts publish what is said in them. Read shows it under the notes, with who speaks and when. You can search it, highlight it and keep it, as an article.
@@ -24,7 +24,7 @@ steps:
   - title: Take the article with you.
     text: Press play beside an article, or the headphones above it, and your device reads it aloud. When you stop, that is where the article opens again, on your other devices too.
     shot: learn-listen-article
-    focus: 60
+    focus: 52
     alt: An article of today read aloud from Listen, with the player at the bottom of the window
 ---
 - The voice is your device’s own, so the article is sent to nobody and it works without a network. If there are no headphones, the device or its browser has no such voice.

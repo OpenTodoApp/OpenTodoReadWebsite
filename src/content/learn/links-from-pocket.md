@@ -14,7 +14,7 @@ steps:
   - title: Find your tags again.
     text: The links go in a category called Pocket, and below it by their first tag. Each keeps the day you saved it. Pocket’s file has no texts, so Read opens the pages for you, a few at a time.
     shot: learn-pocket-memory
-    focus: 25
+    focus: 48
     alt: The memory with the category Pocket and its tags, and four articles on travel saved between 2019 and 2020
   - title: Search years of it.
     text: You are planning a trip by night train. In 2019 you read an article on when to book. Search for it, and the line you highlighted then is still marked in the text.

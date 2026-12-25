@@ -8,7 +8,7 @@ steps:
   - title: Watch two words.
     text: In Explore choose New watcher and write Harbour Street. From now on Read looks for it in every new article of your sources. In the sidebar, a dot says that it found something.
     shot: learn-watch-found
-    focus: 10
+    focus: 0
     alt: The watcher Harbour Street in the sidebar, with the two articles it found from two sources
   - title: Hear every side.
     text: The local paper has the plan and the deadline. The cycling blog has what the plan leaves out. You would have opened only one of them.

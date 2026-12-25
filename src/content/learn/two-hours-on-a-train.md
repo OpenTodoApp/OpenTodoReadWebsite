@@ -14,7 +14,7 @@ steps:
   - title: Lose the signal.
     text: A line at the top says that this is the copy on your device. Today is where it was, pictures included.
     shot: learn-train-today
-    focus: 60
+    focus: 52
     alt: Today without a network, with its five articles, under a line that says No network, this is the copy on this device
   - title: Read as you would at home.
     text: The articles open whole. What you read here is marked read when the network is back.

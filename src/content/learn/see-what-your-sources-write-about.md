@@ -8,7 +8,7 @@ steps:
   - title: Look at it from above.
     text: "In Memory open Galaxy. Each dot is an article, and each cloud a theme, with the words its articles share. Here are heat pumps, bread, night trains and the birds. A ring is something you kept. A theme that Read cannot name says so."
     shot: learn-galaxy-map
-    focus: 30
+    focus: 48
     alt: The Galaxy, a map with a dozen coloured themes such as Night train and Bread, and their list beside it
   - title: Go into one theme.
     text: "Sixteen articles on night trains, from several sites, and how many came out each week. Read what you like. If a theme is not for you, Mark as read clears it in one go, and Undo brings it back."
