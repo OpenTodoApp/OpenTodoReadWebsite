@@ -23,7 +23,7 @@ steps:
   - title: Get to the end.
     text: After the last one comes a sentence you highlighted in spring, then the page is over. Five more are one press away, and all the other articles are in Explore, by folder, by source or in one list.
     shot: learn-five-over
-    focus: 60
+    focus: 52
     alt: The end of the page, with a sentence highlighted in April, That’s all for today, Five more, Explore the rest and Why these
 ---
 - Point at an article and choose the three dots for Later, Skip, and more or less like this. On a phone, hold it.
