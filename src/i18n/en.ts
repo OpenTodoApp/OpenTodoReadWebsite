@@ -44,6 +44,18 @@ export const en = {
     description: 'OpenTodo Read is one program with its database inside: one Docker command, or a card for your platform, from Umbrel and Unraid to Coolify, Kubernetes and a Debian package.',
     h1: 'One container, on your server.',
     lede: 'Read is a Go server with SQLite and the app inside, like OpenTodo. No other service, no required variable, nothing sent anywhere but the sources and the AI you choose.',
+    hosting: {
+      title: 'Your server, or hosted for you',
+      own: { name: 'Your own server', price: 'Free', start: 'Start with Docker' },
+      hosted: { price: 'From $3 a month', referral: 'Referral link: InstaPods gives the OpenTodo project a share of what you pay.' },
+      // [what, on your own server, on InstaPods]
+      facts: [
+        ['Server', 'A computer, a home server or a rented one', '512 MB of memory and 10 GB of disk. For a very large library, 2 GB of memory for $7'],
+        ['Setup', 'One container and one volume', 'Done for you, with https. The setup code comes by email'],
+        ['Updates', 'You pull the new image', 'From your pod’s page. Your data is copied first'],
+        ['Backups', 'One a day, seven kept, on the same disk', 'One a day, the last one kept'],
+      ],
+    },
     docker: 'With Docker', dockerHtml: 'Open <code>http://localhost:8082</code>: port 8082, so Read can sit beside OpenTodo on 8080. Nothing to build: the image, the packages and the programs come with every release.',
     platform: 'Or on your platform', cards: 'Install, one card per platform',
     // The names of the groups of src/lib/install.ts, by id; the others keep theirs.
