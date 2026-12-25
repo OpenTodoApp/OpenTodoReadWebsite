@@ -96,7 +96,7 @@ mkdir -p /mnt/user/appdata/opentodo-read && chown 65532:65532 /mnt/user/appdata/
     id: 'cloud', title: 'Cloud', have: 'No server', icon: 'cloud',
     platforms: [
       { id: 'instapods', name: INSTAPODS.name, how: 'Hosted for you', blocks: [
-        { p: `<strong>Deploy</strong> on <a href="${INSTAPODS.url}">InstaPods’ page for Read</a>, from $3 a month. Open your pod and enter the setup code it emails you. To update, use your pod’s page: it copies your data first. For an address of your own, add it under <strong>Domains</strong> and press <strong>Use for OpenTodo Read</strong>.` },
+        { p: `<strong>Deploy</strong> on <a href="${INSTAPODS.url}">InstaPods’ page for Read</a>, from $3 a month. Open your pod and enter the setup code it emails you. To update, use your pod’s page: it copies your data first. InstaPods keeps the last daily backup, or the last five on the $7 plan. For an address of your own, add it under <strong>Domains</strong> and press <strong>Use for OpenTodo Read</strong>.` },
         { p: 'The link is a referral: InstaPods gives the OpenTodo project a share of what you pay.' },
       ] },
       { id: 'render', name: 'Render', how: 'Blueprint', blocks: [
