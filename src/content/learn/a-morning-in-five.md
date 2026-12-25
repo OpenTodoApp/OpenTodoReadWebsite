@@ -8,7 +8,7 @@ steps:
   - title: Open Read. The page is short.
     text: One article is large, four are small. Read chose them from everything that came in, at most two from the same source while there are others. Nothing counts what you have not read.
     shot: learn-five-list
-    focus: 60
+    focus: 52
     alt: Today, with a large article about a heat pump beside its picture and four smaller ones below
   - title: Read the first one.
     text: The article takes the whole window and the rest steps aside. You kept something close to it in April, and a line under the title takes you back to it.

@@ -8,7 +8,7 @@ steps:
   - title: Open Memory.
     text: It opens on a few lines you highlighted, other ones every day, and on your categories as shelves. Sometimes what you want is already there.
     shot: learn-find-front
-    focus: 60
+    focus: 52
     alt: The memory, with a search field, three highlighted sentences and the shelves Home, Ideas and Work
   - title: Type what it was about.
     text: Read searches the whole text of every article you kept, your highlights and your notes, by words and by meaning.
