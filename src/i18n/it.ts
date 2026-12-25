@@ -51,7 +51,7 @@ export const it: Words = {
         ['Server', 'Un computer, un server di casa o uno a noleggio', '512 MB di memoria e 10 GB di disco. Per una raccolta molto grande, 2 GB di memoria a 7 $'],
         ['Installazione', 'Un container e un volume', 'Già fatta, con https. Il codice di installazione arriva per email'],
         ['Aggiornamenti', 'Scarichi la nuova immagine', 'Dalla pagina del tuo pod. Prima i dati vengono copiati'],
-        ['Backup', 'Uno al giorno, sette conservati, sullo stesso disco', 'Uno al giorno, conservato l’ultimo'],
+        ['Backup', 'Uno al giorno, sette conservati, sullo stesso disco', 'Uno al giorno. Resta l’ultimo, o gli ultimi cinque con il piano da 7 $'],
       ],
     },
     docker: 'Con Docker', dockerHtml: 'Apri <code>http://localhost:8082</code>: la porta 8082, così Read può stare accanto a OpenTodo sulla 8080. Non c’è niente da compilare: l’immagine, i pacchetti e i programmi escono con ogni versione.',

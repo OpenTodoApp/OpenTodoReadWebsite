@@ -53,7 +53,7 @@ export const en = {
         ['Server', 'A computer, a home server or a rented one', '512 MB of memory and 10 GB of disk. For a very large library, 2 GB of memory for $7'],
         ['Setup', 'One container and one volume', 'Done for you, with https. The setup code comes by email'],
         ['Updates', 'You pull the new image', 'From your pod’s page. Your data is copied first'],
-        ['Backups', 'One a day, seven kept, on the same disk', 'One a day, the last one kept'],
+        ['Backups', 'One a day, seven kept, on the same disk', 'One a day. The last one is kept, or the last five on the $7 plan'],
       ],
     },
     docker: 'With Docker', dockerHtml: 'Open <code>http://localhost:8082</code>: port 8082, so Read can sit beside OpenTodo on 8080. Nothing to build: the image, the packages and the programs come with every release.',
