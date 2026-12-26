@@ -233,7 +233,9 @@ export const LONG = {
     [6, 'A shepherd who reads the weather', 74],
     [30, 'Two sisters and one bookshop', 58],
     [54, 'News from the table', 9],
+    [70, 'Soup, in five questions', 12],
     [78, 'What a bridge builder is afraid of', 66],
+    [102, 'A letter from a listener', 4],
     [126, 'The last lighthouse keeper', 81],
   ],
 };
@@ -387,3 +389,28 @@ function silence(seconds) {
   wav.writeUInt32LE(size, 40);
   return wav;
 }
+
+/** What a Kindle keeps in "My Clippings.txt": real lines of books anyone may copy, with invented days. */
+const CLIPPINGS = [
+  [58, 'Walden', 'Henry David Thoreau', 41, 'Our life is frittered away by detail.', 'Read this again before saying yes to anything.'],
+  [57, 'Walden', 'Henry David Thoreau', 44, 'Time is but the stream I go a-fishing in.'],
+  [41, 'Moby-Dick', 'Herman Melville', 62, 'It is not down in any map; true places never are.'],
+  [38, 'Moby-Dick', 'Herman Melville', 188, 'I know not all that may be coming, but be it what it will, I’ll go to it laughing.'],
+  [24, 'Middlemarch', 'George Eliot', 73, 'It is a narrow mind which cannot look at a subject from various points of view.'],
+  [9, 'Frankenstein', 'Mary Shelley', 201, 'Nothing is so painful to the human mind as a great and sudden change.'],
+];
+export function clippingsFile() {
+  const day = (days) => new Date(Date.now() - days * 86400e3).toLocaleString('en-US', { timeZone: 'UTC', weekday: 'long', month: 'long', day: 'numeric', year: 'numeric', hour: 'numeric', minute: '2-digit', second: '2-digit' }).replace(' at ', ' ');
+  const entry = (title, author, what, days, text) => `${title} (${author})\r\n- Your ${what} | Added on ${day(days)}\r\n\r\n${text}\r\n==========\r\n`;
+  const place = (page) => `on page ${page} | Location ${page * 15}`;
+  return Buffer.from('\ufeff' + CLIPPINGS.map(([days, title, author, page, text, note]) => entry(title, author, `Highlight ${place(page)}-${page * 15 + 1}`, days, text) + (note ? entry(title, author, `Note ${place(page)}`, days, note) : '')).join(''));
+}
+
+/** The manual of an invented heat pump, printed as a PDF by the browser. */
+const curve = `<svg viewBox="0 0 520 230" width="100%" font-family="Arial"><g fill="none" stroke="#c9d1d6">${[40, 80, 120, 160].map((y) => `<path d="M50 ${y}H500"/>`).join('')}</g><path d="M50 20V190H500" fill="none" stroke="#33434c" stroke-width="1.5"/><path d="M50 60C180 80 330 120 500 170" fill="none" stroke="#c2553a" stroke-width="4"/><path d="M50 100C180 112 330 138 500 176" fill="none" stroke="#0b7a57" stroke-width="4"/><g font-size="12" fill="#33434c"><text x="42" y="64" text-anchor="end">55</text><text x="42" y="124" text-anchor="end">40</text><text x="42" y="184" text-anchor="end">25</text><text x="50" y="208">-10 °C</text><text x="265" y="208">5 °C</text><text x="470" y="208">20 °C</text><text x="170" y="62" fill="#c2553a">Radiators</text><text x="150" y="136" fill="#0b7a57">Floor heating</text></g></svg>`;
+export const MANUAL = `<!doctype html><html lang="en"><head><title>Tern 8 heat pump: owner’s manual</title><style>@page{size:A4;margin:24mm 22mm}body{font:11pt/1.55 Arial,sans-serif;color:#1d2a30}h1{font-size:30pt;line-height:1.15;margin:60mm 0 6mm}h2{font-size:17pt;margin:0 0 4mm;break-before:page}p{margin:0 0 4mm}figure{margin:6mm 0}figcaption{font-size:9pt;color:#5b6b73}</style></head><body>
+<h1>Tern 8 heat pump: owner’s manual</h1><p>For the person who lives with it, not for the installer.</p>
+<h2>1. The first week</h2><p>The house will feel different before it feels warm. A heat pump gives a little heat all day, so the radiators are lukewarm and that is right.</p><p>Do not switch it off at night. Warming a cold house again in the morning costs more than keeping it warm.</p><p>In the first week, leave every setting as the installer left it, and write down the temperature of each room at eight in the evening.</p>
+<h2>2. The heating curve</h2><p>The curve tells the pump how warm the water should be for the weather outside. The colder the day, the warmer the water.</p><figure>${curve}<figcaption>Figure 2. Temperature of the water, for radiators and for floor heating.</figcaption></figure><p>If the rooms are too warm on mild days, lower the curve by one step and wait two days before you change it again.</p>
+<h2>3. What needs care</h2><p>Clean the filter twice a year, in October and in March. It is behind the lower panel, and no tool is needed.</p><p>Keep half a metre free in front of the outdoor unit. Leaves and snow make it work harder.</p><p>In winter the unit stops for a few minutes and steams. It is melting its own ice, and it is not a fault.</p>
+<h2>4. When to call</h2><p>Call the installer when the display shows a red code for more than an hour, or when the pressure falls below one bar twice in a month.</p></body></html>`;

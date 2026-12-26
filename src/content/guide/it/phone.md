@@ -11,6 +11,15 @@ L'app Read per Android e iPhone apre il tuo server, con ciò che solo un'app pu�
 - **Prova la demo** apre la demo pubblica, con fonti di esempio e senza account.
 - Per usare un altro server, scegli **Cambia server** quando il server non risponde, o su Android tieni premuta l'icona dell'app.
 
+## Un server che chiede un certificato
+
+C'è chi mette davanti al server un proxy che lascia entrare solo i dispositivi con un certificato (mutual TLS). Quando il tuo lo chiede, l'app lo dice e mostra **Scegli certificato**.
+
+- **Su Android** installa prima il certificato nelle impostazioni del telefono: cerca lì "certificato", e scegli quello per VPN e app. Poi sceglilo nell'elenco che mostra Android. Read ne tiene solo il nome.
+- **Su iPhone** scegli il file `.p12`, in File o iCloud Drive, e scrivi la sua password. Un'app non può usare i certificati installati nelle Impostazioni dell'iPhone, quindi a Read serve il file una volta: tiene la chiave nel portachiavi del telefono, e non il file né la password.
+- Quando il certificato scade, l'app dice che il server non l'ha accettato, e lì scegli quello nuovo.
+- **Cambia server** lo dimentica.
+
 ## Condividere con Read
 
 - In qualsiasi app scegli **Condividi**, poi **Read**. Il [foglio di condivisione](/it/docs/guide/sources/) propone di seguire il sito, di chiedere cosa sai già della pagina, o di cercare.
@@ -24,6 +33,11 @@ L'app Read per Android e iPhone apre il tuo server, con ciò che solo un'app pu�
 
 - L'app non riceve notifiche. Per sapere quando un [osservatore](/it/docs/guide/watchers/) trova qualcosa, apri Read nel browser del telefono e permettile lì.
 
+## Zoom
+
+- Nell'app, e con Read nella schermata Home, due dita non ingrandiscono la pagina. Se lo vuoi, attiva **Zoom con due dita** in **Impostazioni › Aspetto**, su quel telefono. In un browser è attivo finché non lo spegni.
+- Per leggere con un testo più grande, scegli **Aa** in un articolo.
+
 ## Cosa tiene l'app
 
-Solo l'indirizzo del server e i cinque del widget, sul telefono. Niente va a nessuno se non al tuo server.
+Solo l'indirizzo del server, i cinque del widget e il certificato che hai scelto, sul telefono. Niente va a nessuno se non al tuo server.

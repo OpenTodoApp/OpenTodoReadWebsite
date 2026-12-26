@@ -361,6 +361,7 @@
           "content": {
             "application/json": {
               "schema": {
+                "additionalProperties": false,
                 "properties": {
                   "baseUrl": {
                     "type": "string"
@@ -382,6 +383,9 @@
                   },
                   "provider": {
                     "type": "string"
+                  },
+                  "wait": {
+                    "type": "integer"
                   }
                 },
                 "type": "object"
@@ -457,7 +461,7 @@
                 }
               }
             },
-            "description": "Bad Request: `ai_config`"
+            "description": "Bad Request: `ai_config`, `ai_wait`"
           },
           "401": {
             "content": {
@@ -491,6 +495,134 @@
         ]
       }
     },
+    "/api/v1/ai/wait": {
+      "get": {
+        "description": "Signed in, with a session or a token.",
+        "operationId": "getAiWait",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "choices": {
+                      "items": {
+                        "type": "integer"
+                      },
+                      "type": "array"
+                    },
+                    "minutes": {
+                      "type": "integer"
+                    }
+                  },
+                  "required": [
+                    "choices",
+                    "minutes"
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Unauthorized: `signed_out`"
+          }
+        },
+        "summary": "How many minutes Read waits for an answer of the AI, and the choices.",
+        "tags": [
+          "AI"
+        ]
+      },
+      "put": {
+        "description": "Signed in, with a session or a token. Closed on the public demo.",
+        "operationId": "putAiWait",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "additionalProperties": false,
+                "properties": {
+                  "minutes": {
+                    "type": "integer"
+                  }
+                },
+                "type": "object"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "choices": {
+                      "items": {
+                        "type": "integer"
+                      },
+                      "type": "array"
+                    },
+                    "minutes": {
+                      "type": "integer"
+                    }
+                  },
+                  "required": [
+                    "choices",
+                    "minutes"
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Bad Request: `ai_wait`"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Unauthorized: `signed_out`"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Forbidden: `demo`"
+          }
+        },
+        "summary": "Changes how long Read waits for the AI, for everything it asks it: longer for a slow model at home.",
+        "tags": [
+          "AI"
+        ]
+      }
+    },
     "/api/v1/appearance": {
       "get": {
         "description": "Signed in, with a session or a token.",
@@ -512,6 +644,9 @@
                     },
                     "mode": {
                       "type": "string"
+                    },
+                    "sidebarFolders": {
+                      "type": "boolean"
                     },
                     "themes": {
                       "items": {
@@ -545,6 +680,7 @@
                     "dark",
                     "light",
                     "mode",
+                    "sidebarFolders",
                     "themes"
                   ],
                   "type": "object"
@@ -564,7 +700,7 @@
             "description": "Unauthorized: `signed_out`"
           }
         },
-        "summary": "The mode, the theme used for light and the one for dark, the person's own accent (`#rrggbb`, empty for the theme's), and every theme: those that come with OpenTodo (`builtin:…`) and the person's own (`user:…`, with their document).",
+        "summary": "The mode, the theme used for light and the one for dark, the person's own accent (`#rrggbb`, empty for the theme's), whether the sidebar lists the folders and sources with their unread counts (`sidebarFolders`), and every theme: those that come with OpenTodo (`builtin:…`) and the person's own (`user:…`, with their document).",
         "tags": [
           "Appearance"
         ]
@@ -585,6 +721,9 @@
                   },
                   "mode": {
                     "type": "string"
+                  },
+                  "sidebarFolders": {
+                    "type": "boolean"
                   }
                 },
                 "type": "object"
@@ -611,6 +750,9 @@
                     "mode": {
                       "type": "string"
                     },
+                    "sidebarFolders": {
+                      "type": "boolean"
+                    },
                     "themes": {
                       "items": {
                         "properties": {
@@ -643,6 +785,7 @@
                     "dark",
                     "light",
                     "mode",
+                    "sidebarFolders",
                     "themes"
                   ],
                   "type": "object"
@@ -659,7 +802,7 @@
                 }
               }
             },
-            "description": "Bad Request: `accent`, `theme`"
+            "description": "Bad Request: `accent`, `theme`, `unclear`"
           },
           "401": {
             "content": {
@@ -672,7 +815,7 @@
             "description": "Unauthorized: `signed_out`"
           }
         },
-        "summary": "Changes the mode (system, light, dark) the theme of a side or the accent (`#rrggbb`, or empty for the theme's own); what is left out stays.",
+        "summary": "Changes the mode (system, light, dark) the theme of a side or the accent (`#rrggbb`, or empty for the theme's own), or whether the sidebar lists the folders and sources with their unread counts (`sidebarFolders`); what is left out stays.",
         "tags": [
           "Appearance"
         ]
@@ -758,6 +901,9 @@
                     },
                     "mode": {
                       "type": "string"
+                    },
+                    "sidebarFolders": {
+                      "type": "boolean"
                     },
                     "themes": {
                       "items": {
@@ -847,6 +993,7 @@
                     "id",
                     "light",
                     "mode",
+                    "sidebarFolders",
                     "themes"
                   ],
                   "type": "object"
@@ -923,6 +1070,9 @@
                     },
                     "mode": {
                       "type": "string"
+                    },
+                    "sidebarFolders": {
+                      "type": "boolean"
                     },
                     "themes": {
                       "items": {
@@ -1011,6 +1161,7 @@
                     "dark",
                     "light",
                     "mode",
+                    "sidebarFolders",
                     "themes"
                   ],
                   "type": "object"
@@ -1119,6 +1270,24 @@
             },
             "description": "OK"
           },
+          "202": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "waiting": {
+                      "type": "boolean"
+                    }
+                  },
+                  "required": [
+                    "waiting"
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Accepted"
+          },
           "400": {
             "content": {
               "application/json": {
@@ -1158,6 +1327,16 @@
               }
             },
             "description": "Unprocessable Entity: `nothing_found`"
+          },
+          "504": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Gateway Timeout: `ai_slow`"
           }
         },
         "summary": "An answer to a question from the articles the person follows, citing them.",
@@ -2088,6 +2267,149 @@
         "summary": "Changes how often the person's sources are fetched by default.",
         "tags": [
           "Sources"
+        ]
+      }
+    },
+    "/api/v1/files": {
+      "post": {
+        "description": "Signed in, with a session or a token. Closed on the public demo.",
+        "operationId": "postFiles",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "name",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "item": {
+                      "properties": {
+                        "author": {
+                          "type": "string"
+                        },
+                        "content": {
+                          "type": "string"
+                        },
+                        "file": {
+                          "type": "string"
+                        },
+                        "id": {
+                          "type": "integer"
+                        },
+                        "labels": {
+                          "items": {},
+                          "type": "array"
+                        },
+                        "later": {
+                          "type": "string"
+                        },
+                        "minutes": {
+                          "type": "integer"
+                        },
+                        "picture": {
+                          "type": "string"
+                        },
+                        "published": {
+                          "format": "date-time",
+                          "type": "string"
+                        },
+                        "read": {
+                          "type": "boolean"
+                        },
+                        "source": {
+                          "type": "string"
+                        },
+                        "sourceId": {
+                          "type": "string"
+                        },
+                        "summary": {
+                          "type": "string"
+                        },
+                        "title": {
+                          "type": "string"
+                        },
+                        "url": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "content",
+                        "file",
+                        "id",
+                        "labels",
+                        "later",
+                        "minutes",
+                        "published",
+                        "read",
+                        "source",
+                        "sourceId",
+                        "summary",
+                        "title",
+                        "url"
+                      ],
+                      "type": "object"
+                    }
+                  },
+                  "required": [
+                    "item"
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Bad Request: `document_kind`"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Unauthorized: `signed_out`"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Forbidden: `demo`"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Unprocessable Entity: `document_broken`"
+          }
+        },
+        "summary": "Puts a file (the body, as it is, up to 50 MB; its name in ?name=) in Later as an article: EPUB, PDF, Markdown, text or HTML. The original stays beside it. The same file again is the same article. document_locked says that it has a password or the lock of its shop.",
+        "tags": [
+          "Articles"
         ]
       }
     },
@@ -3084,6 +3406,9 @@
                           "enclosureUrl": {
                             "type": "string"
                           },
+                          "file": {
+                            "type": "string"
+                          },
                           "id": {
                             "type": "integer"
                           },
@@ -3144,6 +3469,9 @@
                             "type": "boolean"
                           },
                           "url": {
+                            "type": "string"
+                          },
+                          "video": {
                             "type": "string"
                           }
                         },
@@ -3558,6 +3886,9 @@
                         },
                         "url": {
                           "type": "string"
+                        },
+                        "video": {
+                          "type": "string"
                         }
                       },
                       "required": [
@@ -3895,6 +4226,59 @@
         ]
       }
     },
+    "/api/v1/items/{id}/file": {
+      "get": {
+        "description": "Signed in, with a session or a token.",
+        "operationId": "getItemsIdFile",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/epub+zip": {
+                "schema": {
+                  "format": "binary",
+                  "type": "string"
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Unauthorized: `signed_out`"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Not Found: `not_found`"
+          }
+        },
+        "summary": "The original of an article that came from a file (its file says the type).",
+        "tags": [
+          "Articles"
+        ]
+      }
+    },
     "/api/v1/items/{id}/known": {
       "get": {
         "description": "Signed in, with a session or a token.",
@@ -4075,6 +4459,16 @@
         "responses": {
           "204": {
             "description": "No Content"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Bad Request: `label`"
           },
           "401": {
             "content": {
@@ -4869,10 +5263,15 @@
           "content": {
             "application/json": {
               "schema": {
-                "additionalProperties": false,
                 "properties": {
                   "lang": {
                     "type": "string"
+                  },
+                  "language": {
+                    "type": "string"
+                  },
+                  "refresh": {
+                    "type": "boolean"
                   }
                 },
                 "type": "object"
@@ -4900,6 +5299,16 @@
             },
             "description": "OK"
           },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Bad Request: `language`"
+          },
           "401": {
             "content": {
               "application/json": {
@@ -4909,9 +5318,19 @@
               }
             },
             "description": "Unauthorized: `signed_out`"
+          },
+          "502": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Bad Gateway: `ai_failed`"
           }
         },
-        "summary": "A short summary of an article in light Markdown, kept until the instructions for summaries change.",
+        "summary": "A short summary of an article in light Markdown, kept for each language until the instructions for summaries change. `language` (en, it, uk or original) wins over one named in them; `refresh` writes it again.",
         "tags": [
           "AI"
         ]
@@ -5117,6 +5536,106 @@
         "summary": "Has the owner's speech-to-text model write what is said in an episode, in the background, one at a time. The sound goes to that service.",
         "tags": [
           "Articles"
+        ]
+      }
+    },
+    "/api/v1/items/{id}/translation": {
+      "post": {
+        "description": "Signed in, with a session or a token.",
+        "operationId": "postItemsIdTranslation",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "additionalProperties": false,
+                "properties": {
+                  "lang": {
+                    "type": "string"
+                  }
+                },
+                "type": "object"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "translation": {
+                      "properties": {
+                        "by": {
+                          "type": "string"
+                        },
+                        "content": {
+                          "type": "string"
+                        },
+                        "title": {
+                          "type": "string"
+                        },
+                        "total": {
+                          "type": "integer"
+                        },
+                        "translated": {
+                          "type": "integer"
+                        }
+                      },
+                      "required": [
+                        "by",
+                        "content",
+                        "title",
+                        "total",
+                        "translated"
+                      ],
+                      "type": "object"
+                    }
+                  },
+                  "required": [
+                    "translation"
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Unauthorized: `signed_out`"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Unprocessable Entity: `too_long`"
+          }
+        },
+        "summary": "Translates an article into lang (en or it) with the AI the person set up, some paragraphs at a time: translated of total says how far it is, and the same request again goes on until they are equal. What is translated is kept, so nothing is asked of the AI twice. content is the article with its images and links, up to 60,000 characters of text.",
+        "tags": [
+          "AI"
         ]
       }
     },
@@ -6234,9 +6753,20 @@
           "content": {
             "application/json": {
               "schema": {
-                "additionalProperties": false,
                 "properties": {
+                  "again": {
+                    "type": "string"
+                  },
+                  "hide": {
+                    "items": {
+                      "type": "integer"
+                    },
+                    "type": "array"
+                  },
                   "note": {
+                    "type": "string"
+                  },
+                  "question": {
                     "type": "string"
                   }
                 },
@@ -6250,6 +6780,16 @@
           "204": {
             "description": "No Content"
           },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Bad Request: `memory`"
+          },
           "401": {
             "content": {
               "application/json": {
@@ -6261,7 +6801,7 @@
             "description": "Unauthorized: `signed_out`"
           }
         },
-        "summary": "Changes a highlight's note.",
+        "summary": "Changes a highlight: its note, what to ask before it is shown again (question, or hide, the words of the quote to cover by their place), and how soon it comes back (again: soon, later or never). What is left out stays.",
         "tags": [
           "Memory"
         ]
@@ -6816,6 +7356,9 @@
                           },
                           "noteCount": {
                             "type": "integer"
+                          },
+                          "onlyHighlights": {
+                            "type": "boolean"
                           },
                           "published": {
                             "format": "date-time",
@@ -7564,6 +8107,13 @@
             "schema": {
               "type": "string"
             }
+          },
+          {
+            "in": "query",
+            "name": "since",
+            "schema": {
+              "type": "integer"
+            }
           }
         ],
         "responses": {
@@ -7586,7 +8136,7 @@
                 }
               }
             },
-            "description": "Bad Request: `format`"
+            "description": "Bad Request: `format`, `unclear`"
           },
           "401": {
             "content": {
@@ -7599,7 +8149,7 @@
             "description": "Unauthorized: `signed_out`"
           }
         },
-        "summary": "Everything the person kept, with text, highlights and notes: format json (one file) or markdown (a zip of .md files by category).",
+        "summary": "Everything the person kept, with text, highlights and notes: format json (one file) or markdown (a zip of .md files by category). `cursor`, in the file or in the zip's `changes.json`, sent as `since` the next time gives only what changed, and in `gone` the ids no longer kept. The routes are always all there.",
         "tags": [
           "Memory"
         ]
@@ -7610,6 +8160,13 @@
         "description": "Signed in, with a session or a token.",
         "operationId": "getMemoryGivenBack",
         "parameters": [
+          {
+            "in": "query",
+            "name": "category",
+            "schema": {
+              "type": "string"
+            }
+          },
           {
             "in": "query",
             "name": "limit",
@@ -7634,13 +8191,29 @@
                             "format": "date-time",
                             "type": "string"
                           },
+                          "hide": {
+                            "items": {
+                              "type": "integer"
+                            },
+                            "type": "array"
+                          },
                           "id": {
                             "type": "integer"
                           },
                           "keptId": {
                             "type": "integer"
                           },
+                          "note": {
+                            "type": "string"
+                          },
+                          "question": {
+                            "type": "string"
+                          },
                           "quote": {
+                            "type": "string"
+                          },
+                          "restingUntil": {
+                            "format": "date-time",
                             "type": "string"
                           },
                           "title": {
@@ -7690,7 +8263,7 @@
             "description": "Unauthorized: `signed_out`"
           }
         },
-        "summary": "A few of the person's highlights to go back to, others every day.",
+        "summary": "A few of the person's highlights to go back to, others every day, without those that rest; category narrows them to a place in the memory.",
         "tags": [
           "Memory"
         ]
@@ -7747,11 +8320,20 @@
                     "added": {
                       "type": "integer"
                     },
+                    "books": {
+                      "type": "integer"
+                    },
+                    "booksAdded": {
+                      "type": "integer"
+                    },
                     "found": {
                       "type": "integer"
                     },
                     "from": {
                       "type": "string"
+                    },
+                    "highlightsAdded": {
+                      "type": "integer"
                     },
                     "skipped": {
                       "type": "integer"
@@ -7765,8 +8347,11 @@
                   },
                   "required": [
                     "added",
+                    "books",
+                    "booksAdded",
                     "found",
                     "from",
+                    "highlightsAdded",
                     "skipped",
                     "waiting",
                     "withText"
@@ -7808,7 +8393,7 @@
             "description": "Forbidden: `demo`"
           }
         },
-        "summary": "Brings in the links saved in Pocket or Omnivore: the body is the file either gave (.zip, up to 500 MB, or a .csv from Pocket's), as application/octet-stream. Titles, tags, days, highlights and the texts in the file are kept; the other texts are read from their pages in the background. What is in the memory already is not kept twice.",
+        "summary": "Brings in the links saved in Pocket or Omnivore, and what was highlighted on a Kindle or in Readwise: the body is the file (.zip, up to 500 MB, a .csv, or My Clippings.txt), as application/octet-stream. Highlights of something without an address, such as a book, become one kept thing (onlyHighlights). Titles, tags, days, highlights and the texts in the file are kept; the other texts are read from their pages in the background. What is in the memory already is not kept twice.",
         "tags": [
           "Memory"
         ]
@@ -7827,11 +8412,20 @@
                     "added": {
                       "type": "integer"
                     },
+                    "books": {
+                      "type": "integer"
+                    },
+                    "booksAdded": {
+                      "type": "integer"
+                    },
                     "found": {
                       "type": "integer"
                     },
                     "from": {
                       "type": "string"
+                    },
+                    "highlightsAdded": {
+                      "type": "integer"
                     },
                     "skipped": {
                       "type": "integer"
@@ -7845,8 +8439,11 @@
                   },
                   "required": [
                     "added",
+                    "books",
+                    "booksAdded",
                     "found",
                     "from",
+                    "highlightsAdded",
                     "skipped",
                     "waiting",
                     "withText"
@@ -8046,10 +8643,17 @@
                               "keptId": {
                                 "type": "integer"
                               },
+                              "never": {
+                                "type": "boolean"
+                              },
                               "note": {
                                 "type": "string"
                               },
                               "quote": {
+                                "type": "string"
+                              },
+                              "restingUntil": {
+                                "format": "date-time",
                                 "type": "string"
                               },
                               "title": {
@@ -8073,6 +8677,9 @@
                         },
                         "noteCount": {
                           "type": "integer"
+                        },
+                        "onlyHighlights": {
+                          "type": "boolean"
                         },
                         "placedBy": {
                           "type": "string"
@@ -8106,10 +8713,30 @@
                         "url"
                       ],
                       "type": "object"
+                    },
+                    "page": {
+                      "properties": {
+                        "since": {
+                          "format": "date-time",
+                          "type": "string"
+                        },
+                        "url": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "since",
+                        "url"
+                      ],
+                      "type": [
+                        "null",
+                        "object"
+                      ]
                     }
                   },
                   "required": [
-                    "kept"
+                    "kept",
+                    "page"
                   ],
                   "type": "object"
                 }
@@ -8305,6 +8932,158 @@
           }
         },
         "summary": "Highlights words of a kept text, with an optional note.",
+        "tags": [
+          "Memory"
+        ]
+      }
+    },
+    "/api/v1/memory/{id}/page": {
+      "delete": {
+        "description": "Signed in, with a session or a token. Closed on the public demo.",
+        "operationId": "deleteMemoryIdPage",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "No Content"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Unauthorized: `signed_out`"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Forbidden: `demo`"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Not Found: `not_shared`"
+          }
+        },
+        "summary": "Stops sharing the page of something kept; its address ends at once.",
+        "tags": [
+          "Memory"
+        ]
+      },
+      "put": {
+        "description": "Signed in, with a session or a token. Closed on the public demo.",
+        "operationId": "putMemoryIdPage",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "additionalProperties": false,
+                "properties": {
+                  "renew": {
+                    "type": "boolean"
+                  }
+                },
+                "type": "object"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "page": {
+                      "properties": {
+                        "since": {
+                          "format": "date-time",
+                          "type": "string"
+                        },
+                        "url": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "since",
+                        "url"
+                      ],
+                      "type": "object"
+                    }
+                  },
+                  "required": [
+                    "page"
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Unauthorized: `signed_out`"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Forbidden: `demo`"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Not Found: `not_found`"
+          }
+        },
+        "summary": "Shares a page of something kept, with its title, link, highlights and notes and never its text, at a secret address anyone who has it can read. `renew` gives it another address and ends the old one.",
         "tags": [
           "Memory"
         ]
@@ -9945,6 +10724,106 @@
         "summary": "Imports sources from OPML (up to 2 MB), with their folders.",
         "tags": [
           "Sources"
+        ]
+      }
+    },
+    "/api/v1/passage": {
+      "post": {
+        "description": "Signed in, with a session or a token.",
+        "operationId": "postPassage",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "do": {
+                    "type": "string"
+                  },
+                  "item": {
+                    "type": "integer"
+                  },
+                  "kept": {
+                    "type": "integer"
+                  },
+                  "lang": {
+                    "type": "string"
+                  },
+                  "question": {
+                    "type": "string"
+                  },
+                  "quote": {
+                    "type": "string"
+                  }
+                },
+                "type": "object"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "text": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "text"
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Bad Request: `passage`"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Unauthorized: `signed_out`"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Not Found: `not_found`"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Conflict: `no_ai`"
+          }
+        },
+        "summary": "Asks the AI the person set up about words (quote) of an article (item) or of something kept (kept): do is explain, translate or ask, with a question. The answer is not kept.",
+        "tags": [
+          "AI"
         ]
       }
     },
@@ -12072,6 +12951,144 @@
         "summary": "Changes a rule.",
         "tags": [
           "Rules"
+        ]
+      }
+    },
+    "/api/v1/saved": {
+      "post": {
+        "description": "Signed in, with a session or a token.",
+        "operationId": "postSaved",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "html": {
+                    "type": "string"
+                  },
+                  "title": {
+                    "type": "string"
+                  },
+                  "transcript": {
+                    "type": "string"
+                  },
+                  "url": {
+                    "type": "string"
+                  }
+                },
+                "type": "object"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "item": {
+                      "properties": {
+                        "author": {
+                          "type": "string"
+                        },
+                        "content": {
+                          "type": "string"
+                        },
+                        "id": {
+                          "type": "integer"
+                        },
+                        "labels": {
+                          "items": {},
+                          "type": "array"
+                        },
+                        "later": {
+                          "type": "string"
+                        },
+                        "minutes": {
+                          "type": "integer"
+                        },
+                        "page": {
+                          "type": "string"
+                        },
+                        "picture": {
+                          "type": "string"
+                        },
+                        "published": {
+                          "format": "date-time",
+                          "type": "string"
+                        },
+                        "read": {
+                          "type": "boolean"
+                        },
+                        "source": {
+                          "type": "string"
+                        },
+                        "sourceId": {
+                          "type": "string"
+                        },
+                        "summary": {
+                          "type": "string"
+                        },
+                        "title": {
+                          "type": "string"
+                        },
+                        "url": {
+                          "type": "string"
+                        },
+                        "video": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "id",
+                        "labels",
+                        "later",
+                        "published",
+                        "read",
+                        "source",
+                        "sourceId",
+                        "summary",
+                        "title",
+                        "url"
+                      ],
+                      "type": "object"
+                    }
+                  },
+                  "required": [
+                    "item"
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Bad Request: `page_address`, `transcript`"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Unauthorized: `signed_out`"
+          }
+        },
+        "summary": "Puts any web page (url, with a title for when the page gives none) in Later: an article of the source of saved pages, made with the first one. html is the page as a browser shows it, up to 4 MB: then nothing is asked of its site. The page of an article there already is that article, which gets the text sent when it is longer. transcript is what is said in the video of the page, as WebVTT, SubRip, JSON, HTML or plain text: it goes under the article's text, with its times (page is then said).",
+        "tags": [
+          "Articles"
         ]
       }
     },
@@ -16243,6 +17260,9 @@
                       ],
                       "type": "object"
                     },
+                    "note": {
+                      "type": "string"
+                    },
                     "pickedAt": {
                       "format": "date-time",
                       "type": "string"
@@ -16286,6 +17306,9 @@
                           },
                           "minutes": {
                             "type": "integer"
+                          },
+                          "picture": {
+                            "type": "string"
                           },
                           "published": {
                             "format": "date-time",

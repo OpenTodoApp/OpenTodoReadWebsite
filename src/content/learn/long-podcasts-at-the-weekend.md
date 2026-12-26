@@ -6,7 +6,7 @@ summary: A rule can put long episodes off until Saturday as they arrive, and lea
 features: [rules, later, listen]
 steps:
   - title: Put the rule together.
-    text: "In Settings › Rules choose New rule. When an article arrives, with the kind Podcast, and longer than 30 minutes, then Later, at the weekend. Beside it you see what it would have taken this month: four episodes, and not the one of nine minutes."
+    text: "In Settings › Rules choose New rule. When an article arrives, with the kind Podcast, and longer than 30 minutes, then Later, at the weekend. Beside it you see what it would have taken this month: four episodes, and none of the short ones."
     shot: learn-rules-blocks
     focus: 96
     alt: A new rule in blocks, Kind is Podcast and Length more than 30 minutes, with the four episodes it would have taken beside it
