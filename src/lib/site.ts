@@ -6,6 +6,8 @@ export const SITE = {
   demo: 'https://demo-read.open-todo.app',
   repo: 'https://github.com/OpenTodoApp/OpenTodoRead',
   siteRepo: 'https://github.com/OpenTodoApp/OpenTodoReadWebsite',
+  /** The address the app's own feedback page uses (web/src/settings/feedback.ts in the app repository). */
+  email: 'info@open-todo.app',
   coolify: 'https://github.com/OpenTodoApp/OpenTodoRead/blob/main/docs/coolify.md',
   changelog: 'https://github.com/OpenTodoApp/OpenTodoRead/blob/main/CHANGELOG.md',
   security: 'https://github.com/OpenTodoApp/OpenTodoRead/blob/main/SECURITY.md',

@@ -127,6 +127,13 @@ The site SHALL have a Support page and, in the footer of every page, the ecosyst
 - **WHEN** a visitor reads the Support page from top to bottom
 - **THEN** the coffee and GitHub Sponsors buttons appear once
 
+### Requirement: Contact
+The site SHALL have a contact page at `/contact/`, linked in the footer of every page beside the project's email address, which is text and a link in both places. The page SHALL have the issue tracker and how to report a security problem. It SHALL say who makes Read, and that Read publishes no articles of its own: they come from the sources each person follows, on their own server. It SHALL carry no personal details of a maintainer. The address SHALL read without JavaScript, at phone width too.
+
+#### Scenario: A store reviewer
+- **WHEN** a reviewer at 360 px, without JavaScript, opens the guide from the app and chooses "Contact" in the footer
+- **THEN** they read info@open-todo.app, and where the articles in the app come from
+
 ### Requirement: Honest about the app
 Every statement about what Read does SHALL match the app's main branch (its README, docs and code). Work not built yet SHALL say "Planned" or "Coming soon". Screenshots SHALL be taken from the running app with sample feeds, in light and dark, and the page SHALL show the one that matches the visitor's colour scheme.
 
@@ -156,7 +163,7 @@ With the analytics on, the site SHALL count, besides page views, only these even
 - **THEN** `app-switch` is counted with that app, and the link opens as it would without the analytics
 
 ### Requirement: In Italian too
-The home page, Features, Run it, Support, Privacy and the guide SHALL also be in Italian under `/it/`, with the app's own Italian words, and with the app in Italian where there is a picture of it; a picture in English SHALL say so in its text for screen readers. Learn, the API reference, Install and the pages for agents are in English: a link to them from an Italian page SHALL carry `hreflang="en"`. Every page SHALL name the other language in the footer, linking the same page, or the home page where the page has one language, and SHALL carry `hreflang` alternates when it has two. No visitor SHALL be sent to a language by their browser's settings. The switch SHALL work at phone width without JavaScript.
+The home page, Features, Run it, Support, Contact, Privacy and the guide SHALL also be in Italian under `/it/`, with the app's own Italian words, and with the app in Italian where there is a picture of it; a picture in English SHALL say so in its text for screen readers. Learn, the API reference, Install and the pages for agents are in English: a link to them from an Italian page SHALL carry `hreflang="en"`. Every page SHALL name the other language in the footer, linking the same page, or the home page where the page has one language, and SHALL carry `hreflang` alternates when it has two. No visitor SHALL be sent to a language by their browser's settings. The switch SHALL work at phone width without JavaScript.
 
 #### Scenario: A visitor who reads Italian
 - **WHEN** a visitor on `/docs/guide/routes/` at 360 px, without JavaScript, chooses "Italiano" in the footer

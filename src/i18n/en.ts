@@ -10,7 +10,7 @@ export const en = {
     tagline: 'A long-term memory for what you follow. On your own server.',
     madeByHtml: 'Made by the people who make <a href="{opentodo}">OpenTodo</a>.',
     groupProject: 'Project', community: 'Community',
-    supportRead: 'Support Read', source: 'Source code', changelog: 'Changelog', plan: 'Plan', security: 'Security',
+    supportRead: 'Support Read', contact: 'Contact', source: 'Source code', changelog: 'Changelog', plan: 'Plan', security: 'Security',
     coffee: 'Buy me a coffee', sponsor: 'Sponsor', sponsorOn: 'Sponsor on GitHub', merch: 'Merch',
     contributors: '© {year} the OpenTodo contributors', appLicence: 'App AGPL-3.0', siteLicence: 'Site MIT', siteSource: 'Site source', privacy: 'Privacy',
     counted: 'Visits counted with self-hosted Umami, no cookies.',
@@ -103,6 +103,20 @@ export const en = {
       merch: '<a href="{merch}" data-merch>Wearing it</a>: tees, mugs and totes from the OpenTodo shop',
     },
     thanks: 'Thank you for being here.',
+  },
+  contact: {
+    title: 'Contact',
+    description: 'How to reach the people who make OpenTodo Read, by email or on GitHub, and where the articles in the app come from.',
+    h1: 'Contact', write: 'Write to us',
+    waysHtml: [
+      'Problems and ideas: <a href="{repo}/issues">GitHub issues</a>.',
+      'A security problem: <a href="{security}">report it privately</a>.',
+    ],
+    // A heading, then its text.
+    sections: [
+      ['Who makes Read', 'OpenTodo Read is the open source reader of the <a href="https://open-todo.app">OpenTodo</a> family of apps. The OpenTodo project makes it, and its <a href="{repo}">source code</a> is public.'],
+      ['Where the articles come from', 'Read publishes no articles of its own. They come from the sources each person chooses to follow, and are fetched by their own server. For a question or a correction about an article, write to the source named on it.'],
+    ] as [string, string][],
   },
   privacy: {
     title: 'Privacy policy',

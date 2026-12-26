@@ -1,0 +1,2 @@
+- [x] The page in both languages and the footer link: `npm run check`, `npm run build`, `npm run check:dist`
+- [x] The address reads at 360 px without JavaScript, from the guide's footer: `npm run test:browser`

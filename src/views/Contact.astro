@@ -1,0 +1,28 @@
+---
+// /contact/: how to reach the project, and where the articles come from. Google Play asks news apps for this page,
+// reachable from the app: the app opens the guide, and the footer links here.
+import Base from '../layouts/Base.astro';
+import Email from '../components/Email.astro';
+import { SITE } from '../lib/site';
+import { fill, site } from '../i18n';
+const { t } = site(Astro.url.pathname);
+const w = t.contact;
+const links = { repo: SITE.repo, security: SITE.security };
+---
+<Base title={w.title} description={w.description}>
+  <section class="page-head">
+    <div class="wrap narrow">
+      <h1>{w.h1}</h1>
+      <p class="lede">{w.write}: <Email /></p>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top: 0">
+    <div class="wrap narrow prose">
+      <ul>
+        {w.waysHtml.map((item) => <li set:html={fill(item, links)} />)}
+      </ul>
+      {w.sections.map(([title, text]) => <Fragment><h2>{title}</h2><p set:html={fill(text, links)} /></Fragment>)}
+    </div>
+  </section>
+</Base>
