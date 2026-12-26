@@ -21,7 +21,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { DatabaseSync } from 'node:sqlite';
 import { chromium } from '@playwright/test';
-import { CUP, KEPT, LONG, PODCAST, ROUTE, SCHOOL, SOURCES, answer, pocketFile, site } from './sample.mjs';
+import { CUP, KEPT, LONG, MANUAL, PODCAST, ROUTE, SCHOOL, SOURCES, answer, clippingsFile, pocketFile, site } from './sample.mjs';
 import { STARS } from './stars.mjs';
 
 const bin = process.env.OTR_BIN;
@@ -33,8 +33,8 @@ const only = process.argv.slice(2);
 const lang = process.env.SHOT_LANG ?? 'en';
 /** What the pictures of the pages look for in the app, in each language. */
 const WORDS = {
-  en: { later: /^Later/, ask: 'Ask or search', search: 'Search what you follow', listen: 'Listen', memory: 'Memory', explore: 'Explore', all: /^All the memory/, find: 'Search texts, highlights and notes', know: /^What do I know about/, yours: 'Your words', add: /^Add a source/, address: 'https://go.dev/blog', look: 'Look' },
-  it: { later: /^Più tardi/, ask: 'Chiedi o cerca', search: 'Cerca in quello che segui', listen: 'Ascolta', memory: 'Memoria', explore: 'Esplora', all: /^Tutta la memoria/, find: 'Cerca nel testo, nelle sottolineature e nelle note', know: /^Cosa so di/, yours: 'Le tue parole', add: /^Aggiungi una fonte/, address: 'https://go.dev/blog', look: 'Guarda' },
+  en: { later: /^Later/, ask: 'Ask or search', search: 'Search what you follow', listen: 'Listen', memory: 'Memory', explore: 'Explore', all: /^All the memory/, find: 'Search texts, highlights and notes', know: /^What do I know about/, yours: 'Your words', add: /^Add a source/, address: 'https://go.dev/blog', look: 'Look', save: 'Save for later', filters: 'Filters', short: 'Under 15 min', podcasts: 'Podcasts', again: 'Go back over a few', soon: 'Soon', while: 'In a while', askMe: 'Ask me this', ok: 'Save', share: 'Share' },
+  it: { later: /^Più tardi/, ask: 'Chiedi o cerca', search: 'Cerca in quello che segui', listen: 'Ascolta', memory: 'Memoria', explore: 'Esplora', all: /^Tutta la memoria/, find: 'Cerca nel testo, nelle sottolineature e nelle note', know: /^Cosa so di/, yours: 'Le tue parole', add: /^Aggiungi una fonte/, address: 'https://go.dev/blog', look: 'Guarda', save: 'Salva per dopo', filters: 'Filtri', short: 'Meno di 15 min', podcasts: 'Podcast', again: 'Ripassane qualcuna', soon: 'Presto', while: 'Tra un po’', askMe: 'Chiedimela', ok: 'Salva', share: 'Condividi' },
 }[lang];
 /** Nine in the morning somewhere, whatever the time here: "Tonight" is there to choose, and the day's articles are of today. */
 const now = new Date().getUTCHours();
@@ -59,7 +59,7 @@ const until = async (what, ask) => {
 
 try {
   // A scene reads and puts off articles, so each starts from an app of its own.
-  const scenes = Object.entries(lang === 'it' ? { phone, wide } : { phone, wide, five, find, watch, route, school, train, rules, listen, pocket, mute, galaxy });
+  const scenes = Object.entries(lang === 'it' ? { phone, wide } : { phone, wide, five, find, watch, route, school, train, rules, listen, pocket, mute, galaxy, kindle, manual, short, share });
   const wanted = scenes.filter(([name]) => !only.length || only.includes(name));
   if (process.env.SERVE) await run('light');
   else for (const scheme of process.env.SCHEME ? [process.env.SCHEME] : ['light', 'dark']) for (const [name, scene] of wanted) await run(scheme, name, scene);
@@ -235,6 +235,33 @@ async function phone(open, call) {
   await take('phone-article');
   await button(WORDS.later).last().click();
   await take('phone-later');
+  await go(WORDS.later);
+  await button(WORDS.save).click();
+  await page.locator('input[type=file]').setInputFiles(await manualFile());
+  await page.getByText('Tern 8 heat pump').first().click();
+  await page.getByText('Do not switch it off at night').last().waitFor();
+  await take('phone-document');
+  await go(WORDS.ask);
+  await button(WORDS.filters).click();
+  await page.getByRole('button', { name: WORDS.short, exact: true }).click();
+  await page.getByRole('button', { name: WORDS.podcasts, exact: true }).last().click();
+  await take('phone-filters');
+  await go(WORDS.memory);
+  await button(WORDS.again).first().click();
+  await page.getByText(WORDS.soon, { exact: true }).waitFor();
+  while (!(await page.getByText('On a cold day').last().isVisible())) await button(WORDS.while).click();
+  await button(WORDS.askMe).click();
+  await button('boiler').click();
+  await button('45').click();
+  await page.getByRole('button', { name: WORDS.ok, exact: true }).click();
+  await take('phone-again');
+  await go(WORDS.memory);
+  await button(WORDS.all).click();
+  await button(/The case for writing/).first().click();
+  await page.locator('mark').first().waitFor();
+  await button(WORDS.share).first().click();
+  await page.getByRole('switch').click({ force: true });
+  await take('phone-share');
 }
 
 /** A morning in five articles. */
@@ -471,4 +498,110 @@ async function galaxy(open, call) {
   await button(/^Which berth to choose/).first().click();
   await page.waitForTimeout(1500);
   await take('article');
+}
+
+/** What was underlined on a Kindle, brought in and gone back over. */
+async function kindle(open) {
+  const { page, take, button } = await open();
+  await button('Memory').first().click();
+  await button('Keep a web page').click();
+  await page.locator('input[type=file]').setInputFiles({ name: 'My Clippings.txt', mimeType: 'text/plain', buffer: clippingsFile() });
+  await page.getByText(/new highlights/).waitFor();
+  await take('file');
+  await button('Bring them in').click();
+  await page.waitForTimeout(1500);
+  await take('memory');
+  await button('Go back over a few').first().click();
+  await page.getByText('Soon', { exact: true }).waitFor();
+  while (!(await page.getByText('Time is but the stream').isVisible())) await button('In a while').click();
+  await page.waitForTimeout(500);
+  await take('sit');
+  await button('Ask me this').click();
+  await button('stream').click();
+  await button('Save').click();
+  await page.waitForTimeout(500);
+  await take('hidden');
+}
+
+/** The invented manual, as a PDF. */
+async function manualFile() {
+  const page = await browser.newPage();
+  await page.setContent(MANUAL);
+  const buffer = await page.pdf({ preferCSSPageSize: true, printBackground: true });
+  await page.close();
+  return { name: 'tern-8-manual.pdf', mimeType: 'application/pdf', buffer };
+}
+
+/** A manual in PDF, read as an article. */
+async function manual(open) {
+  const file = await manualFile();
+  const { page, take, button } = await open();
+  await button('Later').first().click();
+  await button('Save for later').click();
+  await take('add');
+  await page.locator('input[type=file]').setInputFiles(file);
+  await page.getByText('Tern 8 heat pump').first().click();
+  await page.getByText('Clean the filter twice a year').waitFor();
+  await take('text');
+  await page.getByText('Pages', { exact: true }).click();
+  await page.waitForTimeout(2500);
+  await page.mouse.move(800, 500);
+  await page.mouse.wheel(0, 1900);
+  await page.waitForTimeout(1500);
+  await take('figure');
+  await page.getByText('Text', { exact: true }).click();
+  const filter = page.getByText('Clean the filter twice a year');
+  await filter.evaluate((p) => {
+    p.scrollIntoView({ block: 'center' });
+    const text = p.firstChild, range = document.createRange();
+    range.setStart(text, 0);
+    range.setEnd(text, text.data.indexOf('.') + 1);
+    getSelection().removeAllRanges();
+    getSelection().addRange(range);
+  });
+  await button('Highlight').first().click();
+  await page.waitForTimeout(1200);
+  await take('highlight');
+}
+
+/** A short ride: only the episodes that fit in it, kept as a view. */
+async function short(open, call) {
+  await call('POST', '/sources', { url: `${site(LONG.slug)}/feed.xml`, folder: 'Podcasts' });
+  await call('POST', '/sources', { url: `${site(PODCAST.slug)}/feed.xml`, folder: 'Podcasts' });
+  const { page, take, button } = await open();
+  await button('Explore').first().click();
+  await button('Everything').first().click();
+  await button('Filters').click();
+  await take('open');
+  await page.getByRole('button', { name: 'Under 15 min', exact: true }).click();
+  await page.getByRole('button', { name: 'Podcasts', exact: true }).last().click();
+  await page.waitForTimeout(800);
+  await take('filters');
+  await button('Save view').click();
+  await page.waitForTimeout(1500);
+  await button('Pin to the sidebar').first().click();
+  await take('view');
+}
+
+/** What you underlined, for a friend. */
+async function share(open) {
+  const { page, take, button } = await open();
+  await button('Memory').first().click();
+  await button(/^All the memory/).click();
+  await page.getByText('Does an old house need').first().click();
+  await page.locator('mark').first().waitFor();
+  await button('Share').click();
+  await page.getByRole('switch').click({ force: true });
+  await page.waitForTimeout(800);
+  await take('page');
+  const address = await page.getByLabel('Address of the page').inputValue();
+  await button('Close').click();
+  await page.locator('mark').first().evaluate((m) => m.scrollIntoView({ block: 'center' }));
+  await page.locator('mark').first().click();
+  await page.waitForTimeout(500);
+  await button('Quote as a picture').click();
+  await page.waitForTimeout(1200);
+  await take('picture');
+  await page.goto(address);
+  await take('friend');
 }

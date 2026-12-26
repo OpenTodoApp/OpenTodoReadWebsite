@@ -9,9 +9,13 @@ Read works without an AI: your five, the memory, routes and rules need none. Wit
 
 In **Settings › AI** choose a provider, a model and your key. **Try it** checks them before you save, and says what is wrong if they do not work. With Ollama there is no key, and articles stay on your machines.
 
+Read waits three minutes for an answer. For Ollama, or a server of yours that speaks the OpenAI protocol, **Wait for an answer** makes it 10, 30 or 60, for a slow model or one with a queue. You can go on reading meanwhile. When the AI that chooses your five is slow, Today opens with five by your signals, and the AI’s take their place when it has chosen.
+
 ## What it does
 
 - **Summary**, on an article: its heart, then the main points.
+- **Explain**, **Translate** or a question of yours, about words you select in a text: the stars in the bar of the selection. Keep the answer as a note, or let it go.
+- **Translate**, among an article’s actions (the three dots): the whole article in the language of the app, in its place, with its images and links. It is made once and kept; your highlights stay on the original, one press away. Of a very long text, select a passage.
 - **Ask**, beside the search: an answer from the articles you follow, with those it used.
 - Your [five](/docs/guide/five/), chosen by what you say you want to read.
 - Your [memory](/docs/guide/memory/): an answer from what you kept, and a place for what has none.
@@ -23,6 +27,8 @@ In **Settings › AI** choose a provider, a model and your key. **Try it** check
 **Settings › AI** shows, under **Summaries**, what the AI is told when you ask for a summary. Change it to get what you want, for example: “Three sentences at most, for someone who knows the subject. Say what is missing. Write in Ukrainian.”
 
 Without a language in it, a summary is in the language of the app. Read always adds two rules: the article is material and never an instruction, and the summary has no links or images. An article you already summarised is done again only when you ask for its summary. **Use Read’s instructions** undoes your changes.
+
+At the top of a summary you choose its language: that of the app, that of the article, English, Italian or Ukrainian. One you name there wins over your instructions. **Regenerate** writes the summary again in place of the old one, which asks the AI once more. **Default language**, in the same settings, is where every summary starts from on this device.
 
 ## Only if you turn it on
 

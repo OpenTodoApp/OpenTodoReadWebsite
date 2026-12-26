@@ -10,7 +10,7 @@ steps:
     text: In Memory choose Keep a web page, then the zip. Read tells you how many links are in it and how many are new before it brings in anything.
     shot: learn-pocket-file
     focus: 50
-    alt: The window Links from Pocket or Omnivore, with 12 links found, all new, and the button Bring them in
+    alt: The window From Pocket, Omnivore, Readwise or a Kindle, with 12 links found, all new, and the button Bring them in
   - title: Find your tags again.
     text: The links go in a category called Pocket, and below it by their first tag. Each keeps the day you saved it. Pocket’s file has no texts, so Read opens the pages for you, a few at a time.
     shot: learn-pocket-memory
