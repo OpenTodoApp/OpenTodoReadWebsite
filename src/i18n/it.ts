@@ -9,7 +9,7 @@ export const it: Words = {
     tagline: 'Una memoria a lungo termine per quello che segui. Sul tuo server.',
     madeByHtml: 'Fatto da chi fa <a href="{opentodo}">OpenTodo</a>.',
     groupProject: 'Progetto', community: 'Community',
-    supportRead: 'Sostieni Read', source: 'Codice sorgente', changelog: 'Novità', plan: 'Piano', security: 'Sicurezza',
+    supportRead: 'Sostieni Read', contact: 'Contatti', source: 'Codice sorgente', changelog: 'Novità', plan: 'Piano', security: 'Sicurezza',
     coffee: 'Offrimi un caffè', sponsor: 'Sponsor', sponsorOn: 'Sponsor su GitHub', merch: 'Merch',
     contributors: '© {year} chi contribuisce a OpenTodo', appLicence: 'App AGPL-3.0', siteLicence: 'Sito MIT', siteSource: 'Codice del sito', privacy: 'Privacy',
     counted: 'Visite contate con Umami sul nostro server, senza cookie.',
@@ -99,6 +99,19 @@ export const it: Words = {
       merch: '<a href="{merch}" data-merch>Indossarlo</a>: magliette, tazze e borse dal negozio di OpenTodo',
     },
     thanks: 'Grazie di essere qui.',
+  },
+  contact: {
+    title: 'Contatti',
+    description: 'Come raggiungere chi fa OpenTodo Read, per email o su GitHub, e da dove vengono gli articoli nell’app.',
+    h1: 'Contatti', write: 'Scrivici',
+    waysHtml: [
+      'Problemi e idee: <a href="{repo}/issues">segnalazioni su GitHub</a>.',
+      'Un problema di sicurezza: <a href="{security}">segnalalo in privato</a>.',
+    ],
+    sections: [
+      ['Chi fa Read', 'OpenTodo Read è il lettore open source della famiglia di app <a href="https://open-todo.app">OpenTodo</a>. Lo fa il progetto OpenTodo, e il <a href="{repo}">codice sorgente</a> è pubblico.'],
+      ['Da dove vengono gli articoli', 'Read non pubblica articoli propri. Arrivano dalle fonti che ogni persona sceglie di seguire, e li scarica il suo server. Per una domanda o una correzione su un articolo, scrivi alla fonte indicata sull’articolo.'],
+    ],
   },
   privacy: {
     title: 'Informativa sulla privacy',

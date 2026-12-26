@@ -1,5 +1,6 @@
 ---
 // The footer: Read's name tied to the ecosystem, three short link groups, one line of licences.
+import Email from './Email.astro';
 import Mark from './Mark.astro';
 import Icon from './Icon.astro';
 import { BLOG, ECOSYSTEM, ECOSYSTEM_PAGE, SITE } from '../lib/site';
@@ -32,6 +33,7 @@ const community: { label: string; href: string; icon: IconName }[] = [
         <a class="brand" href={to('/')}><Mark app="read" size={22} /><span class="brand-name"><span class="brand-ot">OpenTodo</span> Read</span></a>
         <p>{c.tagline}</p>
         <p class="footer-ot"><Mark app="opentodo" size={16} /><span set:html={fill(c.madeByHtml, { opentodo: 'https://open-todo.app' })} /></p>
+        <p><a href={to('/contact/')}>{c.contact}</a>: <Email /></p>
         <p class="footer-lang">{others.map((v) => <a href={v.href} hreflang={v.lang} lang={v.lang}><Icon name="languages" size={16} />{v.name}</a>)}</p>
       </div>
       {groups.map(([title, items]) => (
