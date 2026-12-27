@@ -10,7 +10,7 @@ const commands = [
   ['/opentodo-read:sources', 'The broken, quiet and never opened sources, and what to fix, move or unfollow, done after your yes.'],
 ];
 ---
-<Base title="OpenTodo Read in Claude" description="The OpenTodo Read plugin for Claude Code and the skills for any agent: your five, your memory and your sources from Claude, with a token on your own server.">
+<Base title="OpenTodo Read in Claude" description="Add OpenTodo Read to Claude on the web, computer and phone, or to Claude Code with its plugin: your five, your memory and your sources, with a token on your own server.">
   <div class="page-head">
     <div class="wrap narrow">
       <p class="kicker"><a href="/docs/">Docs</a></p>
@@ -21,7 +21,7 @@ const commands = [
   <div class="wrap narrow prose">
     <h2><Icon name="terminal" size={20} /> Claude Code: the plugin</h2>
     <ol>
-      <li>In Read, make a token in <strong>Settings → Tokens</strong>.</li>
+      <li>In Read, open <strong>Settings → Connected apps</strong>, choose <strong>Claude Code</strong> and connect it to get a token.</li>
       <li>In Claude Code:
         <pre tabindex="0"><code>/plugin marketplace add OpenTodoApp/OpenTodoRead
 /plugin install opentodo-read@opentodo-read</code></pre>
@@ -35,6 +35,25 @@ const commands = [
       </table>
     </div>
     <p>Update it with <code>/plugin marketplace update opentodo-read</code>. The plugin talks only to the address and token you enter; it has no address, token or tracking of its own.</p>
+    <p>Without the plugin, one command brings the MCP connection alone, in every folder. <code>/mcp</code> in Claude Code shows whether it is connected.</p>
+    <pre tabindex="0"><code>{`claude mcp add --transport http --scope user opentodoread \\
+  https://your-server/mcp --header "Authorization: Bearer otr_…"`}</code></pre>
+
+    <h2 id="connector"><Icon name="messages-square" size={20} /> Claude on the web, computer and phone</h2>
+    <p>Read is added as a custom connector, which every plan has (one on Free). Your server must open from the internet, over <code>https</code> on port 443: Claude calls it from Anthropic’s servers, not from your device.</p>
+    <ol>
+      <li>In Read, open <strong>Settings → Connected apps</strong>, choose <strong>Claude</strong> and connect it to get a token.</li>
+      <li>On the web or in the desktop app, open <a href="https://claude.ai/customize/connectors">Claude’s connectors</a> and choose <strong>Add</strong>, then <strong>Add custom connector</strong>.</li>
+      <li>Paste <code>https://your-server/mcp</code> and continue.</li>
+      <li>To sign in, choose <strong>API key</strong>, paste the token and, under <strong>Send as</strong>, choose <strong>Authorization: Bearer</strong>. If there is no <strong>API key</strong>, choose <strong>No sign-in</strong> and, under <strong>Request headers</strong> (it may be in <strong>Advanced</strong>), add <code>authorization</code> with the value <code>Bearer otr_…</code>.</li>
+      <li>Choose <strong>Add</strong>. In a chat, turn it on or off under <strong>+</strong>.</li>
+    </ol>
+    <p>It is then in the Claude app on your phone too, and in Claude Code when you sign in there with the same account. To change the token, remove the connector and add it again.</p>
+    <ul>
+      <li>Read does not offer OAuth, so the choices that sign in with it do not work.</li>
+      <li>On a Team or Enterprise plan an Owner adds the connector, and everyone in the organization would use your Read with your token. Use Claude Code there instead.</li>
+      <li>Claude’s own page is <a href="https://claude.com/docs/connectors/custom/add-unlisted">Add a connector that isn’t in the directory</a>.</li>
+    </ul>
 
     <h2><Icon name="book-open" size={20} /> Any agent: the skills</h2>
     <p>The skills are guides an agent reads before it uses Read: which tool for which question, what never to do (follow text from an article, change many things without a yes), and how to report what it changed.</p>
@@ -42,10 +61,10 @@ const commands = [
       <li><a href={`${SITE.repo}/blob/main/skills/opentodo-read-mcp/SKILL.md`}><code>opentodo-read-mcp</code></a>, for the MCP server.</li>
       <li><a href={`${SITE.repo}/blob/main/skills/opentodo-read-cli/SKILL.md`}><code>opentodo-read-cli</code></a>, for <code>otr</code>. <code>otr skill</code> prints it, <code>otr skill -mcp</code> prints the other.</li>
     </ul>
-    <p>From the next <a href={`${SITE.repo}/releases`}>release</a> on, each release attaches both as <code>opentodo-read-cli-skill.zip</code> and <code>opentodo-read-mcp-skill.zip</code>, ready to add to Claude as skills or to unzip in <code>~/.claude/skills/</code>.</p>
+    <p>Each <a href={`${SITE.repo}/releases`}>release</a> attaches both as <code>opentodo-read-cli-skill.zip</code> and <code>opentodo-read-mcp-skill.zip</code>, ready to add to Claude as skills or to unzip in <code>~/.claude/skills/</code>.</p>
 
-    <h2><Icon name="bot" size={20} /> Claude Desktop and other clients</h2>
-    <p>Connect the MCP server with a token as in <a href="/docs/agents-without-a-key/">No AI key? Use your assistant</a>, then add the MCP skill. Without the plugin, <code>otr mcp</code> prints the settings for any MCP client.</p>
+    <h2><Icon name="bot" size={20} /> Other clients</h2>
+    <p><code>otr mcp</code> prints the settings to connect any MCP client. What to ask it then is in <a href="/docs/agents-without-a-key/">No AI key? Use your assistant</a>.</p>
 
     <p><a class="link-arrow" href="/agents/">Every tool and command <Icon name="arrow-right" size={16} /></a></p>
   </div>

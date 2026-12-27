@@ -7,7 +7,7 @@ A source is anything you follow: a site, a blog, a podcast, a feed or a [newslet
 
 ## Following one
 
-The first time, Read asks for one site you like. After that, choose **Add a source** and write the address of a site, as you would in a browser: Read looks for its feed, also when the site does not say it has one. A YouTube channel, a podcast on Apple Podcasts, a GitHub project or a Reddit community work too. Before you follow it you see its latest articles, how much it writes and the folder it would fit in.
+The first time, Read asks for one site you like. After that, choose **Add a source** and write the address of a site, as you would in a browser: Read looks for its feed, also when the site does not say it has one. A YouTube channel, a podcast on Apple Podcasts, a GitHub project or a Reddit community work too. So do accounts on Mastodon and Bluesky, also written as `@name@server` or `@name.bsky.social`. Before you follow it you see its latest articles, how much it writes and the folder it would fit in.
 
 Coming from another reader? Import its OPML file from **Fetching and OPML**.
 
@@ -42,7 +42,7 @@ Many feeds give only the first lines. Open a source here and choose **Read the w
 - **As soon as it arrives, also offline**: every new article is read whole and copied to your devices with its images, to read on a train or a plane.
 - **Never**: only what the feed gives.
 
-Your five, what you put off and what you keep are always copied. Open Read once with a network before you leave. The settings, under **Sources**, say how much is on this device and can switch it off. Pages behind a sign-in or a paywall stay as their feed gives them.
+Your five, what you put off and what you keep are always copied. Open Read once with a network before you leave. When your server does not answer, Read opens the same copy, with a line at the top that says so. The settings, under **Sources**, say how much is on this device and can switch it off. Pages behind a sign-in or a paywall stay as their feed gives them.
 
 ## Podcasts
 

@@ -37,7 +37,7 @@ const railItems = [...a.groups.map((g) => ({ name: g.name, href: `/docs/api/${g.
       <p class="breadcrumb"><a href="/docs/">Docs</a> / {group || isSchemas ? <><a href="/docs/api/">API reference</a> / {group ? group.name : 'Schemas'}</> : 'API reference'}</p>
       <h1>{group ? group.name : isSchemas ? 'Schemas' : 'API reference'}</h1>
       {!group && !isSchemas && (
-        <p class="lede">Every route of the REST API under <code>/api/v1/</code>, generated from its <a href={`${SITE.repo}/blob/main/docs/openapi.json`}>OpenAPI description</a>. Your server serves the same file at <code>/api/v1/openapi.json</code>, without signing in. Send a token from <strong>Settings → Tokens</strong> as <code>Authorization: Bearer otr_…</code>. Agents may prefer <a href="/agents/">MCP</a>.</p>
+        <p class="lede">Every route of the REST API under <code>/api/v1/</code>, generated from its <a href={`${SITE.repo}/blob/main/docs/openapi.json`}>OpenAPI description</a>. Your server serves the same file at <code>/api/v1/openapi.json</code>, without signing in. Send a token from <strong>Settings → Connected apps</strong> as <code>Authorization: Bearer otr_…</code>. Agents may prefer <a href="/agents/">MCP</a>.</p>
       )}
       {group && group.description && <p class="lede" set:html={inline(group.description)} />}
     </div>

@@ -24,7 +24,7 @@ steps:
   - title: Go back to what you kept.
     text: The memory travels too, with the lines you highlighted and the notes you wrote.
     shot: learn-train-memory
-    focus: 100
+    focus: 56
     alt: The memory without a network, with a kept article open at its highlighted line
 ---
 - Open Read once with a network before you leave, on the device you take with you.

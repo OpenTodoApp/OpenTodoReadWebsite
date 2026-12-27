@@ -30,6 +30,6 @@ steps:
 - The file stays beside the text as you gave it, also in your backups. The pages need the connection.
 - In a book, the contents open its chapters, and the number of a note goes to the note and back.
 - A PDF of scanned pages opens on its pages. It has no text to search or highlight.
-- Some PDFs have unusual fonts and their text comes out wrong. Their pages are still right.
+- If a formula or a table comes out badly in the text, Pages shows it as it is printed.
 - A book locked by its shop, or a PDF with a password, cannot be read.
 - More in the guide: [Deciding what to read](/docs/guide/deciding/).

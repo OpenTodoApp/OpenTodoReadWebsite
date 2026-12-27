@@ -21,10 +21,10 @@ steps:
     focus: 50
     alt: Why these, with the reason for each of the five, and that they come from 29 articles of 8 sources
   - title: Get to the end.
-    text: After the last one comes a sentence you highlighted in spring, then the page is over. Five more are one press away, and all the other articles are in Explore, by folder, by source or in one list.
+    text: After the last one the page is over. Five more are one press away, and all the other articles are in Explore, by folder, by source or in one list.
     shot: learn-five-over
     focus: 52
-    alt: The end of the page, with a sentence highlighted in April, That’s all for today, Five more, Explore the rest and Why these
+    alt: The end of the page, with That’s all for today, Five more, Explore the rest and Why these
 ---
 - Point at an article and choose the three dots for Later, Skip, and more or less like this. On a phone, hold it.
 - No AI is needed. With one, you can also write in a sentence what matters to you.
