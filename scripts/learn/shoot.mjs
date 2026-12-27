@@ -21,7 +21,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { DatabaseSync } from 'node:sqlite';
 import { chromium } from '@playwright/test';
-import { CUP, KEPT, LONG, MANUAL, PODCAST, ROUTE, SCHOOL, SOURCES, answer, clippingsFile, pocketFile, site } from './sample.mjs';
+import { CUP, KEPT, LONG, MANUAL, PODCAST, ROUTE, SCHOOL, SOURCES, answer, clippingsFile, readerFiles, pocketFile, site } from './sample.mjs';
 import { STARS } from './stars.mjs';
 
 const bin = process.env.OTR_BIN;
@@ -33,8 +33,8 @@ const only = process.argv.slice(2);
 const lang = process.env.SHOT_LANG ?? 'en';
 /** What the pictures of the pages look for in the app, in each language. */
 const WORDS = {
-  en: { later: /^Later/, ask: 'Ask or search', search: 'Search what you follow', listen: 'Listen', memory: 'Memory', explore: 'Explore', all: /^All the memory/, find: 'Search texts, highlights and notes', know: /^What do I know about/, yours: 'Your words', add: /^Add a source/, address: 'https://go.dev/blog', look: 'Look', save: 'Save for later', filters: 'Filters', short: 'Under 15 min', podcasts: 'Podcasts', again: 'Go back over a few', soon: 'Soon', while: 'In a while', askMe: 'Ask me this', ok: 'Save', share: 'Share' },
-  it: { later: /^Più tardi/, ask: 'Chiedi o cerca', search: 'Cerca in quello che segui', listen: 'Ascolta', memory: 'Memoria', explore: 'Esplora', all: /^Tutta la memoria/, find: 'Cerca nel testo, nelle sottolineature e nelle note', know: /^Cosa so di/, yours: 'Le tue parole', add: /^Aggiungi una fonte/, address: 'https://go.dev/blog', look: 'Guarda', save: 'Salva per dopo', filters: 'Filtri', short: 'Meno di 15 min', podcasts: 'Podcast', again: 'Ripassane qualcuna', soon: 'Presto', while: 'Tra un po’', askMe: 'Chiedimela', ok: 'Salva', share: 'Condividi' },
+  en: { later: /^Later/, ask: 'Ask or search', search: 'Search what you follow', listen: 'Listen', memory: 'Memory', explore: 'Explore', all: /^All the memory/, find: 'Search texts, highlights and notes', know: /^What do I know about/, yours: 'Your words', add: /^Add a source/, address: 'https://go.dev/blog', look: 'Look', save: 'Save for later', filters: 'Filters', short: 'Under 15 min', podcasts: 'Podcasts', again: 'Go back over a few', soon: 'Soon', while: 'In a while', askMe: 'Ask me this', ok: 'Save', share: 'Share', kept: /^Kept/ },
+  it: { later: /^Più tardi/, ask: 'Chiedi o cerca', search: 'Cerca in quello che segui', listen: 'Ascolta', memory: 'Memoria', explore: 'Esplora', all: /^Tutta la memoria/, find: 'Cerca nel testo, nelle sottolineature e nelle note', know: /^Cosa so di/, yours: 'Le tue parole', add: /^Aggiungi una fonte/, address: 'https://go.dev/blog', look: 'Guarda', save: 'Salva per dopo', filters: 'Filtri', short: 'Meno di 15 min', podcasts: 'Podcast', again: 'Ripassane qualcuna', soon: 'Presto', while: 'Tra un po’', askMe: 'Chiedimela', ok: 'Salva', share: 'Condividi', kept: /^Conservat/ },
 }[lang];
 /** Nine in the morning somewhere, whatever the time here: "Tonight" is there to choose, and the day's articles are of today. */
 const now = new Date().getUTCHours();
@@ -59,7 +59,7 @@ const until = async (what, ask) => {
 
 try {
   // A scene reads and puts off articles, so each starts from an app of its own.
-  const scenes = Object.entries(lang === 'it' ? { phone, wide } : { phone, wide, five, find, watch, route, school, train, rules, listen, pocket, mute, galaxy, kindle, manual, short, share });
+  const scenes = Object.entries(lang === 'it' ? { phone, wide } : { phone, wide, five, find, watch, route, school, train, rules, listen, pocket, mute, galaxy, kindle, manual, short, share, reader });
   const wanted = scenes.filter(([name]) => !only.length || only.includes(name));
   if (process.env.SERVE) await run('light');
   else for (const scheme of process.env.SCHEME ? [process.env.SCHEME] : ['light', 'dark']) for (const [name, scene] of wanted) await run(scheme, name, scene);
@@ -234,6 +234,7 @@ async function phone(open, call) {
   await button(/^Three winters/).first().click();
   await take('phone-article');
   await button(WORDS.later).last().click();
+  await page.mouse.move(195, 5); // else the bar's tip shows where the button was
   await take('phone-later');
   await go(WORDS.later);
   await button(WORDS.save).click();
@@ -259,6 +260,7 @@ async function phone(open, call) {
   await button(WORDS.all).click();
   await button(/The case for writing/).first().click();
   await page.locator('mark').first().waitFor();
+  await button(WORDS.kept).last().click();
   await button(WORDS.share).first().click();
   await page.getByRole('switch').click({ force: true });
   await take('phone-share');
@@ -590,6 +592,7 @@ async function share(open) {
   await button(/^All the memory/).click();
   await page.getByText('Does an old house need').first().click();
   await page.locator('mark').first().waitFor();
+  await button('Kept').click();
   await button('Share').click();
   await page.getByRole('switch').click({ force: true });
   await page.waitForTimeout(800);
@@ -604,4 +607,23 @@ async function share(open) {
   await take('picture');
   await page.goto(address);
   await take('friend');
+}
+
+/** A whole Readwise Reader library, from its two files. */
+async function reader(open) {
+  const files = readerFiles((await manualFile()).buffer);
+  const { page, take, button } = await open();
+  await button('Memory').first().click();
+  await button('Keep a web page').click();
+  await page.locator('input[type=file]').setInputFiles(files);
+  await button('Bring them in').waitFor();
+  await page.waitForTimeout(500);
+  await take('files');
+  await button('Bring them in').click();
+  await page.waitForTimeout(3000);
+  await take('after');
+  await page.goto('/');
+  await button('Later').first().click();
+  await page.waitForTimeout(800);
+  await take('later');
 }

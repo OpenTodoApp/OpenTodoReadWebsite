@@ -9,7 +9,9 @@ Quello che leggi si dimentica presto, e i link smettono di funzionare. La memori
 
 Scegli **Conserva** su un articolo, o sottolinea delle parole: anche questo lo conserva. La copia resta quando il sito toglie l’articolo, e quando smetti di seguire la fonte.
 
-Una nota resta accanto alle parole che hai sottolineato: a margine sul computer, sotto il paragrafo sul telefono. **Oggi** ti restituisce una tua sottolineatura, ogni giorno un’altra.
+Resti sull’articolo. Premi **Conservato** per scrivere una nota su tutto, scegliere la categoria, vedere le sue [rotte](/it/docs/guide/routes/) o aggiungerlo a una, andare a una sottolineatura, condividerle o toglierlo dalla memoria. Aperto dalla memoria è la stessa pagina, con tutto quello che puoi fare su un articolo, e tornando indietro sei dov’eri.
+
+Una nota resta accanto alle parole che hai sottolineato: a margine sul computer, sotto il paragrafo sul telefono.
 
 Per una pagina trovata altrove, scegli **Conserva una pagina web** e incolla il suo indirizzo, oppure condividila con Read dal telefono. Read ne conserva tutto il testo, e il sito non diventa una fonte. Quando il testo non si può leggere, per esempio dietro un accesso, conserva il titolo e il link e te lo dice; puoi riprovare più tardi.
 
@@ -29,11 +31,28 @@ Non resta scritto se avevi letto o archiviato un link: la memoria non fa questa 
 Anche quello che hai sottolineato nei libri può stare qui. In **Conserva una pagina web**, sotto **Da Pocket, Omnivore, Readwise o un Kindle**, scegli uno di questi:
 
 - **Kindle**: il file `My Clippings.txt`, nella cartella `documents` del dispositivo collegato al computer con un cavo.
-- **Readwise**: il `.csv` con tutte le tue sottolineature, dalla sua pagina di esportazione. Va bene anche il `.csv` di una libreria di Reader: i suoi link vengono conservati come quelli di Pocket.
+- **Readwise**: il `.csv` con tutte le tue sottolineature, dalla sua pagina di esportazione.
 
 Ogni libro diventa una cosa sola nella memoria, fatta delle sue sottolineature con accanto le tue note. Si cercano, rispondono alle domande e tornano da te come quelle di un articolo. Read ti dice prima quante sono nuove. Scegli di nuovo lo stesso file dopo il prossimo libro: entra solo quello che è nuovo, e quello che hai tolto non torna.
 
 Va bene anche un `.csv` fatto da te, con le colonne `Highlight`, `Title`, `Author`, `URL`, `Note` e `Date`; servono solo le prime due. Per un libro di carta, dai a un assistente [collegato a Read](/it/docs/guide/agents/) la foto di una pagina sottolineata e chiedigli di portare qui le parole.
+
+## Da Readwise Reader
+
+Reader dà la tua libreria in due file, e servono tutti e due. Nelle sue impostazioni, sotto **Export account data**, scegli:
+
+- **Export Library as CSV**: un `.csv` con l’elenco. Dice che cosa è tuo e che cosa è solo arrivato dai feed, con gli indirizzi, le etichette e i giorni.
+- **Export Full Files and Articles**: uno `.zip` con i testi, i PDF e gli EPUB, senza niente di tutto questo.
+
+Poi, in **Conserva una pagina web**, sotto **Da Pocket, Omnivore, Readwise o un Kindle**, scegli tutti e due insieme. Se scegli solo lo `.zip`, Read ti chiede il `.csv`. Ecco che cosa ne fa:
+
+- Quello che lì era ancora da leggere va in **Più tardi**, con le sue etichette come [raccolte](/it/docs/guide/collections/). Quello che avevi archiviato va nella memoria, in una categoria con il nome della sua prima etichetta.
+- I PDF, gli EPUB e le newsletter arrivano dallo `.zip`, e così i testi delle pagine web, anche di quelle che non ci sono più.
+- Quello che è solo passato dai tuoi feed resta fuori, e Read ti dice quanti erano. Per seguire gli stessi feed, scegli **Export Feeds as OPML** in Reader e importa quel file dalle [Fonti](/it/docs/guide/sources/).
+- Una cosa che è già qui, per il suo indirizzo o perché è lo stesso file, non c’è due volte. Gli stessi file un’altra volta portano solo quello che è nuovo: quello che hai letto qui, o tolto da Più tardi, resta così.
+- Il punto a cui eri arrivato non resta. Un PDF bloccato o rovinato resta fuori, oppure resta come link se ha un indirizzo.
+
+Va bene anche il `.csv` da solo: i testi si leggono allora dalle loro pagine, e quello che non ha un indirizzo web resta fuori. Per le tue sottolineature, esporta anche il `.csv` di Readwise e sceglilo dopo.
 
 ## Il suo posto
 
@@ -45,9 +64,9 @@ La memoria si apre con alcune delle tue sottolineature, ogni giorno altre, e con
 
 Cerca per parole o [per significato](/it/docs/guide/search/), nei testi, nelle sottolineature e nelle note. Quello che scrivi si trova subito, e **Cosa so di…** raccoglie tutto su un argomento: prima le tue sottolineature, poi gli articoli, quando li hai conservati, e che cosa c’è di nuovo. Con la AI configurata può anche rispondere, citando gli articoli conservati che ha usato.
 
-**Ripassane qualcuna**, in **Oggi**, nella memoria e in una categoria, ti riporta fino a cinque sottolineature, una alla volta. Di’ per ognuna se deve tornare **Presto** (una settimana), **Tra un po’** (un mese, poi ogni volta di più) o **Non più**; nella memoria resta comunque. **Chiedimela** nasconde le parole che scegli, o mette prima la tua domanda, così puoi provare a ricordare prima di guardare. Non c’è niente da recuperare: i giorni che salti non si accumulano.
+**Ripassane qualcuna**, nella memoria e in una categoria, ti riporta fino a cinque sottolineature, una alla volta. Di’ per ognuna se deve tornare **Presto** (una settimana), **Tra un po’** (un mese, poi ogni volta di più) o **Non più**; nella memoria resta comunque. **Chiedimela** nasconde le parole che scegli, o mette prima la tua domanda, così puoi provare a ricordare prima di guardare. Non c’è niente da recuperare: i giorni che salti non si accumulano.
 
-Quando apri un articolo vicino a qualcosa che hai conservato, Read ti dice che lo sai già e ti mostra la tua sottolineatura.
+Quando apri un articolo vicino a qualcosa che hai conservato, Read te lo dice sopra il testo e ti mostra la tua sottolineatura.
 
 ## Collegare le cose
 

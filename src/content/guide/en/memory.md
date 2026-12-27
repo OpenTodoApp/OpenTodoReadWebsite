@@ -9,7 +9,9 @@ What you read is soon forgotten, and links stop working. The memory holds the ar
 
 Choose **Keep** on an article, or highlight words in it: that keeps it too. The copy stays when the site takes the article down, and when you unfollow the source.
 
-A note stays beside the words you highlighted: in the margin on a computer, under the paragraph on a phone. **Today** gives you back one of your highlights, another every day.
+You stay on the article. Press **Kept** there to write a note on the whole, choose its category, see its [routes](/docs/guide/routes/) or add it to one, go to a highlight, share your highlights or take it out of the memory. Opened from the memory it is the same page, with everything you can do on an article, and going back leaves you where you were.
+
+A note stays beside the words you highlighted: in the margin on a computer, under the paragraph on a phone.
 
 For a page from anywhere else, choose **Keep a web page** and paste its address, or share it to Read from your phone. Its whole text is kept, and its site does not become a source. When the text cannot be read, as behind a sign-in, Read keeps the title and the link and says so; you can try again later.
 
@@ -29,11 +31,28 @@ Whether you had read or archived a link is not kept: the memory makes no such di
 What you underlined in books belongs here too. In **Keep a web page**, under **From Pocket, Omnivore, Readwise or a Kindle**, choose one of these:
 
 - **Kindle**: the file `My Clippings.txt`, in the folder `documents` of the device joined to your computer with a cable.
-- **Readwise**: the `.csv` with all your highlights, from its export page. The `.csv` of a Reader library works too: its links are kept like those from Pocket.
+- **Readwise**: the `.csv` with all your highlights, from its export page.
 
 Each book becomes one thing in the memory, made of its highlights with your notes beside them. They are searched, asked about and given back as those of an article. Read says first how many are new. Choose the same file again after the next book: only what is new comes in, and what you took away does not come back.
 
 A `.csv` you make yourself works too, with the columns `Highlight`, `Title`, `Author`, `URL`, `Note` and `Date`; only the first two are needed. For a paper book, give an assistant [connected to Read](/docs/guide/agents/) the photo of a page you underlined, and ask it to bring the words in.
+
+## From Readwise Reader
+
+Reader gives your library in two files, and both are needed. In its settings, under **Export account data**, choose:
+
+- **Export Library as CSV**: a `.csv` with the list. It says what is yours and what only came from your feeds, with the addresses, the tags and the days.
+- **Export Full Files and Articles**: a `.zip` with the texts, PDFs and EPUBs, without any of that.
+
+Then, in **Keep a web page**, under **From Pocket, Omnivore, Readwise or a Kindle**, choose both at once. If you choose only the `.zip`, Read asks for the `.csv`. This is what happens to them:
+
+- What was still to read there goes under **Later**, with its tags as [collections](/docs/guide/collections/). What you had archived goes in the memory, in a category named after its first tag.
+- PDFs, EPUBs and newsletters come from the `.zip`, and so do the texts of web pages, also of those that are gone.
+- What only passed through your feeds is left out, and Read says how many there were. To follow the same feeds, choose **Export Feeds as OPML** in Reader and import that file from [Sources](/docs/guide/sources/).
+- Something that is here already, by its address or as the same file, is not there twice. The same files again bring in only what is new: what you read here, or took out of Later, stays so.
+- How far you had read is not kept. A PDF that is locked or damaged is left out, or stays as a link when it has an address.
+
+The `.csv` alone works too: the texts are then read from their pages, and what has no web address is left out. For your highlights, export the `.csv` of Readwise as well and choose it after.
 
 ## Finding its place
 
@@ -45,9 +64,9 @@ The memory opens on a few of your highlights, others every day, and on your cate
 
 Search by words or [by meaning](/docs/guide/search/), in texts, highlights and notes. What you type is found at once, and **What do I know about…** gathers everything on a subject: your highlights first, then the articles, when you kept them, and what is new about it. With the AI set up it can also answer, naming the kept articles it used.
 
-**Go back over a few**, on **Today**, in the memory and on a category, brings back up to five highlights, one at a time. Say whether each should come back **Soon** (a week), **In a while** (a month, then longer each time) or **Not again**; it stays in the memory all the same. **Ask me this** hides words you choose, or puts your question first, so that you can try to remember before you look. There is nothing to catch up on: the days you skip do not add up.
+**Go back over a few**, in the memory and on a category, brings back up to five highlights, one at a time. Say whether each should come back **Soon** (a week), **In a while** (a month, then longer each time) or **Not again**; it stays in the memory all the same. **Ask me this** hides words you choose, or puts your question first, so that you can try to remember before you look. There is nothing to catch up on: the days you skip do not add up.
 
-When you open an article close to something you kept, Read says that you know it already and shows your highlight.
+When you open an article close to something you kept, Read says so above its text, and shows your highlight.
 
 ## Linking things
 

@@ -6,7 +6,7 @@ import Icon from '../../components/Icon.astro';
 import { SITE } from '../../lib/site';
 const tools = [
   ['Your five', 'get_today, pick_today, today_candidates, correct_pick, how_five_are_chosen, weigh_signals, set_pick_prompt'],
-  ['Reading', 'list_articles, read_article, mark_read, read_later, save_articles, similar_articles, label_articles'],
+  ['Reading', 'list_articles, read_article, mark_read, read_later, save_for_later, similar_articles, label_articles'],
   ['Memory', 'keep_articles, search_memory, read_kept, list_categories, place_kept, order_memory, related_kept, memory_echoes'],
   ['Sources and order', 'list_sources, source_care, preview_source, change_sources, add_rule, watch, change_watcher, watcher_news, list_entities'],
 ];
@@ -20,17 +20,17 @@ const tools = [
   </div>
   <div class="wrap narrow prose">
     <h2><Icon name="key-round" size={20} /> A token</h2>
-    <p>Make one in <strong>Settings → Tokens</strong>. It reads and orders your articles: sources, articles, marking, saving, rules, questions, your five, the memory. It cannot change your account, the AI or tokens.</p>
+    <p>Get one in <strong>Settings → Connected apps</strong>. It reads and orders your articles: sources, articles, marking, saving, rules, questions, your five, the memory. It cannot change your account, the AI or tokens.</p>
 
     <h2><Icon name="bot" size={20} /> MCP</h2>
     <p>The server speaks MCP at <code>/mcp</code> (Streamable HTTP), with the token in the header. With Claude Code:</p>
-    <pre tabindex="0"><code>claude mcp add --transport http opentodoread https://your-server/mcp \
+    <pre tabindex="0"><code>claude mcp add --transport http --scope user opentodoread https://your-server/mcp \
   --header "Authorization: Bearer otr_…"</code></pre>
     <dl class="tool-list">
       {tools.map(([g, t]) => <><dt>{g}</dt><dd>{t.split(', ').map((x) => <code>{x}</code>)}</dd></>)}
     </dl>
 
-    <p class="docs-callout"><Icon name="terminal" size={18} /><span>With Claude Code, install the plugin: MCP, skills and commands in two lines. <a href="/docs/claude/">Read in Claude</a>.</span></p>
+    <p class="docs-callout"><Icon name="terminal" size={18} /><span>With Claude Code, install the plugin: MCP, skills and commands in two lines. On the web, computer and phone, add Read as a connector. Both are in <a href="/docs/claude/">Read in Claude</a>.</span></p>
     <p class="docs-callout"><Icon name="sparkles" size={18} /><span>No AI key in Read? Your assistant can do the thinking on the subscription you already pay for: <a href="/docs/agents-without-a-key/">use your assistant instead of an AI key</a>.</span></p>
 
     <h2><Icon name="terminal" size={20} /> The command line</h2>

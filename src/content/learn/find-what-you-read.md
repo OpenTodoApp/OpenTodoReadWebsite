@@ -23,7 +23,7 @@ steps:
   - title: Open it at your line.
     text: There it is, the test with the boiler at 45 degrees, still marked, with the note you left yourself. The full text is a copy on your server, so it is there even if the site is gone.
     shot: learn-find-open
-    focus: 100
+    focus: 56
     alt: The kept article open, with the highlighted sentence about turning the boiler down to 45 degrees
 ---
 - It works because you kept the article. Highlighting a line keeps it too.

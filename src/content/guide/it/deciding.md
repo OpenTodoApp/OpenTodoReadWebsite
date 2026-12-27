@@ -40,7 +40,7 @@ Sul computer, prendi una riga con il mouse e trascinala: al posto della barra la
 
 ## Ritrovare ciò che hai rimandato
 
-Tutto ciò che rimandi è in **Più tardi**, nella barra laterale; sul telefono è l’orologio nella barra in basso. Dopo aver rimandato un articolo, **Mostra** ti porta lì. Aprirne uno non lo toglie da Più tardi: esce quando arrivi in fondo, lo segni come letto o lo salti.
+Tutto ciò che rimandi è in **Più tardi**, nella barra laterale; sul telefono è l’orologio nella barra in basso. Dopo aver rimandato un articolo, **Mostra** ti porta lì. Aprirne uno non lo toglie da Più tardi: esce quando arrivi in fondo, lo segni come letto o lo salti. Sul telefono **Letto** è accanto a Più tardi, sotto l’articolo: lo segna come letto e ti riporta indietro.
 
 ## Una pagina qualsiasi, per dopo
 
@@ -60,9 +60,23 @@ La pagina di un video di YouTube, di un canale che segui o salvata in **Più tar
 
 **Più tardi** è per ciò che non hai ancora letto. **Conserva** è per ciò che vuoi ritrovare: ne mette una copia nella tua [memoria](/it/docs/guide/memory/) per sempre, con le tue sottolineature e note, anche se il sito lo toglie.
 
+## Quello che hai già letto
+
+Una fonte o una cartella si apre su ciò che è da leggere. Sopra il suo elenco, **Tutti** mostra anche ciò che hai letto, e **Più tardi** ciò che hai rimandato. Quando non c’è niente da leggere, **Mostra quelli già letti** fa lo stesso.
+
+Un elenco da leggere mostra cinque articoli alla volta, poi chiede se continuare. Per scorrerlo tutto, spegni **Fermati ogni cinque articoli** in **Impostazioni › Aspetto** (`otr theme -five off`). Oggi resta di cinque.
+
+## L’indice di un testo lungo
+
+Un libro, o un articolo di almeno dieci minuti con tre titoli o più, ha in alto un bottone con una lista: **Indice**. Mostra i capitoli, i minuti di ognuno e quello in cui sei; premine uno per andarci. **Ascolta** è allora dietro i tre puntini. I nomi sono i titoli nel testo: un libro che non segna i capitoli come titoli qui non ha un indice.
+
 ## Con la tastiera
 
-`j` e `k` si spostano, `Invio` apre, `d` rimanda, `x` salta. In un articolo `m` lo segna letto o da leggere, `s` lo conserva e `v` apre l’originale.
+`j` e `k`, o le frecce, si spostano; `Invio` apre, `d` rimanda, `x` salta. In un articolo `j` e `k` vanno al successivo e al precedente, `m` lo segna letto o da leggere, `s` lo conserva, `v` apre l’originale ed `Esc` torna indietro; le frecce scorrono il testo.
+
+Da ogni posto `/` cerca, e `g` seguito da una lettera va in un posto: `t` Oggi, `h` Ascolta, `l` Più tardi, `m` Memoria, `e` Esplora, `s` Impostazioni. `?` mostra tutti i tasti, prima quelli della schermata in cui sei.
+
+`⌘K`, o `Ctrl+K` se non sei su un Mac, apre la barra dei comandi, anche mentre scrivi. Scrivi parte di un nome per andare a una fonte, una cartella, una raccolta, un osservatore, una schermata o una sezione delle impostazioni, o per aggiungere una fonte, salvare una pagina o creare un osservatore. Le frecce scelgono e `Invio` esegue. Per cercare nei tuoi articoli premi `/`.
 
 ## Da altre parti
 

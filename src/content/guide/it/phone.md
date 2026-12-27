@@ -26,7 +26,7 @@ C'è chi mette davanti al server un proxy che lascia entrare solo i dispositivi 
 
 ## Il widget
 
-- Aggiungi **I tuoi 5** dai widget del telefono. Mostra [i tuoi cinque](/it/docs/guide/five/) come l'app li ha visti l'ultima volta, quelli letti in un colore più tenue, e quanti ne restano.
+- Aggiungi **I tuoi 5** dai widget del telefono. Mostra [i tuoi cinque](/it/docs/guide/five/) come l'app li ha visti l'ultima volta, quelli letti in un colore più tenue, e quanti ne restano. Se lo allunghi, dice anche da dove viene ciascuno.
 - Un titolo apre il suo articolo nell'app. Uscire dall'account svuota il widget.
 
 ## Notifiche

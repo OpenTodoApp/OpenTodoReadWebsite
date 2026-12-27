@@ -249,6 +249,27 @@ export function pocketFile() {
   return zip([['part_000000.csv', ['title,url,time_added,tags,status', ...rows].join('\n')], ['annotations/part_000000.json', JSON.stringify(marks)]]);
 }
 
+/** The two files of a Readwise Reader library: the list, and the texts with a PDF. Seven are still to read; three only passed through the feeds. */
+export function readerFiles(manual) {
+  const id = (n) => `01j${String(n).padStart(23, '0')}`;
+  const rows = ['Title,URL,ID,Document tags,Saved date,Reading progress,Location,Seen'], files = [];
+  const add = (title, url, tags, days, place, ext, body) => {
+    const n = rows.length;
+    const day = new Date(Date.now() - days * 86400e3).toISOString().slice(0, 19).replace('T', ' ');
+    rows.push(`"${title}",${url},${id(n)},"[${tags.map((t) => `'${t}'`).join(', ')}]",${day}+00:00,0,${place},True`);
+    files.push([`Library/${title.replace(/[:/]/g, '')} (${id(n)}).${ext}`, body]);
+  };
+  // A text this short would be read from its page instead: the pictures show its title only, so it is there a few times.
+  const whole = (text) => text.map((p) => `<p>${p}</p>`).join('').repeat(12);
+  SAVED.forEach(([days, slug, title, tags, text], i) => add(title, `${site(slug)}/${slugOf(title)}`, tags, days / 4, i % 2 ? 'archive' : 'new', 'html', whole(text)));
+  add('Tern 8 heat pump: owner’s manual', 'private://read/1', ['house'], 12, 'new', 'pdf', manual);
+  for (const title of ['Ten gadgets of the week', 'What we are reading', 'Links for a Friday']) add(title, `${site('small-print')}/${slugOf(title)}`, [], 3, 'feed', 'html', `<p>${title}.</p>`);
+  return [
+    { name: 'reader-library.csv', mimeType: 'text/csv', buffer: Buffer.from(rows.join('\n')) },
+    { name: 'reader-library.zip', mimeType: 'application/zip', buffer: zip(files) },
+  ];
+}
+
 /** A zip of a few small files, stored as they are. */
 function zip(files) {
   const parts = [], index = [];

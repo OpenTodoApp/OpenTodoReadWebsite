@@ -7,7 +7,7 @@ features: [share, marks, memory]
 card: 1
 steps:
   - title: Share a page of it.
-    text: Open what you kept, choose Share and turn on Share a page of it. You get an address to copy.
+    text: Open what you kept, press its bookmark, choose Share and turn on Share a page of it. You get an address to copy.
     shot: learn-share-page
     focus: 50
     alt: The window Share over a kept article, with the page turned on, its address and the button Copy

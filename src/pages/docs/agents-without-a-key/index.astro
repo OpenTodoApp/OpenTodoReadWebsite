@@ -34,11 +34,13 @@ const asks = [
     </ul>
 
     <h2><Icon name="key-round" size={20} /> 1. Make a token</h2>
-    <p>In Read, open <strong>Settings → Tokens</strong>, give the token a name (such as "Claude") and copy it: it starts with <code>otr_</code> and is shown once. A token reads and orders your articles; it cannot change your account, the AI or tokens.</p>
+    <p>In Read, open <strong>Settings → Connected apps</strong>, choose your assistant (or <strong>Another assistant</strong>), connect it and copy the token: it starts with <code>otr_</code> and is shown once. A token reads and orders your articles; it cannot change your account, the AI or tokens.</p>
 
     <h2><Icon name="bot" size={20} /> 2. Connect your assistant</h2>
     <p>Read's MCP server is at <code>https://your-server/mcp</code>, with the token in the <code>Authorization</code> header.</p>
-    <h3>Claude Desktop</h3>
+    <h3>Claude on the web, computer and phone</h3>
+    <p>If your server opens from the internet, add it to Claude as a connector: <a href="/docs/claude/#connector">the steps</a>. It is then on all your devices.</p>
+    <h3>Claude Desktop, with a server only at home</h3>
     <p>Open <strong>Settings → Developer → Edit Config</strong> and add Read to <code>claude_desktop_config.json</code>. Claude Desktop reaches a server that wants a token through <a href="https://github.com/geelen/mcp-remote">mcp-remote</a>, which needs Node.js:</p>
     <pre tabindex="0"><code>{`{
   "mcpServers": {
