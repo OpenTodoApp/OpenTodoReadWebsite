@@ -3,7 +3,7 @@ import AxeBuilder from '@axe-core/playwright';
 
 // Every page, at 360 and 1280 px, in light and dark: no serious or critical axe violation (WCAG 2.2 AA),
 // no horizontal scroll, no error in the console (which includes anything the CSP refuses).
-const pages = ['/', '/run/', '/run/install/', '/agents/', '/features/', '/learn/', '/learn/a-morning-in-five/', '/learn/a-decision-that-takes-months/', '/learn/find-what-you-read/', '/learn/follow-one-street/', '/learn/a-site-without-a-feed/', '/learn/two-hours-on-a-train/', '/learn/links-from-pocket/', '/learn/read-a-podcast/', '/learn/one-subject-everywhere/', '/learn/see-what-your-sources-write-about/', '/learn/long-podcasts-at-the-weekend/', '/learn/what-you-underlined-on-a-kindle/', '/learn/a-manual-in-pdf/', '/learn/a-podcast-for-the-tram/', '/learn/what-you-underlined-for-a-friend/', '/learn/your-readwise-reader-library/', '/docs/', '/docs/agents-without-a-key/', '/docs/claude/', '/docs/guide/', '/docs/guide/listen/', '/docs/guide/library/', '/docs/guide/galaxy/', '/docs/api/', '/docs/api/your-five/', '/docs/api/mail/', '/docs/api/schemas/', '/support/', '/contact/', '/404.html', '/it/', '/it/features/', '/it/run/', '/it/support/', '/it/contact/', '/it/privacy/', '/it/docs/guide/', '/it/docs/guide/listen/', '/it/docs/guide/library/', '/it/docs/guide/galaxy/'];
+const pages = ['/', '/run/', '/run/install/', '/agents/', '/features/', '/learn/', '/learn/a-morning-in-five/', '/learn/a-decision-that-takes-months/', '/learn/find-what-you-read/', '/learn/follow-one-street/', '/learn/a-site-without-a-feed/', '/learn/two-hours-on-a-train/', '/learn/links-from-pocket/', '/learn/read-a-podcast/', '/learn/one-subject-everywhere/', '/learn/see-what-your-sources-write-about/', '/learn/long-podcasts-at-the-weekend/', '/learn/what-you-underlined-on-a-kindle/', '/learn/a-manual-in-pdf/', '/learn/a-podcast-for-the-tram/', '/learn/what-you-underlined-for-a-friend/', '/learn/your-readwise-reader-library/', '/docs/', '/docs/agents-without-a-key/', '/docs/claude/', '/docs/guide/', '/docs/guide/listen/', '/docs/guide/library/', '/docs/guide/galaxy/', '/docs/api/', '/docs/api/your-five/', '/docs/api/mail/', '/docs/api/schemas/', '/support/', '/contact/', '/impressum/', '/404.html', '/it/', '/it/features/', '/it/run/', '/it/support/', '/it/contact/', '/it/privacy/', '/it/impressum/', '/it/docs/guide/', '/it/docs/guide/listen/', '/it/docs/guide/library/', '/it/docs/guide/galaxy/'];
 for (const scheme of ['light', 'dark'] as const) {
   for (const width of [360, 1280]) {
     test.describe(`${scheme} ${width}px`, () => {
@@ -61,6 +61,20 @@ test('the contact page is in the footer, and shows its address without JavaScrip
     await expect(page.locator('footer')).toContainText('info@open-todo.app');
     await page.locator('footer').getByRole('link', { name, exact: true }).click();
     await expect(page).toHaveURL((url) => url.pathname === to);
+    await expect(page.locator('main').getByRole('link', { name: 'info@open-todo.app' })).toHaveAttribute('href', 'mailto:info@open-todo.app');
+  }
+  await ctx.close();
+});
+
+test('the Impressum is in the footer, and shows its address without JavaScript', async ({ browser }) => {
+  const ctx = await browser.newContext({ javaScriptEnabled: false, viewport: { width: 360, height: 800 } });
+  const page = await ctx.newPage();
+  await page.route('https://analytics.pixari.dev/**', (r) => r.fulfill({ status: 200, contentType: 'text/javascript', body: '' }));
+  for (const [from, to] of [['/docs/', '/impressum/'], ['/it/', '/it/impressum/']]) {
+    await page.goto(from);
+    await page.locator('footer').getByRole('link', { name: 'Impressum', exact: true }).click();
+    await expect(page).toHaveURL((url) => url.pathname === to);
+    await expect(page.locator('main')).toContainText('53757 Sankt Augustin');
     await expect(page.locator('main').getByRole('link', { name: 'info@open-todo.app' })).toHaveAttribute('href', 'mailto:info@open-todo.app');
   }
   await ctx.close();
