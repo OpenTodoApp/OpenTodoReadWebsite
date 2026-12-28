@@ -32,4 +32,6 @@ export const GUIDE_SHOTS: Record<string, { shots: GuideShot[]; learn: string[] }
     ],
     learn: ['find-what-you-read', 'a-decision-that-takes-months'],
   },
+  sources: { shots: [], learn: ['a-site-without-a-feed', 'a-newsletter-you-pay-for'] },
+  newsletters: { shots: [], learn: ['a-newsletter-you-pay-for'] },
 };
