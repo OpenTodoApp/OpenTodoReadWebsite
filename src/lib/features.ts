@@ -96,8 +96,8 @@ export const GROUPS: Group[] = [
   {
     id: 'connect', title: 'Connect',
     features: [
-      { id: 'opentodo', title: 'Read, then do, in OpenTodo', text: 'What is not for now becomes a task in your own OpenTodo, and done there is read here.', guide: 'opentodo', shot: 'wide-opentodo', alt: 'Settings, OpenTodo: three steps and the address and token of your OpenTodo', wide: true,
-        access: { api: ['GET /api/v1/opentodo', 'PUT /api/v1/opentodo/choices', 'POST /api/v1/items/{id}/opentodo', 'POST /api/v1/opentodo/sync'], mcp: ['opentodo_link', 'send_to_opentodo', 'set_opentodo_choices', 'sync_opentodo'], cli: ['otr opentodo', 'otr opentodo ID', 'otr opentodo -sync'] } },
+      { id: 'opentodo', title: 'Read, then do, in OpenTodo', text: 'What is not for now becomes a task in your own OpenTodo, and done there is read here. Your other apps are one press away, at the foot of the sidebar.', guide: 'opentodo', shot: 'wide-opentodo', alt: 'Settings, OpenTodo: three steps and the address and token of your OpenTodo', wide: true,
+        access: { api: ['GET /api/v1/opentodo', 'PUT /api/v1/opentodo/choices', 'POST /api/v1/items/{id}/opentodo', 'POST /api/v1/opentodo/sync', 'GET /api/v1/opentodo/apps'], mcp: ['opentodo_link', 'send_to_opentodo', 'set_opentodo_choices', 'sync_opentodo'], cli: ['otr opentodo', 'otr opentodo ID', 'otr opentodo -sync'] } },
       { id: 'claude', title: 'Read in Claude', text: 'Ask Claude about what you follow and kept, on the web, computer and phone, or in Claude Code with a plugin.', guide: '/docs/claude/', icon: 'bot',
         access: { mcp: ['skills/opentodo-read-mcp'], cli: ['otr skill', 'otr skill -mcp'] } },
       { id: 'ai', title: 'Your AI, or none at all', text: 'Anthropic, OpenAI, Gemini or a local model with Ollama, or none: Read still works without one. A slow one at home can take up to an hour.', guide: 'ai', icon: 'sparkles',
