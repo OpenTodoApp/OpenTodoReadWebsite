@@ -14,7 +14,7 @@ steps:
     text: The article takes the whole window and the rest steps aside. You kept something close to it in April, and a line under the title takes you back to it.
     shot: learn-five-article
     focus: 50
-    alt: The article on three winters with a heat pump on the whole window, with You know this already under its title
+    alt: The article on three winters with a heat pump on the whole window, with You kept something on this topic under its title
   - title: See why it chose them.
     text: One follows up something you kept, one matches a rule of yours, three are among the newest. If the choice is not a good one, change what counts, or have the five chosen again.
     shot: learn-five-why

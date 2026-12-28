@@ -3,7 +3,7 @@ title: "Rules"
 order: 12
 ---
 
-A rule does the boring part for you: when an article like this arrives, do that. For example, mark read whatever has “sponsored” in the title, or put long podcasts in [Later](/docs/guide/deciding/) for the weekend.
+A rule does the boring part for you: when an article like this arrives, do that. For example, mark read whatever has “sponsored” in the title, or put [off](/docs/guide/deciding/) long podcasts until the weekend.
 
 ## Making one
 

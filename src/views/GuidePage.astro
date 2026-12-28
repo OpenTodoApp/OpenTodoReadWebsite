@@ -1,13 +1,20 @@
 ---
-// One page of the guide.
-import { render, type CollectionEntry } from 'astro:content';
+// One page of the guide, with the pictures of src/lib/guide-shots.ts between its sections.
+import { getEntry, render, type CollectionEntry } from 'astro:content';
+import Shot from '../components/Shot.astro';
 import Base from '../layouts/Base.astro';
 import { firstWords } from '../lib/guide';
+import { GUIDE_SHOTS } from '../lib/guide-shots';
+import { caseHref } from '../lib/learn';
 import { site } from '../i18n';
 interface Props { page: CollectionEntry<'guide'>; next?: { page: CollectionEntry<'guide'>; slug: string } }
 const { page, next } = Astro.props;
-const { t, to } = site(Astro.url.pathname);
+const { t, to, lang } = site(Astro.url.pathname);
 const { Content } = await render(page);
+const { shots = [], learn = [] } = GUIDE_SHOTS[page.id.split('/')[1]] ?? {};
+const sections = shots.length ? (page.rendered?.html ?? '').split(/(?=<h2)/) : [];
+if (shots.some((s) => s.after >= sections.length)) throw new Error(`guide-shots.ts: ${page.id} has ${sections.length} sections`);
+const cases = await Promise.all(learn.map(async (id) => (await getEntry('learn', id)) ?? (() => { throw new Error(`guide-shots.ts: no case ${id}`); })()));
 ---
 <Base title={`${page.data.title} · ${t.guide.title}`} description={firstWords(page.body)}>
   <div class="page-head">
@@ -17,7 +24,18 @@ const { Content } = await render(page);
     </div>
   </div>
   <div class="wrap narrow prose">
-    <Content />
+    {sections.length === 0 ? <Content /> : sections.map((html, i) => (
+      <>
+        <Fragment set:html={html} />
+        {shots.filter((s) => s.after === i).map((s) => (
+          <figure class="lp-shot learn-shot guide-shot" style={`--focus: ${s.focus}%`}><Shot name={s.shot} alt={s.alt[lang]} eager={i === 0} sizes="(min-width: 800px) 720px, (min-width: 640px) 100vw, 200vw" />{s.caption && <figcaption>{s.caption[lang]}</figcaption>}</figure>
+        ))}
+      </>
+    ))}
+    {cases.length > 0 && <>
+      <h2 id="learn">{t.guide.learn}</h2>
+      <ul>{cases.map((c) => <li><a href={caseHref(c)} hreflang={lang === 'en' ? undefined : 'en'}>{c.data.title}</a></li>)}</ul>
+    </>}
     {next && <p>{t.guide.next} <a href={to(`/docs/guide/${next.slug}/`)}>{next.page.data.title}</a></p>}
   </div>
 </Base>

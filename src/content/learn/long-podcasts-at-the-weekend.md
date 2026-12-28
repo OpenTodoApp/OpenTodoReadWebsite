@@ -11,10 +11,10 @@ steps:
     focus: 96
     alt: A new rule in blocks, Kind is Podcast and Length more than 30 minutes, with the four episodes it would have taken beside it
   - title: Find them on Saturday.
-    text: "The rule also acts on the episodes you have not heard yet. They wait in Later, each with the day it comes back."
+    text: "The rule also acts on the episodes you have not heard yet. They wait in Podcasts, under For later, and come back on their day."
     shot: learn-rules-later
     focus: 20
-    alt: Later, with four long episodes of a podcast put off until Saturday
+    alt: Podcasts, with the short episodes by the day and, under For later, the four long ones put off until Saturday
   - title: Pause it when you like.
     text: "On holiday you have the time. The switch beside the rule stops it, and nothing it did is lost."
     shot: learn-rules-list

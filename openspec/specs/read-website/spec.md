@@ -92,11 +92,15 @@ The Docs SHALL have a page on Read in Claude, from the app's `docs/claude.md`: i
 - **THEN** it gives the two commands to add the marketplace and install the plugin, and what the plugin asks for
 
 ### Requirement: The guide
-The Docs SHALL have the app's guide at `/docs/guide/`, in English, and at `/it/docs/guide/` in Italian: one page for each of its pages at `/docs/guide/<page>/`, copied from `docs/guide` on the app's main branch by `npm run guide:sync` and never edited here. The app's question marks link to these addresses, so a page SHALL keep its address.
+The Docs SHALL have the app's guide at `/docs/guide/`, in English, and at `/it/docs/guide/` in Italian: one page for each of its pages at `/docs/guide/<page>/`, copied from `docs/guide` on the app's main branch by `npm run guide:sync` and never edited here. The app's question marks link to these addresses, so a page SHALL keep its address, and one that goes SHALL lead to the page that took its place. Between the sections of a page there MAY be pictures of the app, and at its end the cases of Learn that go on from there (`src/lib/guide-shots.ts`): Podcasts and Library SHALL have them.
 
 #### Scenario: From the app
-- **WHEN** a person reading about routes in the app chooses to open the page on the website
-- **THEN** `/docs/guide/routes/` shows the same text, and its links lead to the other pages of the guide
+- **WHEN** a person reading about podcasts in the app chooses to open the page on the website
+- **THEN** `/docs/guide/listen/` shows the same text, and its links lead to the other pages of the guide
+
+#### Scenario: A page that is gone
+- **WHEN** an app before 0.10.0 opens `/docs/guide/routes/`
+- **THEN** it leads to `/docs/guide/collections/`, which says what became of the routes
 
 ### Requirement: API reference
 The Docs SHALL include an API reference at `/docs/api/`, as OpenTodo's website does: built from the app's OpenAPI description (`src/data/openapi.json`, copied from the app's main branch by `npm run api:sync`), one page per group with every route, its authentication, parameters, request and response fields, and a page of shared schemas. Routes named on the Features page SHALL link to their entry.
@@ -166,8 +170,8 @@ With the analytics on, the site SHALL count, besides page views, only these even
 The home page, Features, Run it, Support, Contact, Privacy and the guide SHALL also be in Italian under `/it/`, with the app's own Italian words, and with the app in Italian where there is a picture of it; a picture in English SHALL say so in its text for screen readers. Learn, the API reference, Install and the pages for agents are in English: a link to them from an Italian page SHALL carry `hreflang="en"`. Every page SHALL name the other language in the footer, linking the same page, or the home page where the page has one language, and SHALL carry `hreflang` alternates when it has two. No visitor SHALL be sent to a language by their browser's settings. The switch SHALL work at phone width without JavaScript.
 
 #### Scenario: A visitor who reads Italian
-- **WHEN** a visitor on `/docs/guide/routes/` at 360 px, without JavaScript, chooses "Italiano" in the footer
-- **THEN** they land on `/it/docs/guide/routes/`, in Italian, and "English" leads back
+- **WHEN** a visitor on `/docs/guide/listen/` at 360 px, without JavaScript, chooses "Italiano" in the footer
+- **THEN** they land on `/it/docs/guide/listen/`, in Italian, and "English" leads back
 
 #### Scenario: A page in English only
 - **WHEN** a visitor on `/learn/` chooses "Italiano"

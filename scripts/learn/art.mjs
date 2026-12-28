@@ -5,6 +5,9 @@ const box = (x, y, w, h, fill, more = '') => `<rect x="${x}" y="${y}" width="${w
 const dot = (x, y, r, fill, more = '') => `<circle cx="${x}" cy="${y}" r="${r}" fill="${fill}" ${more}/>`;
 const shape = (d, fill, more = '') => `<path d="${d}" fill="${fill}" ${more}/>`;
 const line = (d, stroke, width, more = '') => `<path d="${d}" fill="none" stroke="${stroke}" stroke-width="${width}" stroke-linecap="round" stroke-linejoin="round" ${more}/>`;
+/** The cover of a podcast. */
+const cover = (back, parts) => `<svg xmlns="http://www.w3.org/2000/svg" width="600" height="600" viewBox="0 0 600 600">${box(0, 0, 600, 600, back)}${parts.join('')}</svg>`;
+const label = (text, y, fill, font = 'Inter, sans-serif', weight = 800) => `<text x="44" y="${y}" fill="${fill}" font-family="${font}" font-weight="${weight}" font-size="62" letter-spacing="-2">${text}</text>`;
 /** `n` of something, one for each number from 0. */
 const each = (n, one) => Array.from({ length: n }, (_, i) => one(i)).join('');
 const tree = (x, y, size, leaves = '#4f7f62') => box(x - size * 0.06, y - size * 0.6, size * 0.12, size * 0.6, '#5b4636') + dot(x, y - size * 0.95, size * 0.5, leaves) + dot(x - size * 0.28, y - size * 0.72, size * 0.34, leaves) + dot(x + size * 0.3, y - size * 0.7, size * 0.36, leaves);
@@ -77,4 +80,37 @@ export const ART = {
     line('M620 640 V210 H980 V640', '#5b4331', 34), line('M800 210 V270', '#d9c7a8', 10),
     shape('M700 470 C730 430 720 280 800 270 C880 280 870 430 900 470Z', '#d9a441'), box(684, 466, 232, 26, '#b9852c', 'rx="13"'), dot(800, 512, 24, '#8a611c'),
   ].join('')),
+
+  // The covers of the podcasts, square as a podcast's cover is.
+  /** Low Tide Radio: the bell at the end of the pier. */
+  'low-tide-radio': cover('#1f5f7f', [
+    box(0, 0, 600, 330, '#f2a65a'), box(0, 0, 600, 230, '#0b2545'), box(0, 200, 600, 70, '#1f5f7f'), box(0, 260, 600, 90, '#b98a5e'), dot(300, 345, 74, '#ffe9b8'),
+    box(0, 350, 600, 250, '#0d3355'), each(4, (i) => shape(`M0 ${410 + i * 50} q50 -26 100 0 t100 0 t100 0 t100 0 t100 0 t100 0 V600 H0Z`, ['#12426a', '#16507a', '#1a5f8a', '#1f6f99'][i])),
+    line('M420 480 V190 H500 V480', '#f7efe0', 14), shape('M430 300 q30 -90 60 0 l12 26 h-84z', '#d5475a'), dot(460, 334, 9, '#f7efe0'),
+    label('Low Tide', 86, '#fff4dc', 'Georgia, serif', 400), label('Radio', 146, '#fff4dc', 'Georgia, serif', 400),
+  ]),
+  /** The Long Table: plates seen from above. */
+  'the-long-table': cover('#e9dcc3', [
+    box(0, 250, 600, 230, '#a4543f'), each(3, (i) => dot(110 + i * 190, 365, 74, '#fbf5e8') + dot(110 + i * 190, 365, 50, '#efe3cc')), dot(110, 365, 24, '#d49145'), dot(300, 365, 30, '#4f7f62'), dot(490, 365, 20, '#c2303b'),
+    each(2, (i) => box(202 + i * 190, 310, 7, 110, '#fbf5e8', 'rx="3"')), label('The Long', 104, '#3a2f35'), label('Table', 172, '#3a2f35'),
+  ]),
+  /** Fourth Floor: who is still awake. */
+  'fourth-floor': cover('#141d42', [
+    each(20, (i) => { const x = 48 + (i % 5) * 104, y = 160 + Math.floor(i / 5) * 106, lit = [4, 6, 13, 15, 17].includes(i); return box(x, y, 82, 82, lit ? '#ffcf5c' : '#24326b') + (lit ? shape(`M${x + 28} ${y + 82} v-26 a14 14 0 0 1 28 0 v26z`, '#141d42') + dot(x + 42, y + 34, 11, '#141d42') : ''); }),
+    label('Fourth Floor', 106, '#ffcf5c'),
+  ]),
+  /** Night Shift: a moon with the hands of a clock. */
+  'night-shift': cover('#f45d1f', [
+    shape('M330 150 a205 205 0 1 0 172 270 a170 170 0 1 1 -172 -270z', '#1f1032'), line('M400 220 V320 L462 362', '#1f1032', 12), dot(400, 320, 14, '#1f1032'), label('Night Shift', 104, '#1f1032'),
+  ]),
+  /** Next Door: a door left open. */
+  'next-door': cover('#ef9fb2', [
+    box(0, 0, 190, 420, '#e6879d'), shape('M0 600 L190 420 H600 V600Z', '#c64f68'), box(300, 130, 170, 290, '#7a1f42'), shape('M300 130 L390 170 V462 L300 420Z', '#fbdfae'), dot(376, 320, 7, '#7a1f42'), shape('M300 420 L390 462 L250 600 H90Z', '#f0bf9d'),
+    label('Next Door', 92, '#5d1433', 'Georgia, serif', 400),
+  ]),
+  /** Prime Numbers: a sieve, with 1 to 49. */
+  'prime-numbers': cover('#fdeed3', [
+    each(49, (i) => { const prime = i > 0 && !Array.from({ length: i }, (_, d) => d + 2).some((d) => d < i + 1 && (i + 1) % d === 0); return dot(72 + (i % 7) * 76, 172 + Math.floor(i / 7) * 60, prime ? 21 : 5, prime ? '#c2141f' : '#26201a'); }),
+    label('Prime Numbers', 100, '#26201a'),
+  ]),
 };

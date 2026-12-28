@@ -24,7 +24,7 @@ export const it: Words = {
     wideAlt: 'OpenTodo Read al computer: Oggi, con un articolo grande e quattro più piccoli', phoneAlt: 'Oggi sul telefono: un articolo grande con la sua immagine, e sotto quelli più piccoli',
     three: {
       five: { title: 'L’AI legge per prima.', text: 'Pochi articoli al giorno, ognuno con il motivo della scelta. Un pollice le insegna.', alt: 'Perché un articolo è qui: una regola e quanto è recente, poi più tardi, salta, di più o di meno così' },
-      memory: { title: 'Conservi quello che conta.', text: 'Il testo intero, per sempre, con le tue sottolineature e note, in ordine.', alt: 'La memoria: la ricerca, tre frasi sottolineate mesi fa e le categorie come scaffali' },
+      memory: { title: 'Conservi quello che conta.', text: 'Il testo intero, per sempre, con le tue sottolineature e note, in ordine.', alt: 'I conservati: categorie per nome, tre frasi sottolineate mesi fa e gli ultimi articoli conservati' },
       know: { title: 'Chiedi che cosa sai.', text: 'Risponde la tua memoria, prima con le tue note, e dice che cosa c’è di nuovo.', alt: 'Cosa so di «heat pump»: prima le tue parole, poi quello che hai conservato e dove se ne parla di nuovo' },
     },
     yours: 'Tuo, come OpenTodo.',
@@ -135,7 +135,7 @@ export const it: Words = {
     ],
   },
   guide: {
-    title: 'Guida', description: 'A che cosa serve ogni parte di OpenTodo Read e come si usa: i tuoi 5, l’ascolto, la memoria, le rotte, la galassia, le fonti, le regole e l’AI.',
-    lede: 'A che cosa serve ogni parte di Read. Il punto interrogativo accanto a un titolo, nell’app, apre le stesse pagine.', next: 'Poi:',
+    title: 'Guida', description: 'A che cosa serve ogni parte di OpenTodo Read e come si usa: i tuoi 5, i podcast, la libreria, la memoria, la galassia, le fonti, le regole e l’AI.',
+    lede: 'A che cosa serve ogni parte di Read. Il punto interrogativo accanto a un titolo, nell’app, apre le stesse pagine.', next: 'Poi:', learn: 'Casi reali, in inglese',
   },
 };

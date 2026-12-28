@@ -10,17 +10,17 @@ steps:
     text: In Explore choose Everything, then the sliders in the search field. There are filters for the kind, the length, what is still unread and how recent it is.
     shot: learn-short-open
     focus: 36
-    alt: Everything, with the filters open under the search and episodes of 7 and 74 minutes in the list
+    alt: Everything, with the filters open under the search and the articles in the list
   - title: Press Podcasts and Under 15 min.
-    text: The long conversations go, and what fits in your ride stays. Each filter is also written in the search field, so you can type it yourself next time.
+    text: Everything else goes, and what fits in your ride stays. Each filter is also written in the search field, so you can type it yourself next time.
     shot: learn-short-filters
     focus: 36
-    alt: The filters Podcasts and Under 15 min on, and four episodes of 4 to 12 minutes
+    alt: The filters Podcasts and Under 15 min on, and five episodes of 4 to 14 minutes
   - title: Save the view and pin it.
     text: Save view keeps the list in Explore. The pin puts it in the sidebar, and new episodes that fit come into it by themselves.
     shot: learn-short-view
     focus: 36
-    alt: The saved view Under 15 min and Podcasts, with its four episodes, pinned in the sidebar
+    alt: The saved view Under 15 min and Podcasts, with its five episodes, pinned in the sidebar
 ---
 - It works for reading too, such as unread articles under 5 minutes, or newsletters of the last 7 days.
 - What has no known length is not found by a filter on the minutes. That includes articles whose feed gives only the first lines.

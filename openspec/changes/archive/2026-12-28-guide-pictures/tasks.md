@@ -1,0 +1,3 @@
+- [x] The pictures, `src/lib/guide-shots.ts` and the page: `npm run check`, `npm run build`, `npm run check:dist`
+- [x] The addresses that go: `nginx.conf`
+- [x] The pages at 360 px, light and dark: `npm run test:browser`
