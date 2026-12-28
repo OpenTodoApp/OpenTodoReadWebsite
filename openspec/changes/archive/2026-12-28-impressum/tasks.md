@@ -1,0 +1,2 @@
+- [x] The page in both languages and the footer link (`npm run test:browser`: the Impressum test in `tests/pages.spec.ts`)
+- [x] Specs and checks (`openspec validate --all --strict`, `npm run check`, `npm run build`, `npm run check:dist`)

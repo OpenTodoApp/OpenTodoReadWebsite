@@ -118,6 +118,11 @@ export const en = {
       ['Where the articles come from', 'Read publishes no articles of its own. They come from the sources each person chooses to follow, and are fetched by their own server. For a question or a correction about an article, write to the source named on it.'],
     ] as [string, string][],
   },
+  impressum: {
+    description: 'The legal notice (Impressum) of read.open-todo.app: who is responsible for this website, their postal address and the email address to reach them.',
+    lede: 'The legal notice of read.open-todo.app: who is responsible for this website and how to reach them.',
+    privacyHtml: 'What this website does with your data is in the <a href="{privacy}">privacy policy</a>.',
+  },
   privacy: {
     title: 'Privacy policy',
     description: 'What the Read apps, the demo and this website do with your data: the apps talk only to the server you choose, and nothing is sent to the developer or to third parties.',

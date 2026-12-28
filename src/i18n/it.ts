@@ -113,6 +113,11 @@ export const it: Words = {
       ['Da dove vengono gli articoli', 'Read non pubblica articoli propri. Arrivano dalle fonti che ogni persona sceglie di seguire, e li scarica il suo server. Per una domanda o una correzione su un articolo, scrivi alla fonte indicata sull’articolo.'],
     ],
   },
+  impressum: {
+    description: 'Le note legali (Impressum) di read.open-todo.app: chi è responsabile di questo sito, il suo indirizzo postale e l’email a cui scrivere.',
+    lede: 'Le note legali di read.open-todo.app: chi è responsabile di questo sito e come contattarlo.',
+    privacyHtml: 'Cosa fa questo sito con i tuoi dati è nell’<a href="{privacy}">informativa sulla privacy</a>.',
+  },
   privacy: {
     title: 'Informativa sulla privacy',
     description: 'Che cosa fanno dei tuoi dati le app di Read, la demo e questo sito: le app parlano solo con il server che scegli, e niente va a chi le sviluppa né a terzi.',
