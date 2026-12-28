@@ -11,7 +11,9 @@
 //
 //   127.0.0.1 warm-house.example slow-kitchen.example plain-systems.example on-call.example harbour-post.example two-wheels.example field-letter.example the-long-view.example old-mill-school.example low-tide-radio.example the-long-table.example
 //   127.0.0.1 the-slow-line.example crumb.example house-notes.example two-feathers.example salt-water.example row-by-row.example street-level.example small-print.example
-//   127.0.0.1 fourth-floor.example night-shift.example next-door.example prime-numbers.example
+//   127.0.0.1 fourth-floor.example night-shift.example next-door.example prime-numbers.example quiet-desk.example imap.robin.example
+//
+// The case `paid` needs the folder of the browser extension too: OTR_EXTENSION=/path/to/OpenTodoRead/extension
 //
 // SCHEME=light takes only the light ones, to try a scene out.
 // SERVE=1 leaves the app running after the seed, to look around or to film: the address and the sign-in are printed.
@@ -22,7 +24,8 @@ import os from 'node:os';
 import path from 'node:path';
 import { DatabaseSync } from 'node:sqlite';
 import { chromium } from '@playwright/test';
-import { CUP, KEPT, LONG, MANUAL, SCHOOL, SOURCES, TOGETHER, TOUCHED, answer, clippingsFile, podcasts, readerFiles, pocketFile, site } from './sample.mjs';
+import { CUP, KEPT, LETTERS, LONG, MANUAL, PAID, SCHOOL, SOURCES, TOGETHER, TOUCHED, answer, clippingsFile, podcasts, readerFiles, pocketFile, site } from './sample.mjs';
+import { certificate, mailbox } from './mailbox.mjs';
 import { STARS } from './stars.mjs';
 
 const bin = process.env.OTR_BIN;
@@ -44,7 +47,7 @@ const morning = `Etc/GMT${hours > 0 ? '-' : '+'}${Math.abs(hours)}`; // its sign
 
 const browser = await chromium.launch(process.env.CHROMIUM ? { executablePath: process.env.CHROMIUM } : {});
 const web = http.createServer((req, res) => {
-  const page = answer(`http://${req.headers.host}${req.url}`);
+  const page = answer(`http://${req.headers.host}${req.url}`, req.headers.cookie);
   if (!page) return void res.writeHead(404).end();
   res.writeHead(200, { 'Content-Type': page.type }).end(page.body);
 }).listen(80, '127.0.0.1');
@@ -60,7 +63,7 @@ const until = async (what, ask) => {
 
 try {
   // A scene reads and puts off articles, so each starts from an app of its own.
-  const scenes = Object.entries(lang === 'it' ? { phone, wide } : { phone, wide, five, find, watch, together, school, train, rules, listen, pocket, mute, galaxy, kindle, manual, short, share, reader });
+  const scenes = Object.entries(lang === 'it' ? { phone, wide } : { phone, wide, five, find, watch, together, school, train, rules, listen, pocket, mute, galaxy, kindle, manual, short, share, reader, paid });
   const wanted = scenes.filter(([name]) => !only.length || only.includes(name));
   if (process.env.SERVE) await run('light');
   else for (const scheme of process.env.SCHEME ? [process.env.SCHEME] : ['light', 'dark']) for (const [name, scene] of wanted) await run(scheme, name, scene);
@@ -72,7 +75,8 @@ try {
 async function run(scheme, name, scene) {
   CUP.started = false;
   const data = fs.mkdtempSync(path.join(os.tmpdir(), 'read-learn-'));
-  const app = spawn(bin, { stdio: ['ignore', 'ignore', 'inherit'], env: { PATH: process.env.PATH, HOME: data, OTR_DATA_DIR: data, OTR_ADDR: '127.0.0.1:4402', OTR_PUBLIC_URL: APP, OTR_ALLOW_PRIVATE: 'true', OTR_SETUP_CODE: ACCOUNT.code, OTR_BACKUPS: '0', OTR_LOG_LEVEL: 'error' } });
+  const post = certificate(data, 'imap.robin.example');
+  const app = spawn(bin, { stdio: ['ignore', 'ignore', 'inherit'], env: { PATH: process.env.PATH, HOME: data, OTR_DATA_DIR: data, OTR_ADDR: '127.0.0.1:4402', OTR_PUBLIC_URL: APP, OTR_ALLOW_PRIVATE: 'true', OTR_SETUP_CODE: ACCOUNT.code, OTR_BACKUPS: '0', OTR_LOG_LEVEL: 'error', SSL_CERT_FILE: post.cert } });
   const stopped = new Promise((done) => app.once('exit', done));
   try {
     await until('the app', async () => (await fetch(`${APP}/readyz`)).ok);
@@ -88,7 +92,7 @@ async function run(scheme, name, scene) {
       console.log(`${APP}  ${ACCOUNT.email}  ${ACCOUNT.password}  (Ctrl+C to stop)`);
       await new Promise((stop) => process.once('SIGINT', stop));
     } else {
-      await shoot(scheme, name, scene, call, await owner.storageState());
+      await shoot(scheme, name, scene, call, await owner.storageState(), post);
     }
   } finally {
     app.kill();
@@ -133,7 +137,7 @@ async function season(call) {
 }
 
 /** Plays a case's scene; `take` writes a picture of the window. */
-async function shoot(scheme, name, scene, call, storageState) {
+async function shoot(scheme, name, scene, call, storageState, post) {
   const open = async (device = {}) => {
     const context = await browser.newContext({ baseURL: APP, storageState, locale: lang === 'it' ? 'it-IT' : 'en-US', timezoneId: morning, colorScheme: scheme, viewport: { width: 1280, height: 800 }, deviceScaleFactor: 2, reducedMotion: 'reduce', ...device });
     const page = await context.newPage();
@@ -146,7 +150,7 @@ async function shoot(scheme, name, scene, call, storageState) {
     };
     return { page, context, take, button: (label) => page.getByRole('button', { name: label }).filter({ visible: true }) };
   };
-  await scene(open, call).catch((e) => {
+  await scene(open, call, { scheme, post }).catch((e) => {
     throw new Error(`${name}, ${scheme}: ${e.message}`);
   });
 }
@@ -643,4 +647,71 @@ async function closePlayer(page) {
   await page.waitForTimeout(1000);
   const close = page.getByRole('button', { name: WORDS.closePlayer }).last();
   if (await close.isVisible()) await close.click();
+}
+
+/** A newsletter one pays for: its first lines, the letters from the mailbox, and the browser extension on its site. */
+async function paid(open, call, { scheme, post }) {
+  const at = site(PAID.slug), address = 'robin@robin.example', [title, next] = PAID.articles.map((a) => a[1]);
+  await call('POST', '/sources', { url: `${at}/feed.xml`, folder: 'Work' });
+  const { page, take, button } = await open();
+  const read = async (shot) => {
+    await page.goto('/');
+    await button('Work').first().click();
+    await button(title).first().click();
+    await page.locator('p', { hasText: 'A colleague invites you' }).last().waitFor();
+    await take(shot);
+  };
+  await read('first');
+
+  const mail = mailbox(post, LETTERS);
+  await page.goto('/sources');
+  await button(WORDS.add).first().click();
+  await page.getByText('Newsletter', { exact: true }).last().click();
+  await page.getByPlaceholder('name@example.com').fill(address);
+  await page.locator('input[type=password]').fill('an app password');
+  await page.getByRole('button', { name: 'Connect', exact: true }).click();
+  await page.getByText(PAID.name).last().waitFor();
+  await page.getByText('Harbour Books').click(); // a shop's letters stay in the mail
+  await take('mail');
+  mail.close();
+
+  // The extension in a browser of its own. A test cannot answer the browser's question, so this copy may already open the site.
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'read-extension-')), copy = path.join(dir, 'extension');
+  fs.cpSync(process.env.OTR_EXTENSION, copy, { recursive: true });
+  const manifest = path.join(copy, 'manifest.json');
+  fs.writeFileSync(manifest, JSON.stringify({ ...JSON.parse(fs.readFileSync(manifest, 'utf8')), host_permissions: [`${at}/*`, `${APP}/*`] }));
+  const { secret: token } = await call('POST', '/tokens', { name: 'Browser extension' });
+  const own = await chromium.launchPersistentContext(path.join(dir, 'profile'), { ...(process.env.CHROMIUM ? { executablePath: process.env.CHROMIUM } : { channel: 'chromium' }), viewport: { width: 1280, height: 800 }, deviceScaleFactor: 2, colorScheme: scheme, locale: 'en-US', args: [`--disable-extensions-except=${copy}`, `--load-extension=${copy}`] });
+  try {
+    const worker = own.serviceWorkers()[0] ?? (await own.waitForEvent('serviceworker'));
+    await until('the extension', () => worker.evaluate(() => !!globalThis.chrome?.storage));
+    await worker.evaluate((kept) => chrome.storage.local.set(kept), { address: APP, token });
+    const [name, value] = PAID.member.split('=');
+    await own.addCookies([{ name, value, url: at }]);
+    const letter = own.pages()[0];
+    const visit = (name) => letter.goto(`${at}/${name.toLowerCase().replace(/ /g, '-')}`);
+    await visit(title);
+    // Playwright cannot see the extension's own window: here it is a tab, told that the letter is the page in front.
+    const popup = await own.newPage();
+    await popup.addInitScript((url) => {
+      const all = chrome.tabs.query.bind(chrome.tabs);
+      chrome.tabs.query = () => all({ url });
+    }, `${at}/*`);
+    await popup.goto(new URL('/popup.html', worker.url()).href);
+    await popup.getByText('Saved under Later').waitFor();
+    await popup.locator('#always').check();
+    await popup.waitForTimeout(500);
+    const [under, over] = [await letter.screenshot(), await popup.locator('body').screenshot()].map((b) => `data:image/png;base64,${b.toString('base64')}`);
+    await visit(next); // from now on, opening an article is enough
+    await until('the next article, whole', async () => JSON.stringify(await call('GET', `/items?q=${encodeURIComponent('again in June')}&show=all`)).includes(next));
+    // The popup is a window of the browser, which a picture of the page leaves out: here it is where the browser shows it.
+    const both = await own.newPage();
+    await both.setContent(`<body style="margin:0"><img src="${under}" style="width:1280px;display:block"><img src="${over}" style="position:fixed;top:8px;right:24px;width:320px;border-radius:12px;box-shadow:0 0 0 1px #0002,0 12px 40px #0006">`);
+    await both.waitForTimeout(300);
+    await both.screenshot({ path: path.join(out, `learn-paid-site-${scheme}.png`) });
+  } finally {
+    await own.close();
+    fs.rmSync(dir, { recursive: true, force: true });
+  }
+  await read('whole');
 }

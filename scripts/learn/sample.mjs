@@ -363,8 +363,32 @@ export async function podcasts(call) {
   await at(PODCAST.title, 131, PODCAST.seconds);
 }
 
-/** What the made-up web answers at an address: a source's feed, an article's page, or nothing. */
-export function answer(url) {
+/** A newsletter whose articles are whole only for who pays: its feed and its pages give the others the first lines. */
+export const PAID = {
+  slug: 'quiet-desk', name: 'The Quiet Desk', member: 'reader=robin', articles: [
+    [6, 'How to say no to a meeting', [
+      'A colleague invites you to an hour on Thursday. There is no agenda, there are nine people, and you know you will say nothing. Most of us accept, because a no feels like a judgement on the person who asked.',
+      'It is easier when the no comes with something. Ask what should be decided, and offer to write your answer before Thursday. Half of the time the answer is all they needed, and the hour goes back to nine people.',
+      'When you do have to be there, ask to come for your part. “I can join for the first fifteen minutes” is a sentence nobody has ever refused me.',
+      'The hard case is the meeting that repeats. Nobody remembers who wanted it, so nobody ends it. Propose to skip it twice, and to look at what went wrong without it. In four years, I have brought back only one.',
+      'What to write, word for word: “Thank you for asking me. What do we need to decide? I can send you my view by Wednesday, and if you still want to talk, I am free after two.”',
+    ]],
+    [80, 'The first week of a new manager', [
+      'Do not change anything in the first week. Ask every person the same three questions, and write down the answers in their words.',
+      'The three questions are what works, what does not, and what they would do tomorrow if nobody could stop them. The third is the one to read again in June.',
+    ]],
+  ],
+};
+/** The newsletters in the sample mailbox: [days ago, sender, address, subject, html]. */
+export const LETTERS = [
+  ...[2, 9, 16, 23, 29].map((d, i) => [d, PAID.name, 'letters@quiet-desk.example', ['What a good one-to-one leaves out', 'Notes that somebody else can read', 'The day with nothing in it', 'Asking for help, early', 'A list of what I stopped doing'][i]]),
+  ...[1, 8, 15, 22, 29].map((d, i) => [d, 'Slow Kitchen', 'hello@slow-kitchen.example', ['Soup for a Tuesday', 'What to do with one leek', 'The good knife', 'Rice, again', 'Lentils in ten minutes'][i]]),
+  ...[5, 19].map((d, i) => [d, 'Harbour Books', 'shop@harbour-books.example', ['New on the shelf', 'Signed copies'][i]]),
+  [12, 'Two Feathers', 'post@two-feathers.example', 'Birds of the month'],
+].map((l) => [...l, `<p>${l[3]}.</p>`]);
+
+/** What the made-up web answers at an address: a source's feed, an article's page, or nothing. `cookie` is what a browser sends with it. */
+export function answer(url, cookie = '') {
   const { hostname, pathname } = new URL(url);
   const slug = hostname.replace('.example', '');
   const [, page, ...rest] = pathname.split('/');
@@ -372,6 +396,7 @@ export function answer(url) {
     const body = school([page, ...rest].join('/'));
     return body && { type: 'text/html; charset=utf-8', body };
   }
+  if (slug === PAID.slug) return letter(page, cookie.includes(PAID.member));
   if (page === 'art') return ART[rest[0]?.replace('.svg', '')] && { type: 'image/svg+xml', body: ART[rest[0].replace('.svg', '')] };
   if (slug === PODCAST.slug) return podcast(page);
   const show = SHOWS.find((s) => s.slug === slug);
@@ -384,6 +409,17 @@ export function answer(url) {
   if (!found) return undefined;
   const [, title, text] = found;
   return { type: 'text/html; charset=utf-8', body: `<!doctype html><html lang="en"><title>${esc(title)}</title><article><h1>${esc(title)}</h1>${text.map((p) => `<p>${esc(p)}</p>`).join('')}</article></html>` };
+}
+
+/** The site of the paid newsletter: all of an article to who is signed in, its first lines to the others. */
+function letter(page, member) {
+  const { slug, name, articles } = PAID;
+  if (page === 'feed.xml') return { type: 'application/rss+xml', body: rss({ slug, name, articles: articles.map(([hours, title, text]) => [hours, title, text.slice(0, 1)]) }) };
+  const found = articles.find(([, title]) => slugOf(title) === page);
+  if (!found) return undefined;
+  const [, title, text] = found;
+  const end = member ? '' : '<aside>The rest of this letter is for subscribers.</aside>';
+  return { type: 'text/html; charset=utf-8', body: `<!doctype html><html lang="en"><head><meta charset="utf-8"><title>${esc(title)}</title><style>:root{color-scheme:light dark}body{margin:0;background:light-dark(#fbf7f0,#1d1a17);color:light-dark(#2b2520,#ece5dc);font:20px/1.65 Georgia,serif}header{display:flex;justify-content:space-between;padding:22px 40px;border-bottom:1px solid light-dark(#e4dacb,#3a342d);font:600 17px Inter,sans-serif}header span{font-weight:400;opacity:.7}article{max-width:640px;margin:56px auto}h1{font-size:44px;line-height:1.15;margin:0 0 12px}aside{padding:20px;border:1px solid}</style></head><body><header>${esc(name)}<span>${member ? 'Subscriber: Robin' : 'Subscribe'}</span></header><article><h1>${esc(title)}</h1>${text.slice(0, member ? undefined : 1).map((p) => `<p>${esc(p)}</p>`).join('')}${end}</article></body></html>` };
 }
 
 function rss(source) {

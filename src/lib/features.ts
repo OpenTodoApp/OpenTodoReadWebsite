@@ -85,6 +85,8 @@ export const GROUPS: Group[] = [
         access: { api: ['GET /api/v1/watchers', 'POST /api/v1/watchers'], mcp: ['watch', 'change_watcher', 'list_watchers', 'watcher_news'], cli: ['otr watch WORDS', 'otr watch -news ID', 'otr watch ID -notify on'] } },
       { id: 'newsletters', title: 'Newsletters, out of your inbox', text: 'Connect your mailbox once and choose which newsletters to follow; Read only reads, never moves or deletes.', guide: 'newsletters', icon: 'inbox',
         access: { api: ['GET /api/v1/mail', 'POST /api/v1/mail/senders', 'POST /api/v1/mail/check'], mcp: ['mail_newsletters', 'follow_newsletters', 'check_mail'], cli: ['otr mail', 'otr mail -follow ADDRESS', 'otr mail -check'] } },
+      { id: 'paid', title: 'What you pay for, whole', text: 'A subscription that comes by mail arrives whole. For the others, the browser extension gives Read each article as you open it on the site, signed in.', guide: 'sources', icon: 'key-round',
+        access: { api: ['POST /api/v1/saved'], only: 'You are the one signed in, in your browser: Read never has the password or the session.' } },
       { id: 'rules', title: 'Rules, in blocks', text: 'When an article like this arrives, do that. You see what a rule would have taken in the last 30 days.', guide: 'rules', shot: 'phone-rules', alt: 'A rule in blocks on a phone: anywhere contains database, then what to do with it',
         access: { api: ['GET /api/v1/rules', 'POST /api/v1/rules', 'POST /api/v1/rules/preview'], mcp: ['list_rules', 'add_rule', 'preview_rule', 'change_rule', 'rule_suggestions'], cli: ['otr rules', 'otr rules -if title=sqlite -do keep', 'otr rules -suggestions'] } },
       { id: 'fetching', title: 'Fetching and OPML', text: 'How often Read fetches, for all sources or one by one, and OPML in and out.', guide: 'sources', icon: 'download',
@@ -94,8 +96,8 @@ export const GROUPS: Group[] = [
   {
     id: 'connect', title: 'Connect',
     features: [
-      { id: 'opentodo', title: 'Read, then do, in OpenTodo', text: 'What is not for now becomes a task in your own OpenTodo, and done there is read here.', guide: 'opentodo', shot: 'wide-opentodo', alt: 'Settings, OpenTodo: three steps and the address and token of your OpenTodo', wide: true,
-        access: { api: ['GET /api/v1/opentodo', 'PUT /api/v1/opentodo/choices', 'POST /api/v1/items/{id}/opentodo', 'POST /api/v1/opentodo/sync'], mcp: ['opentodo_link', 'send_to_opentodo', 'set_opentodo_choices', 'sync_opentodo'], cli: ['otr opentodo', 'otr opentodo ID', 'otr opentodo -sync'] } },
+      { id: 'opentodo', title: 'Read, then do, in OpenTodo', text: 'What is not for now becomes a task in your own OpenTodo, and done there is read here. Your other apps are one press away, at the foot of the sidebar.', guide: 'opentodo', shot: 'wide-opentodo', alt: 'Settings, OpenTodo: three steps and the address and token of your OpenTodo', wide: true,
+        access: { api: ['GET /api/v1/opentodo', 'PUT /api/v1/opentodo/choices', 'POST /api/v1/items/{id}/opentodo', 'POST /api/v1/opentodo/sync', 'GET /api/v1/opentodo/apps'], mcp: ['opentodo_link', 'send_to_opentodo', 'set_opentodo_choices', 'sync_opentodo'], cli: ['otr opentodo', 'otr opentodo ID', 'otr opentodo -sync'] } },
       { id: 'claude', title: 'Read in Claude', text: 'Ask Claude about what you follow and kept, on the web, computer and phone, or in Claude Code with a plugin.', guide: '/docs/claude/', icon: 'bot',
         access: { mcp: ['skills/opentodo-read-mcp'], cli: ['otr skill', 'otr skill -mcp'] } },
       { id: 'ai', title: 'Your AI, or none at all', text: 'Anthropic, OpenAI, Gemini or a local model with Ollama, or none: Read still works without one. A slow one at home can take up to an hour.', guide: 'ai', icon: 'sparkles',
