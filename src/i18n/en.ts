@@ -128,6 +128,8 @@ export const en = {
     description: 'What the Read apps, the demo and this website do with your data: the apps talk only to the server you choose, and nothing is sent to the developer or to third parties.',
     h1: 'What you read stays on your server.',
     lede: 'OpenTodo Read is software you run yourself. The developer runs no service that your reading passes through, and the apps send nothing to the developer or to anyone else. This policy covers the Android and iPhone apps, the server software, the public demo and this website. Last updated on {date}.',
+    who: 'Who is responsible',
+    whoHtml: 'Responsible for the data of this website and the public demo: {who}, {email}. The full legal notice is in the <a href="{impressum}">Impressum</a>.',
     apps: 'The Android and iPhone apps',
     appsHtml: [
       '<strong>Where your data goes:</strong> only to the Read server whose address you enter when you first open the app, or to the public demo if you choose it. That server is run by you, not by the developer.',
