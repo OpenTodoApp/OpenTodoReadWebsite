@@ -1,13 +1,13 @@
 {
-  "release": "0.7.0",
-  "recordedOn": "2026-12-25",
+  "release": "0.10.0",
+  "recordedOn": "2026-12-28",
   "files": [
     {
       "name": "a-tour-of-read.mp4",
       "kind": "video",
-      "bytes": 4516591,
-      "sha256": "cc8991f832b5a6174d58e71d2a88535469fc5993bce69729659d1fa50dcfbfec",
-      "duration": 73.2,
+      "bytes": 4466546,
+      "sha256": "ef6ba30be3b134fd18eb6833a4a1a9f94b4fd7554c2d568f4a40d6402d2e655b",
+      "duration": 78.7,
       "cues": [
         {
           "from": 0,
@@ -21,53 +21,53 @@
         },
         {
           "from": 16.5,
-          "to": 24.8,
-          "text": "Listen. Press a line, and the episode plays from there."
+          "to": 26.717,
+          "text": "Library. What you opened, put off or kept, in one place."
         },
         {
-          "from": 24.8,
-          "to": 30.9,
+          "from": 26.717,
+          "to": 37.117,
+          "text": "Podcasts. Press a line, and the episode plays from there."
+        },
+        {
+          "from": 37.117,
+          "to": 43.217,
           "text": "Watchers. Follow a word across all your sources."
         },
         {
-          "from": 30.9,
-          "to": 39.9,
+          "from": 43.217,
+          "to": 52.217,
           "text": "Rules. Podcasts can wait for the weekend."
         },
         {
-          "from": 39.9,
-          "to": 46.9,
+          "from": 52.217,
+          "to": 59.217,
           "text": "Today. A page to start from. The rest is in Explore."
         },
         {
-          "from": 46.9,
-          "to": 53.717,
-          "text": "Memory. Find what you kept, months later."
-        },
-        {
-          "from": 53.717,
-          "to": 61.917,
+          "from": 59.217,
+          "to": 67.417,
           "text": "Galaxy. What your sources write about, on a map."
         },
         {
-          "from": 61.917,
-          "to": 69.617,
+          "from": 67.417,
+          "to": 75.117,
           "text": "On your phone. Swipe for later, tap to read."
         },
         {
-          "from": 69.617,
-          "to": 72.817,
+          "from": 75.117,
+          "to": 78.317,
           "text": "OpenTodo Read. A reader you host yourself. Open source. read.open-todo.app"
         }
       ],
-      "transcript": "Everything. All you follow, by folder or in one list. Explore, with an article from a source seldom opened and two from each folder. Then the list of all new articles scrolls. Read. Highlight a line, write beside it. An article opens on the whole window. Two sentences are selected, and a note stays beside them in the margin. Listen. Press a line, and the episode plays from there. Listen shows a new episode and the articles of today. The episode opens with what is said in it, and plays from a paragraph. Watchers. Follow a word across all your sources. The watcher Harbour Street lists two articles from two sources. One of them opens. Rules. Podcasts can wait for the weekend. A rule is put together from blocks: when a podcast arrives, put it off until the weekend. Beside it are the episodes it would have taken. Today. A page to start from. The rest is in Explore. Today, with one large article and four smaller ones, a sentence highlighted in April, and the way to all the rest. Memory. Find what you kept, months later. A search for heat pump finds the kept articles, then a page gathers the highlights, notes and articles about it. Galaxy. What your sources write about, on a map. A map of articles with a dozen themes. Night train opens, then one of its articles, joined to the closest ones. On your phone. Swipe for later, tap to read. On a phone, an article is swiped to later in the list of everything, and another one opens. OpenTodo Read. A reader you host yourself. Open source. read.open-todo.app"
+      "transcript": "Everything. All you follow, by folder or in one list. Explore, with an article from a source seldom opened and two from each folder. Then the list of all new articles scrolls. Read. Highlight a line, write beside it. An article opens on the whole window. Two sentences are selected, and a note stays beside them in the margin. Library. What you opened, put off or kept, in one place. The library lists the articles of today and yesterday, each with a word that says where it is, then those kept. A search for heat pump finds articles read months ago, and a page gathers the highlights and notes about it. Podcasts. Press a line, and the episode plays from there. Podcasts opens on the episode left halfway, then the covers of six podcasts and the new episodes by the day. One episode opens with what is said in it, and plays from a paragraph. Watchers. Follow a word across all your sources. The watcher Harbour Street lists two articles from two sources. One of them opens. Rules. Podcasts can wait for the weekend. A rule is put together from blocks: when a podcast arrives, put it off until the weekend. Beside it are the episodes it would have taken. Today. A page to start from. The rest is in Explore. Today, with one large article and four smaller ones, a sentence highlighted in April, and the way to all the rest. Galaxy. What your sources write about, on a map. A map of articles with a dozen themes. Night train opens, then one of its articles, joined to the closest ones. On your phone. Swipe for later, tap to read. On a phone, an article is swiped to later in the list of everything, and another one opens. OpenTodo Read. A reader you host yourself. Open source. read.open-todo.app"
     },
     {
       "name": "a-tour-of-read.webm",
       "kind": "video",
-      "bytes": 4796725,
-      "sha256": "52b59acc51de919886e32b23ac9d7612329a31d1dd622db72129a0a3603ce5cc",
-      "duration": 73.2,
+      "bytes": 4878528,
+      "sha256": "412ede85037ce0f78aa102ced21e01005f0d6244e0bf55dadfe72b58a63e379c",
+      "duration": 78.7,
       "cues": [
         {
           "from": 0,
@@ -81,58 +81,58 @@
         },
         {
           "from": 16.5,
-          "to": 24.8,
-          "text": "Listen. Press a line, and the episode plays from there."
+          "to": 26.717,
+          "text": "Library. What you opened, put off or kept, in one place."
         },
         {
-          "from": 24.8,
-          "to": 30.9,
+          "from": 26.717,
+          "to": 37.117,
+          "text": "Podcasts. Press a line, and the episode plays from there."
+        },
+        {
+          "from": 37.117,
+          "to": 43.217,
           "text": "Watchers. Follow a word across all your sources."
         },
         {
-          "from": 30.9,
-          "to": 39.9,
+          "from": 43.217,
+          "to": 52.217,
           "text": "Rules. Podcasts can wait for the weekend."
         },
         {
-          "from": 39.9,
-          "to": 46.9,
+          "from": 52.217,
+          "to": 59.217,
           "text": "Today. A page to start from. The rest is in Explore."
         },
         {
-          "from": 46.9,
-          "to": 53.717,
-          "text": "Memory. Find what you kept, months later."
-        },
-        {
-          "from": 53.717,
-          "to": 61.917,
+          "from": 59.217,
+          "to": 67.417,
           "text": "Galaxy. What your sources write about, on a map."
         },
         {
-          "from": 61.917,
-          "to": 69.617,
+          "from": 67.417,
+          "to": 75.117,
           "text": "On your phone. Swipe for later, tap to read."
         },
         {
-          "from": 69.617,
-          "to": 72.817,
+          "from": 75.117,
+          "to": 78.317,
           "text": "OpenTodo Read. A reader you host yourself. Open source. read.open-todo.app"
         }
       ],
-      "transcript": "Everything. All you follow, by folder or in one list. Explore, with an article from a source seldom opened and two from each folder. Then the list of all new articles scrolls. Read. Highlight a line, write beside it. An article opens on the whole window. Two sentences are selected, and a note stays beside them in the margin. Listen. Press a line, and the episode plays from there. Listen shows a new episode and the articles of today. The episode opens with what is said in it, and plays from a paragraph. Watchers. Follow a word across all your sources. The watcher Harbour Street lists two articles from two sources. One of them opens. Rules. Podcasts can wait for the weekend. A rule is put together from blocks: when a podcast arrives, put it off until the weekend. Beside it are the episodes it would have taken. Today. A page to start from. The rest is in Explore. Today, with one large article and four smaller ones, a sentence highlighted in April, and the way to all the rest. Memory. Find what you kept, months later. A search for heat pump finds the kept articles, then a page gathers the highlights, notes and articles about it. Galaxy. What your sources write about, on a map. A map of articles with a dozen themes. Night train opens, then one of its articles, joined to the closest ones. On your phone. Swipe for later, tap to read. On a phone, an article is swiped to later in the list of everything, and another one opens. OpenTodo Read. A reader you host yourself. Open source. read.open-todo.app"
+      "transcript": "Everything. All you follow, by folder or in one list. Explore, with an article from a source seldom opened and two from each folder. Then the list of all new articles scrolls. Read. Highlight a line, write beside it. An article opens on the whole window. Two sentences are selected, and a note stays beside them in the margin. Library. What you opened, put off or kept, in one place. The library lists the articles of today and yesterday, each with a word that says where it is, then those kept. A search for heat pump finds articles read months ago, and a page gathers the highlights and notes about it. Podcasts. Press a line, and the episode plays from there. Podcasts opens on the episode left halfway, then the covers of six podcasts and the new episodes by the day. One episode opens with what is said in it, and plays from a paragraph. Watchers. Follow a word across all your sources. The watcher Harbour Street lists two articles from two sources. One of them opens. Rules. Podcasts can wait for the weekend. A rule is put together from blocks: when a podcast arrives, put it off until the weekend. Beside it are the episodes it would have taken. Today. A page to start from. The rest is in Explore. Today, with one large article and four smaller ones, a sentence highlighted in April, and the way to all the rest. Galaxy. What your sources write about, on a map. A map of articles with a dozen themes. Night train opens, then one of its articles, joined to the closest ones. On your phone. Swipe for later, tap to read. On a phone, an article is swiped to later in the list of everything, and another one opens. OpenTodo Read. A reader you host yourself. Open source. read.open-todo.app"
     },
     {
       "name": "a-tour-of-read-poster.jpg",
       "kind": "poster",
-      "bytes": 112689,
-      "sha256": "7c31eb8f72b3bd1036b2d106380bd5570c923191bd2ff0d0e796e477b9852d32"
+      "bytes": 104754,
+      "sha256": "0ddeda284849e04c1ea2ec48ff3f6067d7ac492a2bbbf4e68221d577376ba70f"
     },
     {
       "name": "a-tour-of-read.en.vtt",
       "kind": "captions",
-      "bytes": 844,
-      "sha256": "c0bf75c94a6474bb1ac0cc5dade84c4f5c30d983e2f0211d360461dd9c80250c"
+      "bytes": 861,
+      "sha256": "34eb52e110db2f720019193071f9d333bcd555c7782a5522731cd406836b9db4"
     }
   ]
 }

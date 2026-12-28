@@ -22,7 +22,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { DatabaseSync } from 'node:sqlite';
 import { chromium } from '@playwright/test';
-import { CUP, KEPT, LONG, MANUAL, PODCAST, SCHOOL, SHOWS, SOURCES, TOGETHER, TOUCHED, answer, clippingsFile, readerFiles, pocketFile, site } from './sample.mjs';
+import { CUP, KEPT, LONG, MANUAL, SCHOOL, SOURCES, TOGETHER, TOUCHED, answer, clippingsFile, podcasts, readerFiles, pocketFile, site } from './sample.mjs';
 import { STARS } from './stars.mjs';
 
 const bin = process.env.OTR_BIN;
@@ -636,16 +636,6 @@ async function reader(open) {
   await page.goto('/library?show=toread');
   await page.waitForTimeout(800);
   await take('later');
-}
-
-/** Follows the podcasts, with one episode left halfway and one hardly begun. */
-async function podcasts(call) {
-  for (const show of [PODCAST, ...SHOWS]) await call('POST', '/sources', { url: `${site(show.slug)}/feed.xml`, folder: 'Podcasts' });
-  const { items } = await call('GET', '/items?show=episodes&limit=100');
-  const at = (title, position, duration, finished = false) => call('PATCH', `/items/${items.find((i) => i.title === title).id}`, { position, duration, finished });
-  for (const [title, minutes] of [['Soup, in five questions', 12], ['The last lighthouse keeper', 81], ['Two sisters and one bookshop', 58], ['Three in the morning at the bakery', 36]]) await at(title, minutes * 60, minutes * 60, true);
-  await at('The piano that moved in at night', 540, 27 * 60);
-  await at(PODCAST.title, 131, PODCAST.seconds);
 }
 
 /** The player at the foot of the page holds the last episode until it is closed. */

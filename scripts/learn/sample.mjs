@@ -353,6 +353,16 @@ const published = (source) => [
 /** Each publication has a site of its own; `.example` belongs to nobody (shoot.mjs says how it leads here). */
 export const site = (slug) => `http://${slug}.example`;
 
+/** Follows the podcasts, with one episode left halfway and one hardly begun. */
+export async function podcasts(call) {
+  for (const show of [PODCAST, ...SHOWS]) await call('POST', '/sources', { url: `${site(show.slug)}/feed.xml`, folder: 'Podcasts' });
+  const { items } = await call('GET', '/items?show=episodes&limit=100');
+  const at = (title, position, duration, finished = false) => call('PATCH', `/items/${items.find((i) => i.title === title).id}`, { position, duration, finished });
+  for (const [title, minutes] of [['Soup, in five questions', 12], ['The last lighthouse keeper', 81], ['Two sisters and one bookshop', 58], ['Three in the morning at the bakery', 36]]) await at(title, minutes * 60, minutes * 60, true);
+  await at('The piano that moved in at night', 540, 27 * 60);
+  await at(PODCAST.title, 131, PODCAST.seconds);
+}
+
 /** What the made-up web answers at an address: a source's feed, an article's page, or nothing. */
 export function answer(url) {
   const { hostname, pathname } = new URL(url);
