@@ -123,6 +123,8 @@ export const it: Words = {
     description: 'Che cosa fanno dei tuoi dati le app di Read, la demo e questo sito: le app parlano solo con il server che scegli, e niente va a chi le sviluppa né a terzi.',
     h1: 'Quello che leggi resta sul tuo server.',
     lede: 'OpenTodo Read è un software che fai girare tu. Chi lo sviluppa non gestisce nessun servizio da cui passino le tue letture, e le app non mandano niente a chi le sviluppa né ad altri. Questa informativa riguarda le app per Android e iPhone, il server, la demo pubblica e questo sito. Ultimo aggiornamento: {date}.',
+    who: 'Chi è responsabile',
+    whoHtml: 'Titolare del trattamento dei dati di questo sito e della demo pubblica: {who}, {email}. Le note legali complete sono nell’<a href="{impressum}">Impressum</a>.',
     apps: 'Le app per Android e iPhone',
     appsHtml: [
       '<strong>Dove vanno i tuoi dati:</strong> solo al server di Read di cui scrivi l’indirizzo la prima volta che apri l’app, o alla demo pubblica se la scegli. Quel server lo gestisci tu, non chi sviluppa l’app.',
