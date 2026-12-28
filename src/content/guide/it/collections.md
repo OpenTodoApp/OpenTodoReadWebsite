@@ -29,9 +29,13 @@ Apri una raccolta e scegli **Condividi come feed**, il pulsante accanto al nome,
 
 Una raccolta condivisa ha lo stesso segno in [Esplora](/it/docs/guide/explore/). Perché il feed arrivi a chi è fuori casa, il server deve essere raggiungibile da lì. La demo pubblica non condivide niente.
 
-## Raccolta, categoria o rotta?
+## Quello che era una rotta
 
-Una raccolta riunisce articoli da leggere o da ritrovare presto. Una categoria ordina ciò che conservi per sempre nella [memoria](/it/docs/guide/memory/). Una [rotta](/it/docs/guide/routes/) dice come un articolo conservato ti ha portato a un altro.
+Le versioni precedenti avevano le rotte, che mettevano gli articoli uno dopo l’altro. Ognuna ora è una raccolta con il suo nome, elencata nello stesso ordine, con il numero di ogni articolo sulla sua riga. Un articolo che ci aggiungi viene per ultimo. Quello che avevi scritto lungo la rotta è nelle note dei suoi articoli, nella tua [memoria](/it/docs/guide/memory/).
+
+## Raccolta o categoria?
+
+Una raccolta riunisce articoli da leggere o da ritrovare presto. Una categoria ordina ciò che conservi per sempre nella [memoria](/it/docs/guide/memory/).
 
 ## Da altre parti
 

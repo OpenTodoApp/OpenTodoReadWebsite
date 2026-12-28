@@ -11,6 +11,7 @@
 //
 //   127.0.0.1 warm-house.example slow-kitchen.example plain-systems.example on-call.example harbour-post.example two-wheels.example field-letter.example the-long-view.example old-mill-school.example low-tide-radio.example the-long-table.example
 //   127.0.0.1 the-slow-line.example crumb.example house-notes.example two-feathers.example salt-water.example row-by-row.example street-level.example small-print.example
+//   127.0.0.1 fourth-floor.example night-shift.example next-door.example prime-numbers.example
 //
 // SCHEME=light takes only the light ones, to try a scene out.
 // SERVE=1 leaves the app running after the seed, to look around or to film: the address and the sign-in are printed.
@@ -21,7 +22,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { DatabaseSync } from 'node:sqlite';
 import { chromium } from '@playwright/test';
-import { CUP, KEPT, LONG, MANUAL, PODCAST, ROUTE, SCHOOL, SOURCES, answer, clippingsFile, readerFiles, pocketFile, site } from './sample.mjs';
+import { CUP, KEPT, LONG, MANUAL, PODCAST, SCHOOL, SHOWS, SOURCES, TOGETHER, TOUCHED, answer, clippingsFile, readerFiles, pocketFile, site } from './sample.mjs';
 import { STARS } from './stars.mjs';
 
 const bin = process.env.OTR_BIN;
@@ -33,8 +34,8 @@ const only = process.argv.slice(2);
 const lang = process.env.SHOT_LANG ?? 'en';
 /** What the pictures of the pages look for in the app, in each language. */
 const WORDS = {
-  en: { later: /^Later/, ask: 'Ask or search', search: 'Search what you follow', listen: 'Listen', memory: 'Memory', explore: 'Explore', all: /^All the memory/, find: 'Search texts, highlights and notes', know: /^What do I know about/, yours: 'Your words', add: /^Add a source/, address: 'https://go.dev/blog', look: 'Look', save: 'Save for later', filters: 'Filters', short: 'Under 15 min', podcasts: 'Podcasts', again: 'Go back over a few', soon: 'Soon', while: 'In a while', askMe: 'Ask me this', ok: 'Save', share: 'Share', kept: /^Kept/ },
-  it: { later: /^Più tardi/, ask: 'Chiedi o cerca', search: 'Cerca in quello che segui', listen: 'Ascolta', memory: 'Memoria', explore: 'Esplora', all: /^Tutta la memoria/, find: 'Cerca nel testo, nelle sottolineature e nelle note', know: /^Cosa so di/, yours: 'Le tue parole', add: /^Aggiungi una fonte/, address: 'https://go.dev/blog', look: 'Guarda', save: 'Salva per dopo', filters: 'Filtri', short: 'Meno di 15 min', podcasts: 'Podcast', again: 'Ripassane qualcuna', soon: 'Presto', while: 'Tra un po’', askMe: 'Chiedimela', ok: 'Salva', share: 'Condividi', kept: /^Conservat/ },
+  en: { later: /^Later/, search: 'Find an article', library: 'Library', explore: 'Explore', all: /^All you kept/, find: 'Search texts, highlights and notes', know: /^What do I know about/, yours: 'Your words', add: /^Add a source/, address: 'https://go.dev/blog', look: 'Look', save: 'Save for later', filters: 'Filters', short: 'Under 15 min', podcasts: 'Podcasts', again: 'Go back over a few', soon: 'Soon', while: 'In a while', askMe: 'Ask me this', ok: 'Save', closePlayer: 'Close the player', share: 'Share', kept: /^Kept/ },
+  it: { later: /^Più tardi/, search: 'Ritrova un articolo', library: 'Libreria', explore: 'Esplora', all: /^Tutti i conservati/, find: 'Cerca nel testo, nelle sottolineature e nelle note', know: /^Cosa so di/, yours: 'Le tue parole', add: /^Aggiungi una fonte/, address: 'https://go.dev/blog', look: 'Guarda', save: 'Salva per dopo', filters: 'Filtri', short: 'Meno di 15 min', podcasts: 'Podcast', again: 'Ripassane qualcuna', soon: 'Presto', while: 'Tra un po’', askMe: 'Chiedimela', ok: 'Salva', closePlayer: 'Chiudi il lettore', share: 'Condividi', kept: /^Conservat/ },
 }[lang];
 /** Nine in the morning somewhere, whatever the time here: "Tonight" is there to choose, and the day's articles are of today. */
 const now = new Date().getUTCHours();
@@ -59,7 +60,7 @@ const until = async (what, ask) => {
 
 try {
   // A scene reads and puts off articles, so each starts from an app of its own.
-  const scenes = Object.entries(lang === 'it' ? { phone, wide } : { phone, wide, five, find, watch, route, school, train, rules, listen, pocket, mute, galaxy, kindle, manual, short, share, reader });
+  const scenes = Object.entries(lang === 'it' ? { phone, wide } : { phone, wide, five, find, watch, together, school, train, rules, listen, pocket, mute, galaxy, kindle, manual, short, share, reader });
   const wanted = scenes.filter(([name]) => !only.length || only.includes(name));
   if (process.env.SERVE) await run('light');
   else for (const scheme of process.env.SCHEME ? [process.env.SCHEME] : ['light', 'dark']) for (const [name, scene] of wanted) await run(scheme, name, scene);
@@ -103,24 +104,27 @@ async function seed(call, data) {
   for (const s of SOURCES) await call('POST', '/sources', { url: `${site(s.slug)}/feed.xml`, folder: s.folder });
   const { items } = await call('GET', '/items?show=all&limit=100');
   const byTitle = (title) => items.find((i) => i.title === title) ?? (() => { throw new Error(`no article "${title}"`); })();
-  const kept = new Map();
+  for (const title of TOGETHER) await call('PUT', `/items/${byTitle(title).id}/labels/${encodeURIComponent('Heat pump')}`);
   const db = new DatabaseSync(path.join(data, 'read.db'));
   db.exec('PRAGMA busy_timeout = 5000');
   for (const [days, , title, , category, marks] of KEPT) {
     const item = byTitle(title);
     const { kept: copy } = await call('POST', '/memory', { itemId: item.id, category });
     for (const [quote, note] of marks) await call('POST', `/memory/${copy.id}/marks`, { quote, note });
-    await call('PATCH', `/items/${item.id}`, { read: true });
-    kept.set(title, copy.id);
+    await call('PATCH', `/items/${item.id}`, { state: 'read' });
     // Only the day changes: the sample is kept today, and the case is about months ago.
     const at = Math.floor(Date.now() / 1000) - days * 86400;
     db.prepare('UPDATE memory SET kept_at = ? WHERE id = ?').run(at, copy.id);
     db.prepare('UPDATE marks SET created_at = ? WHERE memory_id = ?').run(at, copy.id);
+    db.prepare('UPDATE item_states SET read_at = ?, touched_at = ? WHERE item_id = ?').run(at, at, item.id);
+  }
+  for (const [hours, title, change] of TOUCHED) {
+    const { id } = byTitle(title), at = Math.floor(Date.now() / 1000) - hours * 3600;
+    await call('PATCH', `/items/${id}`, change);
+    db.prepare('UPDATE item_states SET read_at = min(read_at, ?), touched_at = ? WHERE item_id = ?').run(at, at, id);
   }
   db.close();
   await call('POST', '/memory/order');
-  const { route } = await call('POST', '/routes', { title: 'Is a heat pump right for our house?' });
-  for (const [title, bond, text] of ROUTE) await call('POST', `/routes/${route.id}/steps`, { keptId: kept.get(title), bond, text });
 }
 
 /** Enough articles for a map: eight more sources. */
@@ -136,6 +140,7 @@ async function shoot(scheme, name, scene, call, storageState) {
     page.setDefaultTimeout(8000);
     await page.goto('/');
     const take = async (shot) => {
+      if (!device.isMobile) await page.mouse.move(1, 1); // no row under the pointer
       await page.waitForTimeout(600);
       await page.screenshot({ path: path.join(out, `${/^(phone|wide)$/.test(name) ? `${shot}${lang === 'en' ? '' : `-${lang}`}` : `learn-${name}${shot && `-${shot}`}`}-${scheme}.png`) });
     };
@@ -150,17 +155,27 @@ async function shoot(scheme, name, scene, call, storageState) {
 async function wide(open, call) {
   const { page, take, button } = await open();
   await take('wide-today');
-  await button(WORDS.memory).first().click();
+  await button(WORDS.library).first().click();
+  await take('wide-library');
+  await page.goto('/memory');
   await take('wide-memory');
   await button(WORDS.explore).first().click();
   await take('wide-explore');
   await page.goto('/settings/opentodo');
   await page.waitForLoadState('networkidle');
   await take('wide-opentodo');
-  await page.goto('/routes');
-  await button(/^Is a heat pump right/).click();
-  await button(/^What a heat pump and a small server/).waitFor();
-  await take('wide-route');
+  await podcasts(call);
+  await page.goto('/podcasts');
+  await page.waitForLoadState('networkidle');
+  await closePlayer(page);
+  await take('wide-podcasts');
+  await button(/^The Long Table/).last().click();
+  await page.getByText('One guest, one table').first().waitFor();
+  await take('wide-podcast');
+  await page.goto('/podcasts');
+  await button(/^The bell that rings/).first().click();
+  await page.getByText('He came at six').waitFor();
+  await take('wide-episode');
   await season(call);
   await page.goto('/galaxy');
   await button(/^Birds/).first().waitFor({ timeout: 60000 });
@@ -179,7 +194,6 @@ async function hold(page, target) {
 
 /** The phone pictures of Home and Features. */
 async function phone(open, call) {
-  await call('POST', '/sources', { url: `${site(PODCAST.slug)}/feed.xml`, folder: 'Curious' });
   const { page, take, button } = await open({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
   const at = async (path, shot) => {
     await page.goto(path);
@@ -194,9 +208,6 @@ async function phone(open, call) {
   await hold(page, button(/^The database that fits/).first());
   await page.getByRole('dialog').waitFor();
   await take('phone-why');
-  await go(WORDS.listen);
-  await button(/^The bell that rings/).first().waitFor();
-  await take('phone-listen');
   await go(WORDS.explore);
   await button('Harbour Street').last().click();
   await take('phone-watcher');
@@ -211,21 +222,20 @@ async function phone(open, call) {
   await button(WORDS.look).click();
   await page.getByText('Winter timetable').first().waitFor();
   await take('phone-add');
-  await go(WORDS.ask);
+  await go(WORDS.search);
   await page.getByPlaceholder(WORDS.search).fill('winter');
   await page.waitForTimeout(800);
   await take('phone-search');
-  await at('/routes');
-  await button(/^Is a heat pump right/).click();
-  await button(/^What a heat pump and a small server/).waitFor();
-  await take('phone-route');
-  await go(WORDS.memory);
+  await at('/memory');
+  await page.getByRole('button', { name: 'Heat pump', exact: true }).click();
+  await take('phone-collection');
+  await at('/memory');
   await button(WORDS.all).click();
   await page.getByPlaceholder(WORDS.find).fill('heat pump');
   await button(WORDS.know).click();
   await page.getByText(WORDS.yours).waitFor();
   await take('phone-know');
-  await go(WORDS.memory);
+  await at('/memory');
   await button(WORDS.all).click();
   await button(/The case for writing/).first().click();
   await page.locator('mark').first().waitFor();
@@ -236,18 +246,19 @@ async function phone(open, call) {
   await button(WORDS.later).last().click();
   await page.mouse.move(195, 5); // else the bar's tip shows where the button was
   await take('phone-later');
-  await go(WORDS.later);
+  await go(WORDS.library);
   await button(WORDS.save).click();
   await page.locator('input[type=file]').setInputFiles(await manualFile());
   await page.getByText('Tern 8 heat pump').first().click();
   await page.getByText('Do not switch it off at night').last().waitFor();
   await take('phone-document');
-  await go(WORDS.ask);
+  await podcasts(call);
+  await go(WORDS.search);
   await button(WORDS.filters).click();
   await page.getByRole('button', { name: WORDS.short, exact: true }).click();
-  await page.getByRole('button', { name: WORDS.podcasts, exact: true }).last().click();
+  await page.locator('button[aria-pressed]').getByText(WORDS.podcasts, { exact: true }).click();
   await take('phone-filters');
-  await go(WORDS.memory);
+  await at('/memory');
   await button(WORDS.again).first().click();
   await page.getByText(WORDS.soon, { exact: true }).waitFor();
   while (!(await page.getByText('On a cold day').last().isVisible())) await button(WORDS.while).click();
@@ -256,7 +267,7 @@ async function phone(open, call) {
   await button('45').click();
   await page.getByRole('button', { name: WORDS.ok, exact: true }).click();
   await take('phone-again');
-  await go(WORDS.memory);
+  await at('/memory');
   await button(WORDS.all).click();
   await button(/The case for writing/).first().click();
   await page.locator('mark').first().waitFor();
@@ -283,9 +294,9 @@ async function five(open) {
 /** You read it somewhere, months ago. */
 async function find(open) {
   const { page, take, button } = await open();
-  await button('Memory').click();
+  await page.goto('/memory');
   await take('front');
-  await page.getByPlaceholder('Search what you kept').fill('heat pump');
+  await page.getByPlaceholder('Find an article').fill('heat pump');
   await button(/What do I know about/).waitFor();
   await take('ask');
   await button(/What do I know about/).click();
@@ -309,27 +320,27 @@ async function watch(open) {
   await take('tell');
 }
 
-/** A decision that takes months: a route through what was kept. */
-async function route(open) {
+/** A decision that takes months: what was kept, put together. */
+async function together(open) {
   const { page, take, button } = await open();
-  await page.goto('/routes');
-  await button(/^Is a heat pump right/).click();
-  await button(/^What a heat pump and a small server/).waitFor();
-  await take('line');
-  await button(/^What a heat pump and a small server/).click();
-  await take('turn');
-  await page.goto('/');
   await button(/^Three winters/).first().click();
-  await button('Keep').click();
-  const card = button(/^Is a heat pump right/);
-  await card.waitFor();
-  await take('continue');
-  await card.click();
-  await page.goto('/routes');
-  await button(/^Is a heat pump right/).click();
-  await button('Walk it').click();
-  await button('The stop after').click();
-  await take('walk');
+  const add = page.getByPlaceholder('+ Collection');
+  await add.fill('Heat pump');
+  await add.press('Enter');
+  await button(/Heat pump/).last().waitFor();
+  await add.blur();
+  await page.mouse.move(640, 400);
+  await page.mouse.wheel(0, 900);
+  await take('collect');
+  await page.goto('/memory');
+  await button(/^All you kept/).click();
+  await page.getByText('What a heat pump and a small server').first().click();
+  await page.locator('mark').first().waitFor();
+  await take('but');
+  await page.goto('/memory');
+  await page.getByRole('button', { name: 'Heat pump', exact: true }).click();
+  await page.waitForTimeout(800);
+  await take('line');
 }
 
 /** A site without a feed: Read follows its page of news. */
@@ -377,8 +388,8 @@ async function train(open) {
   await page.getByRole('article').getByText('Would we do it again').waitFor();
   await take('read');
   await page.goBack();
-  await button('Memory').first().click();
-  await button(/^All the memory/).click();
+  await button('Library').first().click();
+  await page.getByRole('button', { name: 'Kept', exact: true }).click();
   await page.getByText('The case for writing in the margins').first().click();
   await page.locator('mark').first().waitFor();
   await take('memory');
@@ -387,7 +398,7 @@ async function train(open) {
 /** The links saved in Pocket for years, from the file it gave. */
 async function pocket(open) {
   const { page, take, button } = await open();
-  await button('Memory').first().click();
+  await page.goto('/memory');
   await button('Keep a web page').click();
   await page.locator('input[type=file]').setInputFiles({ name: 'pocket.zip', mimeType: 'application/zip', buffer: pocketFile() });
   await button('Bring them in').waitFor();
@@ -407,7 +418,7 @@ async function pocket(open) {
 
 /** A podcast to read, an article to hear. */
 async function listen(open, call) {
-  await call('POST', '/sources', { url: `${site(PODCAST.slug)}/feed.xml`, folder: 'Curious' });
+  await podcasts(call);
   const { page, context, take, button } = await open();
   // This browser has no voice of its own, as a phone or a laptop has: one that only says when it speaks stands in.
   await context.addInitScript(() => {
@@ -420,19 +431,19 @@ async function listen(open, call) {
     Object.defineProperty(window, 'speechSynthesis', { value: synth });
     window.SpeechSynthesisUtterance = class { constructor(text) { this.text = text; } };
   });
-  await page.reload();
-  await button('Listen').first().click();
-  await button(/^The bell that rings/).first().waitFor();
+  await page.goto('/podcasts');
+  await closePlayer(page);
   await take('place');
   await button(/^The bell that rings/).first().click();
-  await page.getByText('It is five to six').waitFor();
+  await page.getByText('He came at six').waitFor();
   await take('read');
-  await page.getByText('He came at six').click();
+  await page.getByText('So it stayed').click();
   await page.waitForTimeout(2000);
   await take('follow');
-  await button('Close the player').first().click();
-  await button('Back').first().click();
-  await button(/A loaf that waits/).last().click();
+  await page.goto('/');
+  await closePlayer(page);
+  await button(/^Three winters/).first().click();
+  await button('Listen').first().click();
   await page.waitForTimeout(1000);
   await take('article');
 }
@@ -480,8 +491,8 @@ async function rules(open, call) {
   await button('Create the rule').click();
   await page.waitForTimeout(1500);
   await take('list');
-  await page.goto('/');
-  await button('Later').first().click();
+  await page.goto('/podcasts');
+  await page.getByText('For later').first().scrollIntoViewIfNeeded();
   await page.waitForTimeout(800);
   await take('later');
 }
@@ -505,7 +516,7 @@ async function galaxy(open, call) {
 /** What was underlined on a Kindle, brought in and gone back over. */
 async function kindle(open) {
   const { page, take, button } = await open();
-  await button('Memory').first().click();
+  await page.goto('/memory');
   await button('Keep a web page').click();
   await page.locator('input[type=file]').setInputFiles({ name: 'My Clippings.txt', mimeType: 'text/plain', buffer: clippingsFile() });
   await page.getByText(/new highlights/).waitFor();
@@ -538,7 +549,7 @@ async function manualFile() {
 async function manual(open) {
   const file = await manualFile();
   const { page, take, button } = await open();
-  await button('Later').first().click();
+  await button('Library').first().click();
   await button('Save for later').click();
   await take('add');
   await page.locator('input[type=file]').setInputFiles(file);
@@ -568,9 +579,9 @@ async function manual(open) {
 
 /** A short ride: only the episodes that fit in it, kept as a view. */
 async function short(open, call) {
-  await call('POST', '/sources', { url: `${site(LONG.slug)}/feed.xml`, folder: 'Podcasts' });
-  await call('POST', '/sources', { url: `${site(PODCAST.slug)}/feed.xml`, folder: 'Podcasts' });
+  await podcasts(call);
   const { page, take, button } = await open();
+  await closePlayer(page);
   await button('Explore').first().click();
   await button('Everything').first().click();
   await button('Filters').click();
@@ -588,8 +599,8 @@ async function short(open, call) {
 /** What you underlined, for a friend. */
 async function share(open) {
   const { page, take, button } = await open();
-  await button('Memory').first().click();
-  await button(/^All the memory/).click();
+  await page.goto('/memory');
+  await button(/^All you kept/).click();
   await page.getByText('Does an old house need').first().click();
   await page.locator('mark').first().waitFor();
   await button('Kept').click();
@@ -613,7 +624,7 @@ async function share(open) {
 async function reader(open) {
   const files = readerFiles((await manualFile()).buffer);
   const { page, take, button } = await open();
-  await button('Memory').first().click();
+  await page.goto('/memory');
   await button('Keep a web page').click();
   await page.locator('input[type=file]').setInputFiles(files);
   await button('Bring them in').waitFor();
@@ -622,8 +633,24 @@ async function reader(open) {
   await button('Bring them in').click();
   await page.waitForTimeout(3000);
   await take('after');
-  await page.goto('/');
-  await button('Later').first().click();
+  await page.goto('/library?show=toread');
   await page.waitForTimeout(800);
   await take('later');
+}
+
+/** Follows the podcasts, with one episode left halfway and one hardly begun. */
+async function podcasts(call) {
+  for (const show of [PODCAST, ...SHOWS]) await call('POST', '/sources', { url: `${site(show.slug)}/feed.xml`, folder: 'Podcasts' });
+  const { items } = await call('GET', '/items?show=episodes&limit=100');
+  const at = (title, position, duration, finished = false) => call('PATCH', `/items/${items.find((i) => i.title === title).id}`, { position, duration, finished });
+  for (const [title, minutes] of [['Soup, in five questions', 12], ['The last lighthouse keeper', 81], ['Two sisters and one bookshop', 58], ['Three in the morning at the bakery', 36]]) await at(title, minutes * 60, minutes * 60, true);
+  await at('The piano that moved in at night', 540, 27 * 60);
+  await at(PODCAST.title, 131, PODCAST.seconds);
+}
+
+/** The player at the foot of the page holds the last episode until it is closed. */
+async function closePlayer(page) {
+  await page.waitForTimeout(1000);
+  const close = page.getByRole('button', { name: WORDS.closePlayer }).last();
+  if (await close.isVisible()) await close.click();
 }

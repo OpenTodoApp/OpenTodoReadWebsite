@@ -7,8 +7,8 @@ Most articles can be decided from their title, without opening them. Each row in
 
 ## The choices
 
-- **Open it**: click the row. It opens on the whole window and is marked read. To keep the list beside it on a computer, press `]` or the button at the top of the list.
-- **Later**: it leaves the list and comes back tonight, tomorrow, at the weekend, or stays in **Later** until you have time.
+- **Open it**: click the row. It opens on the whole window, and it is read once you reach its end; until then it is **Started**. To keep the list beside it on a computer, press `]` or the button at the top of the list.
+- **Later**: it leaves the list and comes back tonight, tomorrow, at the weekend, or stays in the [library](/docs/guide/library/), under **To read**, until you have time.
 - **In a collection**: it is filed under a name of [yours](/docs/guide/collections/).
 - **Skip**: it is marked read without being opened.
 
@@ -26,7 +26,7 @@ Leave an article half read and it opens at the same paragraph the next time, on 
 
 ## Listening to an article
 
-The headphones above an article read it aloud, from the paragraph you are at. It is the player of the [podcasts](/docs/guide/sources/): it goes on while you do something else, pauses, skips and changes speed. The paragraph being said stands out; press another to hear from there. Stop, and the article opens at that point on every device. Heard to its end, it is marked read. Code is left out.
+The headphones above an article read it aloud, from the paragraph you are at. It is the player of the [podcasts](/docs/guide/listen/): it goes on while you do something else, pauses, skips and changes speed. The paragraph being said stands out; press another to hear from there. Stop, and the article opens at that point on every device. Heard to its end, it is marked read. Code is left out.
 
 The voice is your device's own, in the article's language: choose another under the title. Read leaves out voices that would send the text to whoever makes them, so nothing leaves the device and it works without a network. If the headphones are not there, the device or its browser has no such voice; most systems let you add some in their settings. The times are a guess from the length of the text.
 
@@ -40,21 +40,21 @@ On a computer, take a row with the mouse and drag it: in place of the sidebar yo
 
 ## Finding what you put off
 
-Everything you put off is in **Later**, in the sidebar; on a phone it is the clock in the bar at the bottom. After you put an article off, **Show** takes you there. Opening one does not take it out of Later: it goes once you reach its end, mark it read or skip it. On a phone, **Read** is beside Later, under the article: it marks it read and takes you back.
+Everything you put off is in the [library](/docs/guide/library/), under **To read**, with what you left halfway. After you put an article off, **Show** takes you there. Opening one does not take it out: it goes once you reach its end, mark it read or skip it. On a phone, **Read** is beside Later, under the article: it marks it read and takes you back.
 
 ## Any page, for later
 
-**+** in **Later** adds a web page by its address, whether or not you follow its site. From a phone, share the page to Read and choose **Read later**. It is an article like the others, in a source called **Saved** that you can rename or put in a folder, and it stays until you remove it.
+**+** in the [library](/docs/guide/library/) adds a web page by its address, whether or not you follow its site. From a phone, share the page to Read and choose **Read later**. It is an article like the others, in a source called **Saved** that you can rename or put in a folder, and it stays until you remove it.
 
-The browser extension saves the page as you see it, also behind a sign-in, and the site is not asked again. One press puts it in Later; then you can keep it, or highlight the words you had selected. It is in the file `opentodo-read-browser-extension.zip` of each [release](https://github.com/OpenTodoApp/OpenTodoRead/releases): unpack it, open your browser’s extensions page, turn on the developer mode and load the folder. It works in Chrome, Edge, Brave and the like. It asks for the address of your Read and a [token](/docs/guide/agents/), and talks only to your Read.
+The browser extension saves the page as you see it, also behind a sign-in, and the site is not asked again. One press puts it among those to read; then you can keep it, or highlight the words you had selected. It is in the file `opentodo-read-browser-extension.zip` of each [release](https://github.com/OpenTodoApp/OpenTodoRead/releases): unpack it, open your browser’s extensions page, turn on the developer mode and load the folder. It works in Chrome, Edge, Brave and the like. It asks for the address of your Read and a [token](/docs/guide/agents/), and talks only to your Read.
 
 ## Videos
 
-The page of a YouTube video, from a channel you follow or saved in **Later**, is an article with its player. YouTube is told nothing until you press it. Save the video with the browser extension and its transcript comes too: read it, highlight it, find its words later. Press a paragraph to watch from there; while the video plays, the text follows. YouTube shows a transcript only to who is on the page, so a video added by its address has none, and some videos have none at all. The words are often written by a machine, and can be wrong.
+The page of a YouTube video, from a channel you follow or saved in the library, is an article with its player. YouTube is told nothing until you press it. Save the video with the browser extension and its transcript comes too: read it, highlight it, find its words later. Press a paragraph to watch from there; while the video plays, the text follows. YouTube shows a transcript only to who is on the page, so a video added by its address has none, and some videos have none at all. The words are often written by a machine, and can be wrong.
 
 ## Books and documents
 
-**+** in **Later** also takes a file: a book (EPUB), a PDF, Markdown, text or a saved web page, up to 50 MB. It is read like any article: Read remembers where you are, finds its words and keeps your highlights. In a book, press a line of the contents to go to its chapter, or the number of a note to go to the note; the note’s own link takes you back. A PDF becomes text that fits your screen, so its figures and formulas are not there: choose **Pages** above it to see the pages as they are, with their number and a zoom, and **Text** to go back to where you were. Selecting, highlighting and following links are in the text. The pages need the connection; the original opens with `v` or from the end of the text. The file is kept as you gave it, also in your backups. A book locked by its shop, or a PDF with a password, cannot be read; a PDF made of pictures of pages has no text to search or highlight, and opens on its pages.
+**+** in the library also takes a file: a book (EPUB), a PDF, Markdown, text or a saved web page, up to 50 MB. It is read like any article: Read remembers where you are, finds its words and keeps your highlights. In a book, press a line of the contents to go to its chapter, or the number of a note to go to the note; the note’s own link takes you back. A PDF becomes text that fits your screen, so its figures and formulas are not there: choose **Pages** above it to see the pages as they are, with their number and a zoom, and **Text** to go back to where you were. Selecting, highlighting and following links are in the text. The pages need the connection; the original opens with `v` or from the end of the text. The file is kept as you gave it, also in your backups. A book locked by its shop, or a PDF with a password, cannot be read; a PDF made of pictures of pages has no text to search or highlight, and opens on its pages.
 
 ## Later or keep?
 
@@ -62,7 +62,7 @@ The page of a YouTube video, from a channel you follow or saved in **Later**, is
 
 ## What you have already read
 
-A source or a folder opens on what is unread. Above its list, **All** shows what you have read too, and **Later** what you put off. When nothing is unread, **Show what you have read** does the same.
+A source or a folder opens on what is unread. Above its list, **All** shows what you have read too. What you pin opens on all of its articles. All you read, wherever it came from, is in the [library](/docs/guide/library/) under **Read**. When nothing is unread, **Show what you have read** does the same.
 
 A list to read shows five articles at a time, then asks whether to go on. To scroll through all of it instead, turn off **Stop every five articles** in **Settings › Appearance** (`otr theme -five off`). Today stays five.
 
@@ -74,7 +74,7 @@ A book, or an article of ten minutes or more with at least three headings, has a
 
 `j` and `k`, or the arrows, move; `Enter` opens, `d` puts off, `x` skips. In an article `j` and `k` go to the next and the previous one, `m` marks it read or unread, `s` keeps it, `v` opens the original and `Esc` goes back; the arrows scroll the text.
 
-From anywhere, `/` searches, and `g` followed by a letter goes to a place: `t` Today, `h` Listen, `l` Later, `m` Memory, `e` Explore, `s` Settings. `?` shows all the keys, those of the screen you are on first.
+From anywhere, `/` searches, and `g` followed by a letter goes to a place: `t` Today, `h` Podcasts, `l` Library, `m` what you kept, `e` Explore, `s` Settings. `?` shows all the keys, those of the screen you are on first.
 
 `⌘K`, or `Ctrl+K` when you are not on a Mac, opens the command bar, also while you write. Type part of a name to go to a source, a folder, a collection, a watcher, a screen or a section of the settings, or to add a source, save a page or make a watcher. The arrows choose and `Enter` runs. To search your articles, press `/`.
 

@@ -719,6 +719,8 @@ a.btn-sponsor, a.btn-sponsor:hover, a.btn-sponsor:visited { color: #24292f; text
 .learn-steps p { max-width: 42rem; margin: 0 0 1.5rem; font-size: 1.0625rem; }
 /* A whole window is too small to read on a phone: the part that matters, larger. */
 @media (max-width: 639px) { .learn-shot img { aspect-ratio: 4 / 5; object-fit: cover; object-position: var(--focus) 0; } }
+.guide-shot { margin: 1.5rem 0 2rem; }
+.guide-shot figcaption { padding: 0.75rem 1rem; border-top: 1px solid var(--line); font-size: 0.9375rem; color: var(--muted); }
 .learn-more { padding-bottom: 0; }
 .learn-uses h2 { font-size: 1.6rem; margin-top: 2.2em; }
 .learn-uses ul { list-style: none; margin: 0; padding: 0; }

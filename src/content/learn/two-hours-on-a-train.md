@@ -22,10 +22,10 @@ steps:
     focus: 50
     alt: An article open on the whole window without a network
   - title: Go back to what you kept.
-    text: The memory travels too, with the lines you highlighted and the notes you wrote.
+    text: What you kept travels too, with the lines you highlighted and the notes you wrote.
     shot: learn-train-memory
     focus: 56
-    alt: The memory without a network, with a kept article open at its highlighted line
+    alt: Without a network, a kept article open at its highlighted line
 ---
 - Open Read once with a network before you leave, on the device you take with you.
 - Settings, under Sources, says how many articles are on this device, and can switch the copy off.

@@ -2,31 +2,28 @@
 order: 3
 title: A decision that takes months
 need: "I read six articles about this. I could not tell you how I made up my mind."
-summary: Is a heat pump right for our house? Put what you read on one line, with what speaks against it, and walk it again before you sign.
-features: [routes, memory, marks]
+summary: Is a heat pump right for our house? Put what you read under one name, write down what speaks against it, and go through it again before you sign.
+features: [collections, marks, memory]
+card: 2
 steps:
-  - title: Write the question once.
-    text: In Memory open Routes and write what you want to find out. Then add the articles you kept, one touch each. After every stop, Read offers others from your memory that could come next, the closest first.
-    shot: learn-route-line
+  - title: Give the question a name.
+    text: At the end of the first article you find about it, write a name after + Collection. The next ones go there with a press, also from a list, and a rule can put them there by itself.
+    shot: learn-together-collect
     focus: 50
-    alt: The route Is a heat pump right for our house, a line through three kept articles, with others offered below
-  - title: Let something disagree.
-    text: One article found that the worst week in February costs more than expected. Mark it as “contradicts” and the line turns there. Add a few words on why, or none.
-    shot: learn-route-turn
-    focus: 50
-    alt: The second stop open, marked as contradicts, with the reason written in a few words
-  - title: Go on when something new comes.
-    text: Months later, today's five bring three winters of real numbers. Keep the article, and one touch puts it on the route.
-    shot: learn-route-continue
-    focus: 100
-    alt: An article just kept, with the card Continue a route offering the question about the heat pump
-  - title: Walk it before you decide.
-    text: One stop at a time, full screen, with the line you highlighted and the reason you wrote. This is how you got here, and what you said “but” to.
-    shot: learn-route-walk
-    focus: 36
-    alt: Walking the route, stopped at the article that begins with But, with its highlight and the reason
+    alt: The end of an article about three winters with a heat pump, just put in the collection Heat pump
+  - title: Write down what speaks against it.
+    text: One article found that the worst week in February costs more than expected. Highlight the line and add a note, such as what to ask the installer. It stays beside the text.
+    shot: learn-together-but
+    focus: 56
+    alt: A kept article with the words “not the best hour, but the worst week” highlighted, and the note Ask the installer for this number in the margin
+  - title: Go through it before you decide.
+    text: Months later they are all in one list, from different sites and categories. Open them one after the other, and your lines and notes are where you left them.
+    shot: learn-together-line
+    focus: 30
+    alt: The collection Heat pump, with four articles from April to December
 ---
-- A route does not need a question. French cooking is a good one too.
-- Drag a stop's dot to move it. Taking a stop out never removes the article from your memory.
-- No AI is needed, and nothing asks you to write.
-- More in the guide: [Routes](/docs/guide/routes/).
+- The collection is in the Library, under Kept, and in Explore. Pin it, and it is in the sidebar too.
+- An article can be in many collections. Taking it out of one never removes it from what you kept.
+- To see your highlights on the subject all on one page, ask [what you know about it](/learn/find-what-you-read/).
+- To show it to somebody, share the collection as a feed.
+- More in the guide: [Collections](/docs/guide/collections/).

@@ -188,12 +188,18 @@ const school = (page) => {
 };
 
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;');
-/** A route through what was kept, a question that took months: [title, how it bears on the question, why it is there]. */
-export const ROUTE = [
-  ['Does an old house need new radiators for a heat pump?', 'supports', 'Six of our eight rooms stayed warm.'],
-  ['What a heat pump and a small server have in common', 'contradicts', 'The worst week costs more than we thought.'],
-  ['Quotes for a heat pump, and how to read them', 'deepens', 'Ask for the heat loss, room by room.'],
+/** What was done with some of the short ones, so that the library has a past: [hours ago, title, what changed]. */
+export const TOUCHED = [
+  [1, 'Gloves, compared at two degrees', { later: 'someday' }],
+  [2, 'Moss on the north side, and other half-truths', { state: 'started' }],
+  [3, 'A lock is only as good as the stand', { state: 'read' }],
+  [4, 'Tram line 3 runs late this week', { state: 'skipped' }],
+  [26, 'The pan we keep reaching for', { state: 'read' }],
+  [28, 'Library opens on Sundays from February', { state: 'read' }],
 ];
+
+/** What was put together over months, for one question. */
+export const TOGETHER = ['Does an old house need new radiators for a heat pump?', 'What a heat pump and a small server have in common', 'Quotes for a heat pump, and how to read them'];
 
 /** What was saved in Pocket for years: [days ago, source, title, tags, paragraphs, highlight]. */
 export const SAVED = [
@@ -227,9 +233,9 @@ const PICTURES = {
   'The database that fits in one file': 'drawer',
 };
 
-/** A podcast of long conversations, which are only listed: [hours ago, title, minutes]. */
+/** Podcasts that are only listed, each with a cover in art.mjs: [hours ago, title, minutes]. */
 export const LONG = {
-  slug: 'the-long-table', name: 'The Long Table', episodes: [
+  slug: 'the-long-table', name: 'The Long Table', about: 'One guest, one table, and nobody looks at the clock. A conversation every day or two, as long as it needs to be.', episodes: [
     [6, 'A shepherd who reads the weather', 74],
     [30, 'Two sisters and one bookshop', 58],
     [54, 'News from the table', 9],
@@ -239,6 +245,12 @@ export const LONG = {
     [126, 'The last lighthouse keeper', 81],
   ],
 };
+export const SHOWS = [LONG,
+  { slug: 'fourth-floor', name: 'Fourth Floor', about: 'A house, its neighbours, and what they hear through the walls.', episodes: [[4, 'The piano that moved in at night', 27], [50, 'Who waters the plants in August', 23], [98, 'A key under the wrong mat', 31]] },
+  { slug: 'night-shift', name: 'Night Shift', about: 'People who work while the others sleep.', episodes: [[27, 'Three in the morning at the bakery', 36], [75, 'The switchboard of a hospital', 41]] },
+  { slug: 'next-door', name: 'Next Door', about: 'Stories from places one walks past.', episodes: [[31, 'The shop that repairs umbrellas', 19], [120, 'A museum with one room', 22]] },
+  { slug: 'prime-numbers', name: 'Prime Numbers', about: 'One number each time, and where it turns up.', episodes: [[52, 'Seventeen, and the cicadas', 14], [170, 'Why a week has seven days', 16]] },
+];
 
 /** The file Pocket gave when it closed: a zip with the list of links and the highlights. */
 export function pocketFile() {
@@ -299,7 +311,7 @@ function zip(files) {
 
 /** A podcast that publishes what is said: [the second it is said at, who says it, words]. Its sound is silence. */
 export const PODCAST = {
-  slug: 'low-tide-radio', name: 'Low Tide Radio', seconds: 372, title: 'The bell that rings for nobody',
+  slug: 'low-tide-radio', name: 'Low Tide Radio', about: 'Small stories from a harbour town, told outdoors, whatever the weather.', seconds: 372, title: 'The bell that rings for nobody',
   notes: 'Every evening at six a bell rings at the end of the old pier. No ship has needed it since 1974. We went to ask who still rings it.',
   said: [
     [0, 'Ada', 'It is five to six, it is raining, and we are standing at the end of the old pier with a man who has a key.'],
@@ -352,7 +364,8 @@ export function answer(url) {
   }
   if (page === 'art') return ART[rest[0]?.replace('.svg', '')] && { type: 'image/svg+xml', body: ART[rest[0].replace('.svg', '')] };
   if (slug === PODCAST.slug) return podcast(page);
-  if (slug === LONG.slug) return page === 'feed.xml' ? { type: 'application/rss+xml', body: longTable() } : { type: 'audio/wav', body: silence(5) };
+  const show = SHOWS.find((s) => s.slug === slug);
+  if (show) return page === 'feed.xml' ? { type: 'application/rss+xml', body: listed(show) } : { type: 'audio/wav', body: silence(5) };
   const source = [...SOURCES, ...STARS].find((s) => s.slug === slug);
   if (!source) return undefined;
   if (page === 'feed.xml') return { type: 'application/rss+xml', body: rss(source) };
@@ -375,7 +388,7 @@ function rss(source) {
 
 /** The podcast's feed, the sound of its episode and what is said in it. */
 function podcast(page) {
-  const { slug, name, seconds, title, notes, said } = PODCAST;
+  const { slug, name, about, seconds, title, notes, said } = PODCAST;
   if (page === 'episode.wav') return { type: 'audio/wav', body: silence(seconds) };
   if (page === 'episode.vtt') {
     const time = (s) => `00:${String(Math.floor(s / 60)).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}.000`;
@@ -383,14 +396,14 @@ function podcast(page) {
   }
   if (page !== 'feed.xml') return undefined;
   const at = site(slug);
-  return { type: 'application/rss+xml', body: `<?xml version="1.0"?><rss version="2.0" xmlns:itunes="http://www.itunes.com/dtds/podcast-1.0.dtd" xmlns:podcast="https://podcastindex.org/namespace/1.0"><channel><title>${name}</title><link>${at}/</link><description>${name}</description><item><title>${title}</title><guid>${at}/bell</guid><pubDate>${new Date(Date.now() - 3600e3).toUTCString()}</pubDate><description>${esc(`<p>${notes}</p>`)}</description><itunes:image href="${at}/art/bell.svg"/><itunes:duration>${seconds}</itunes:duration><enclosure url="${at}/episode.wav" type="audio/wav" length="${44 + seconds * 8000}"/><podcast:transcript url="${at}/episode.vtt" type="text/vtt"/></item></channel></rss>` };
+  return { type: 'application/rss+xml', body: `<?xml version="1.0"?><rss version="2.0" xmlns:itunes="http://www.itunes.com/dtds/podcast-1.0.dtd" xmlns:podcast="https://podcastindex.org/namespace/1.0"><channel><title>${name}</title><link>${at}/</link><description>${esc(about)}</description><itunes:image href="${at}/art/${slug}.svg"/><item><title>${title}</title><guid>${at}/bell</guid><pubDate>${new Date(Date.now() - 3600e3).toUTCString()}</pubDate><description>${esc(`<p>${notes}</p>`)}</description><itunes:duration>${seconds}</itunes:duration><enclosure url="${at}/episode.wav" type="audio/wav" length="${44 + seconds * 8000}"/><podcast:transcript url="${at}/episode.vtt" type="text/vtt"/></item></channel></rss>` };
 }
 
-/** The feed of the long conversations. */
-function longTable() {
-  const at = site(LONG.slug);
-  const items = LONG.episodes.map(([hours, title, minutes], i) => `<item><title>${esc(title)}</title><guid>${at}/${i}</guid><pubDate>${new Date(Date.now() - hours * 3600e3).toUTCString()}</pubDate><description>A conversation, without a hurry.</description><itunes:duration>${minutes * 60}</itunes:duration><enclosure url="${at}/${i}.wav" type="audio/wav" length="40044"/></item>`);
-  return `<?xml version="1.0"?><rss version="2.0" xmlns:itunes="http://www.itunes.com/dtds/podcast-1.0.dtd"><channel><title>${LONG.name}</title><link>${at}/</link><description>${LONG.name}</description>${items.join('')}</channel></rss>`;
+/** The feed of a podcast that is only listed. */
+function listed({ slug, name, about, episodes }) {
+  const at = site(slug);
+  const items = episodes.map(([hours, title, minutes], i) => `<item><title>${esc(title)}</title><guid>${at}/${i}</guid><pubDate>${new Date(Date.now() - hours * 3600e3).toUTCString()}</pubDate><description>${esc(about)}</description><itunes:duration>${minutes * 60}</itunes:duration><enclosure url="${at}/${i}.wav" type="audio/wav" length="40044"/></item>`);
+  return `<?xml version="1.0"?><rss version="2.0" xmlns:itunes="http://www.itunes.com/dtds/podcast-1.0.dtd"><channel><title>${name}</title><link>${at}/</link><description>${esc(about)}</description><itunes:image href="${at}/art/${slug}.svg"/>${items.join('')}</channel></rss>`;
 }
 
 /** So many seconds of nothing, as a WAV of 8,000 bytes a second. */

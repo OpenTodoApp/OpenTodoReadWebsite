@@ -3,7 +3,7 @@ title: "La AI"
 order: 14
 ---
 
-Read funziona senza AI: i tuoi 5, la memoria, le rotte e le regole non ne hanno bisogno. Con una tua chiave, un modello può anche riassumere, rispondere dai tuoi articoli e metterli in ordine.
+Read funziona senza AI: i tuoi 5, la memoria e le regole non ne hanno bisogno. Con una tua chiave, un modello può anche riassumere, rispondere dai tuoi articoli e metterli in ordine.
 
 ## Configurarla
 

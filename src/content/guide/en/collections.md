@@ -29,9 +29,13 @@ Open a collection and choose **Share as a feed**, the button beside its name, th
 
 A shared collection has the same sign in [Explore](/docs/guide/explore/). For a feed that reaches people outside your home, the server must be reachable from there. The public demo shares nothing.
 
-## Collection, category or route?
+## What was a route
 
-A collection gathers articles to read or to find soon. A category orders what you keep for good in your [memory](/docs/guide/memory/). A [route](/docs/guide/routes/) says how one kept article led to another.
+Earlier versions had routes, which put articles one after the other. Each is now a collection with its name, listed in the same order, with the number of each article on its row. An article you add to it comes last. What you had written along the route is in the notes of its articles, in your [memory](/docs/guide/memory/).
+
+## Collection or category?
+
+A collection gathers articles to read or to find soon. A category orders what you keep for good in your [memory](/docs/guide/memory/).
 
 ## From elsewhere
 

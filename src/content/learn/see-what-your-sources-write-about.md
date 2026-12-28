@@ -6,7 +6,7 @@ summary: Every article you follow or keep, on one map. Those that say much the s
 features: [galaxy, memory, search]
 steps:
   - title: Look at it from above.
-    text: "In Memory open Galaxy. Each dot is an article, and each cloud a theme, with the words its articles share. Here are heat pumps, bread, night trains and the birds. A ring is something you kept. A theme that Read cannot name says so."
+    text: "In the Library, under Kept, open Galaxy. Each dot is an article, and each cloud a theme, with the words its articles share. Here are heat pumps, bread, night trains and the birds. A ring is something you kept. A theme that Read cannot name says so."
     shot: learn-galaxy-map
     focus: 48
     alt: The Galaxy, a map with a dozen coloured themes such as Night train and Bread, and their list beside it

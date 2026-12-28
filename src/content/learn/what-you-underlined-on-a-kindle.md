@@ -7,15 +7,15 @@ features: [bring, again, memory]
 card: 1
 steps:
   - title: Choose the file.
-    text: Join the Kindle to your computer with a cable. In Memory choose Keep a web page, then the file My Clippings.txt, in the folder documents of the device. Read says how many books and highlights are in it.
+    text: Join the Kindle to your computer with a cable. In the Library, under Kept, press + and choose the file My Clippings.txt, in the folder documents of the device. Read says how many books and highlights are in it.
     shot: learn-kindle-file
     focus: 50
     alt: The window From Pocket, Omnivore, Readwise or a Kindle, with 4 books and 6 new highlights
   - title: Find your books.
-    text: Each book is one thing in your memory, made of the lines you underlined with your notes beside them. A search looks in them too, as in everything you kept.
+    text: Each book is one thing under Kept, made of the lines you underlined with your notes beside them. A search looks in them too, as in everything you kept.
     shot: learn-kindle-memory
     focus: 48
-    alt: The category Kindle in the memory, with Frankenstein, Middlemarch, Moby-Dick and Walden and the lines underlined in them
+    alt: The category Kindle, with Frankenstein, Middlemarch, Moby-Dick and Walden and the lines underlined in them
   - title: Go back over a few.
     text: Up to five lines, one at a time, with nothing around. For each say whether it should come back soon, in a while or not again.
     shot: learn-kindle-sit
@@ -30,5 +30,5 @@ steps:
 - After your next book choose the same file again. Only what is new comes in, and what you removed stays out.
 - There is nothing to catch up on. The days you skip do not add up.
 - The .csv that Readwise exports works in the same way.
-- A line you mark Not again stays in your memory. It is only not asked again.
+- A line you mark Not again stays with its book. It is only not asked again.
 - More in the guide: [Memory](/docs/guide/memory/).

@@ -25,7 +25,7 @@ export const en = {
     wideAlt: 'OpenTodo Read on a computer: Today, with one large article and four smaller ones', phoneAlt: 'Today on a phone, with one large article and its picture, and the smaller ones below',
     three: {
       five: { title: 'The AI reads first.', text: 'A few articles a day, each with why it was chosen. A thumb teaches it.', alt: 'Why an article is here: a rule and how recent it is, then later, skip, more or less like this' },
-      memory: { title: 'You keep what matters.', text: 'The full text, for good, with your highlights and notes, in order.', alt: 'The memory: a search field, three sentences highlighted months ago, and the categories as shelves' },
+      memory: { title: 'You keep what matters.', text: 'The full text, for good, with your highlights and notes, in order.', alt: 'What was kept: categories by name, three sentences highlighted months ago, and the last articles kept' },
       know: { title: 'Ask what you know.', text: 'Your memory answers, your own notes first, and says what is new.', alt: 'What do I know about heat pump: your own highlights and notes first, then what was kept' },
     },
     yours: 'Yours, like OpenTodo.',
@@ -141,8 +141,8 @@ export const en = {
     ] as [string, string][],
   },
   guide: {
-    title: 'Guide', description: 'What each part of OpenTodo Read is for and how to use it: the five, listening, the memory, routes, the galaxy, sources, rules and the AI.',
-    lede: 'What each part of Read is for. The question mark beside a title in the app opens the same pages.', next: 'Next:',
+    title: 'Guide', description: 'What each part of OpenTodo Read is for and how to use it: the five, podcasts, the library, the memory, the galaxy, sources, rules and the AI.',
+    lede: 'What each part of Read is for. The question mark beside a title in the app opens the same pages.', next: 'Next:', learn: 'Real cases',
   },
 };
 export type Words = typeof en;

@@ -5,16 +5,16 @@ need: "I read exactly the right article about this in spring. I have no idea whe
 summary: The installer is coming on Monday and you want the one test you read about. Find it in your own words, with your own notes first.
 features: [memory, marks, know, order]
 steps:
-  - title: Open Memory.
-    text: It opens on a few lines you highlighted, other ones every day, and on your categories as shelves. Sometimes what you want is already there.
+  - title: Open the Library, under Kept.
+    text: Your categories are there by name, with a few lines you highlighted, other ones every day. Sometimes what you want is already there.
     shot: learn-find-front
     focus: 52
-    alt: The memory, with a search field, three highlighted sentences and the shelves Home, Ideas and Work
+    alt: What was kept, with the categories Home, Ideas and Work, three highlighted sentences and the last articles kept
   - title: Type what it was about.
-    text: Read searches the whole text of every article you kept, your highlights and your notes, by words and by meaning.
+    text: One search looks through every article, also those you read long ago, and through your highlights and notes, by words and by meaning.
     shot: learn-find-ask
     focus: 50
-    alt: The memory searched for heat pump, with the kept articles that match and the highlights in them
+    alt: The Library searched for heat pump, with the articles that match, when each was read and in which category it is
   - title: Ask what you know.
     text: Choose “What do I know about…” and it is all on one page. Your own highlights and notes come first, then the articles and when you kept them, then what is new about it since.
     shot: learn-find-know

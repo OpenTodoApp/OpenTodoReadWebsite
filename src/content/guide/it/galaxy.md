@@ -24,7 +24,7 @@ Scegli un tema per leggere che cosa contiene, oppure segna tutto **come letto** 
 
 ## Come è fatta
 
-Dagli stessi vettori della [ricerca per significato](/it/docs/guide/search/), sul tuo server e senza una AI. Contiene tutto quello che hai conservato e gli articoli più recenti dell’ultimo anno, al massimo 12.000. Viene disegnata quando la apri, e di nuovo dopo dieci minuti partendo da dov’era ogni cosa, così i posti restano familiari. Le [statistiche](/it/docs/guide/statistics/) dicono quanto leggi e quando; le [rotte](/it/docs/guide/routes/) sono percorsi che tracci tu; la galassia si disegna da sola.
+Dagli stessi vettori della [ricerca per significato](/it/docs/guide/search/), sul tuo server e senza una AI. Contiene tutto quello che hai conservato e gli articoli più recenti dell’ultimo anno, al massimo 12.000. Viene disegnata quando la apri, e di nuovo dopo dieci minuti partendo da dov’era ogni cosa, così i posti restano familiari. Le [statistiche](/it/docs/guide/statistics/) dicono quanto leggi e quando; la galassia dice dove, e si disegna da sola.
 
 ## Da altre parti
 

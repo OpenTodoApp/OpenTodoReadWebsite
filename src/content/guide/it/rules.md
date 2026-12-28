@@ -3,7 +3,7 @@ title: "Regole"
 order: 12
 ---
 
-Una regola fa per te la parte noiosa: quando arriva un articolo così, fai questo. Per esempio, segna come letto tutto ciò che ha «sponsorizzato» nel titolo, o metti i podcast lunghi in [Più tardi](/it/docs/guide/deciding/) per il weekend.
+Una regola fa per te la parte noiosa: quando arriva un articolo così, fai questo. Per esempio, segna come letto tutto ciò che ha «sponsorizzato» nel titolo, o [rimanda](/it/docs/guide/deciding/) i podcast lunghi al weekend.
 
 ## Crearne una
 
