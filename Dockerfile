@@ -7,7 +7,8 @@ WORKDIR /site
 COPY package.json package-lock.json ./
 RUN npm ci --no-audit --no-fund
 COPY . .
-RUN npm run build && npm run check:dist
+# The pictures of the last build of main, so only new ones are encoded (scripts/image-cache.mjs).
+RUN node scripts/image-cache.mjs fetch && npm run build && npm run check:dist
 
 # 2. Serve them.
 # The stable branch, which gets nginx's security fixes; Dependabot moves the digest.

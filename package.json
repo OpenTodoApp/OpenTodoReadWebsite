@@ -10,6 +10,7 @@
     "dev": "astro dev",
     "build": "astro build",
     "check": "astro check",
+    "test": "node --test scripts/test/*.test.mjs",
     "check:dist": "node scripts/check-dist.mjs dist",
     "serve": "node scripts/serve.mjs 4321",
     "test:browser": "playwright test",
