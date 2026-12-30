@@ -1,6 +1,6 @@
 ---
 title: "Themes"
-order: 19
+order: 20
 ---
 
 Read can look the way you like: light, dark, or in the colours you already have elsewhere, such as Nord or Solarized. They are the themes of [OpenTodo](/docs/guide/opentodo/), the very same, so your two apps can look alike.

@@ -29,6 +29,7 @@ steps:
 ---
 - With the extension, nothing happens by itself. An article you do not open on the site keeps its first lines. The extension fills only the articles the feed has brought to Read, and only a browser on a computer can do it.
 - Read has only what you can see. If your subscription ends, new articles stop at the first lines again. Those you already have stay as they are.
+- For a new subscription, Make the address gives you one to subscribe with: whoever writes to it is followed by itself.
 - Your password and your session stay in the browser. Read never signs in for you.
 - The extension is loaded by hand for now, from the file of each release: the steps are in [Deciding](/docs/guide/deciding/). It does not update itself, and the switch is there from 0.11.0: if you have an older one, load it again.
 - The texts are for you. If you share a page or a collection from Read, leave out what others should pay for.

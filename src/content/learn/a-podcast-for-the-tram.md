@@ -17,13 +17,14 @@ steps:
     focus: 36
     alt: The filters Podcasts and Under 15 min on, and five episodes of 4 to 14 minutes
   - title: Save the view and pin it.
-    text: Save view keeps the list in Explore. The pin puts it in the sidebar, and new episodes that fit come into it by themselves.
+    text: Save view keeps the list in Explore. Pin to the sidebar, behind the three dots, puts it there, and new episodes that fit come into it by themselves.
     shot: learn-short-view
     focus: 36
     alt: The saved view Under 15 min and Podcasts, with its five episodes, pinned in the sidebar
 ---
 - It works for reading too, such as unread articles under 5 minutes, or newsletters of the last 7 days.
 - What has no known length is not found by a filter on the minutes. That includes articles whose feed gives only the first lines.
+- For a longer way, [line up several](/learn/an-hour-on-foot/).
 - A view has no dot and sends no notifications. To be told about a subject, use a [watcher](/learn/follow-one-street/).
 - A dash turns a filter around: `-kind:newsletter` leaves the newsletters out.
 - More in the guide: [Search by meaning](/docs/guide/search/).

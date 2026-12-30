@@ -29,7 +29,9 @@ Se la lasci vuota, scelgono solo i segnali.
 
 ## La pagina di oggi
 
-Un articolo è grande e gli altri sono piccoli: leggi quello che vuoi, nell’ordine che vuoi. Letto il primo, il prossimo prende il posto grande. Dopo di loro la pagina finisce: **Altri 5** se ti va, oppure **Esplora il resto**.
+Un articolo è grande e gli altri sono piccoli: leggi quello che vuoi, nell’ordine che vuoi. Letto il primo, il prossimo prende il posto grande e quello letto va in **Letti oggi**, in fondo alla pagina. Dopo di loro la pagina finisce: **Altri 5** se ti va, oppure **Esplora il resto**.
+
+In un giorno con meno di cinque articoli, sotto trovi quello che hai **Da leggere** nella [libreria](/it/docs/guide/library/).
 
 L’articolo che hai lasciato a metà nelle ultime due settimane è una riga in cima. La croce lo lascia andare. Gli episodi sono in [Podcast](/it/docs/guide/listen/).
 
@@ -37,7 +39,7 @@ L’articolo che hai lasciato a metà nelle ultime due settimane è una riga in 
 
 ## Correggerli
 
-**Di più così** e **Meno così** sono dietro i tre puntini che compaiono quando passi sopra un articolo, insieme al perché è lì, a **Più tardi** e a **Salta**; sul telefono tieni premuto l’articolo, o scorrilo di lato. «Meno così» lascia il posto al prossimo. Dopo qualche correzione Read può proporti una regola, o più o meno spazio a una fonte, e lo fa solo se dici di sì.
+**Di più così** e **Meno così** sono dietro i tre puntini di un articolo, insieme al perché è lì; sul telefono puoi anche tenere premuto l’articolo. «Meno così» lascia il posto al prossimo. Dopo qualche correzione Read può proporti una regola, o più o meno spazio a una fonte, e lo fa solo se dici di sì.
 
 ## Cambiare cosa conta
 

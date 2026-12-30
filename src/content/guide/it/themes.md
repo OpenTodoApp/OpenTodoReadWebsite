@@ -1,6 +1,6 @@
 ---
 title: "Temi"
-order: 19
+order: 20
 ---
 
 Read può avere l’aspetto che preferisci: chiaro, scuro, o con i colori che usi già altrove, come Nord o Solarized. Sono i temi di [OpenTodo](/it/docs/guide/opentodo/), proprio gli stessi, così le tue due app possono assomigliarsi.

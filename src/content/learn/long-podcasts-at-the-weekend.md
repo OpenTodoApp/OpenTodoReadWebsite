@@ -23,6 +23,7 @@ steps:
 ---
 - The other conditions are words in the title, in the text or in the author, the source and the folder. Each can also be turned around, as in “does not contain”.
 - One rule can do more than one thing: put an article in a collection and keep it, for example.
+- With an AI set up, you can write the rule in a sentence instead: “put podcasts over half an hour off to the weekend”.
 - When the length is not known, the rule leaves the article alone.
 - Not only podcasts: “longer than 20 minutes” works for articles too.
 - More in the guide: [Rules](/docs/guide/rules/).

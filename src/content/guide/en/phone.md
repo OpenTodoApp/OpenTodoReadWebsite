@@ -1,6 +1,6 @@
 ---
 title: "Read on your phone"
-order: 20
+order: 21
 ---
 
 The Read app for Android and iPhone opens your own server, with what only an app can add: Read in the share menu, a widget with your five, and Back that closes an article. For example, share a link from the browser to Read to follow its site.
@@ -27,18 +27,23 @@ Some people put a proxy in front of their server that lets in only the devices w
 
 ## The widget
 
-- Add **Your five** from the phone's widgets. It shows [your five](/docs/guide/five/) as the app last saw them, the ones read in a quieter colour, and how many are left. Made taller, it also has where each one is from.
+- Add **Your five** from the phone's widgets. It shows [your five](/docs/guide/five/), the ones read in a quieter colour, and how many are left. Made taller, it also has where each one is from.
+- It asks your server about every hour from 5 in the morning, so the five of the day are there before you open Read. The phone has the last word on when. If your server does not answer, it keeps the five it has, with their day.
+- On an iPhone, if your server asks for a certificate, the widget changes only when you open Read.
 - A title opens its article in the app. Signing out empties the widget.
 
 ## Notifications
 
-- The app is not notified. To be told when a [watcher](/docs/guide/watchers/) finds something, open Read in the phone's browser and allow it there.
+- Turn on **Allow notifications** in **Settings › Notifications**, or on a [watcher](/docs/guide/watchers/) or a [source](/docs/guide/sources/). The phone asks you once.
+- The app asks your server itself, with nobody in between, so a notification can be late. **On Android** it asks about every 15 minutes, and less often while the phone is at rest. **On iPhone** iOS decides when, from how often you open Read: it can be hours. Opening Read asks at once.
+- To be told within minutes, allow Read in the phone's browser instead: the maker of the browser then carries each notification, encrypted.
+- If nothing comes on Android, some phones stop the apps you have not opened for a while: in the phone's settings, let Read run in the background.
 
 ## Zoom
 
 - In the app, and with Read on the home screen, two fingers do not enlarge the page. To have it, turn on **Zoom with two fingers** in **Settings › Appearance**, on that phone. In a browser it is on until you turn it off.
-- To read with larger text, choose **Aa** in an article.
+- To read with larger text, choose **Aa** in an article. **Pages**, there too, turns it a page at a time with a swipe or a tap.
 
 ## What the app keeps
 
-Only the server's address, the widget's five and the certificate you chose, on the phone. Nothing goes to anyone but your server.
+Only the server's address, the widget's five, the certificate you chose, and a key with which the app asks for the five and for what to notify: it opens nothing else, and stops working when you sign out. It is all on the phone. Nothing goes to anyone but your server.

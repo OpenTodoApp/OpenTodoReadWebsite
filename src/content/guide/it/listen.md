@@ -10,14 +10,24 @@ Un podcast non è un articolo da smaltire: è per la passeggiata, la cucina, gli
 - **L’episodio da riprendere**, sui colori della sua copertina. Se nessuno è a metà, è il più nuovo che non hai iniziato.
 - **Lasciati a metà**: gli altri episodi che hai iniziato.
 - **I tuoi podcast**: le loro copertine. Scegline uno per la sua pagina.
-- **Giorno per giorno**: gli episodi nuovi, con una spunta su quelli ascoltati.
+- **Giorno per giorno**: gli episodi nuovi.
 - **Per dopo**: quelli che hai rimandato.
 
-Il pulsante di ognuno lo fa partire, e il titolo lo apre. I puntini accanto, o un dito tenuto premuto, lo rimandano, lo mettono in una raccolta, lo segnano come ascoltato o lo lasciano andare. La lente cerca solo tra gli episodi.
+Il primo episodio ha il player intero: trascina la linea, vai indietro o avanti, cambia velocità. Il pulsante degli altri li fa partire, e il titolo apre l’episodio.
+
+**Segna come ascoltato** manda via un episodio con cui hai finito, anche a metà: esce dalla pagina, dal player e da **In coda**. È la spunta, il primo dei pulsanti che ogni episodio ha, qui e nella sua pagina. **Annulla** lo riporta. Gli altri lo rimandano, lo conservano o lo saltano, e i puntini lo mettono in una raccolta. La lente cerca solo tra gli episodi.
 
 ## La pagina di un podcast
 
 Ha quello che il podcast dice di sé e tutti i suoi episodi. **Ascolta** fa partire il primo che non hai ascoltato. Per una storia raccontata in ordine, le frecce in alto partono dal più vecchio. **Fissa** lo mette nella barra laterale.
+
+## In coda
+
+Per il tragitto, una passeggiata o l’allenamento, prepara prima che cosa ascoltare. **Ascolta dopo questo** e **Aggiungi alla coda** sono tra le azioni di ogni episodio e articolo: i puntini, o il dito tenuto sopra. La freccia in alto in un podcast, una raccolta o una ricerca mette in coda tutto quello che lì non hai ascoltato.
+
+La pagina si apre dal player e dalla cima dei podcast. Trascina una riga dalla maniglia per spostarla, o usa le frecce della tastiera. **Episodi che stanno in** aggiunge quello che riempie 15, 30 o 60 minuti alla tua velocità, prima quelli lasciati a metà. Quando uno finisce comincia il prossimo; **Fermati dopo questo** lo rende l’ultimo. Quello che ascolti fino in fondo esce dalla coda, quello che togli resta da ascoltare. Gli articoli li dice la voce del dispositivo, o [quella migliore](/it/docs/guide/deciding/) che hai preparato.
+
+La coda è la stessa su tutti i tuoi dispositivi. Una [regola](/it/docs/guide/rules/) può aggiungere in fondo i nuovi episodi di un podcast.
 
 ## Separati dagli articoli
 
@@ -29,4 +39,4 @@ Il più in alto ne segue uno, con il suo indirizzo o il suo feed, come ogni altr
 
 ## Da altrove
 
-`otr listen` elenca gli episodi lasciati a metà, e `otr listen -unread` quelli nuovi; l’API e un agente via MCP hanno entrambi.
+`otr listen` elenca gli episodi lasciati a metà, e `otr listen -unread` quelli nuovi; `otr queue` mostra la coda e la cambia; l’API e un agente via MCP hanno entrambi.

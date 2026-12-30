@@ -18,20 +18,41 @@ export const GUIDE_SHOTS: Record<string, { shots: GuideShot[]; learn: string[] }
       { after: 2, shot: 'wide-podcast', focus: 40, alt: {
         en: 'The page of a podcast: its cover, what it says of itself, the button Listen, and its episodes with a check on those heard',
         it: 'La pagina di un podcast: la copertina, che cosa dice di sé, il pulsante per ascoltare, e gli episodi con un segno su quelli già sentiti' } },
+      { after: 3, shot: 'wide-queue', focus: 60, alt: {
+        en: 'Up next: three episodes to hear, 27 minutes in all, and buttons to add what fits in 15, 30 or 60 minutes',
+        it: 'La coda: tre episodi da sentire, 27 minuti in tutto, e i pulsanti per aggiungere quello che sta in 15, 30 o 60 minuti' } },
     ],
-    learn: ['read-a-podcast', 'a-podcast-for-the-tram', 'long-podcasts-at-the-weekend'],
+    learn: ['an-hour-on-foot', 'read-a-podcast', 'a-podcast-for-the-tram', 'long-podcasts-at-the-weekend'],
   },
   library: {
     shots: [
       { after: 0, shot: 'wide-library', focus: 60, alt: {
-        en: 'The Library: what was touched today and yesterday, each article with its state, such as To read, Started or Read',
-        it: 'La Libreria: quello che hai toccato oggi e ieri, ogni articolo con il suo stato, come Da leggere, Iniziato o Letto' } },
+        en: 'The Library: what was touched today and yesterday, each article with its buttons, the lit one saying where it is',
+        it: 'La Libreria: quello che hai toccato oggi e ieri, ogni articolo con i suoi pulsanti, e quello acceso dice dove sta' } },
       { after: 1, shot: 'wide-memory', focus: 60, alt: {
         en: 'What was kept: categories and collections by name, three highlighted sentences and the last articles kept',
         it: 'I conservati: categorie e raccolte per nome, tre frasi sottolineate e gli ultimi articoli conservati' } },
     ],
     learn: ['find-what-you-read', 'a-decision-that-takes-months'],
   },
-  sources: { shots: [], learn: ['a-site-without-a-feed', 'a-newsletter-you-pay-for'] },
+  sources: { shots: [], learn: ['a-site-without-a-feed', 'a-price-that-falls', 'ten-years-of-a-blog', 'a-newsletter-you-pay-for'] },
+  explore: { shots: [], learn: ['new-sites-on-a-subject'] },
+  watchers: { shots: [], learn: ['follow-one-street', 'new-sites-on-a-subject'] },
+  deciding: {
+    shots: [
+      { after: 7, shot: 'wide-edited', focus: 50, alt: {
+        en: 'An article on a river, with the two paragraphs that were edited open under its title',
+        it: 'Un articolo su un fiume, con i due paragrafi modificati aperti sotto il titolo' } },
+    ],
+    learn: ['back-from-a-holiday', 'a-long-read-in-the-evening', 'a-manual-in-pdf'],
+  },
+  services: {
+    shots: [
+      { after: 0, shot: 'wide-services', focus: 70, alt: {
+        en: 'Settings, Other services: Notion, a folder of files and an address of yours, each with Connect',
+        it: 'Impostazioni, Altri servizi: Notion, una cartella di file e un tuo indirizzo, ognuno con Collega' } },
+    ],
+    learn: ['what-you-keep-in-your-notes'],
+  },
   newsletters: { shots: [], learn: ['a-newsletter-you-pay-for'] },
 };

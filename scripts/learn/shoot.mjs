@@ -12,6 +12,7 @@
 //   127.0.0.1 warm-house.example slow-kitchen.example plain-systems.example on-call.example harbour-post.example two-wheels.example field-letter.example the-long-view.example old-mill-school.example low-tide-radio.example the-long-table.example
 //   127.0.0.1 the-slow-line.example crumb.example house-notes.example two-feathers.example salt-water.example row-by-row.example street-level.example small-print.example
 //   127.0.0.1 fourth-floor.example night-shift.example next-door.example prime-numbers.example quiet-desk.example imap.robin.example
+//   127.0.0.1 lamp-room.example pots-and-rain.example tomato-diary.example fourth-balcony.example the-seed-tin.example allotment-weekly.example a-bridge-a-week.example city-wire.example morning-tram.example station-street.example river-desk.example search.robin.example cloud.robin.example
 //
 // The case `paid` needs the folder of the browser extension too: OTR_EXTENSION=/path/to/OpenTodoRead/extension
 //
@@ -27,6 +28,7 @@ import { chromium } from '@playwright/test';
 import { CUP, KEPT, LETTERS, LONG, MANUAL, PAID, SCHOOL, SOURCES, TOGETHER, TOUCHED, answer, clippingsFile, podcasts, readerFiles, pocketFile, site } from './sample.mjs';
 import { certificate, mailbox } from './mailbox.mjs';
 import { STARS } from './stars.mjs';
+import { BRIDGES, CLOUD, EDIT, NIGHT, PAPERS, SHOP, SUBJECT, more } from './web.mjs';
 
 const bin = process.env.OTR_BIN;
 if (!bin) throw new Error('OTR_BIN: the path of the app to photograph (see the top of this file)');
@@ -46,10 +48,11 @@ const hours = now > 21 ? 33 - now : 9 - now; // time zones go from 12 behind to 
 const morning = `Etc/GMT${hours > 0 ? '-' : '+'}${Math.abs(hours)}`; // its sign is the other way round
 
 const browser = await chromium.launch(process.env.CHROMIUM ? { executablePath: process.env.CHROMIUM } : {});
-const web = http.createServer((req, res) => {
-  const page = answer(`http://${req.headers.host}${req.url}`, req.headers.cookie);
+const web = http.createServer(async (req, res) => {
+  const url = `http://${req.headers.host}${req.url}`;
+  const page = answer(url, req.headers.cookie) ?? more(url, req.method, Buffer.concat(await req.toArray()).toString());
   if (!page) return void res.writeHead(404).end();
-  res.writeHead(200, { 'Content-Type': page.type }).end(page.body);
+  res.writeHead(page.status ?? 200, { 'Content-Type': page.type }).end(page.body);
 }).listen(80, '127.0.0.1');
 
 const until = async (what, ask) => {
@@ -63,7 +66,7 @@ const until = async (what, ask) => {
 
 try {
   // A scene reads and puts off articles, so each starts from an app of its own.
-  const scenes = Object.entries(lang === 'it' ? { phone, wide } : { phone, wide, five, find, watch, together, school, train, rules, listen, pocket, mute, galaxy, kindle, manual, short, share, reader, paid });
+  const scenes = Object.entries(lang === 'it' ? { phone, wide } : { phone, wide, five, find, watch, together, school, train, rules, listen, pocket, mute, galaxy, kindle, manual, short, share, reader, paid, price, garden, pile, blog, notes, queue, pages });
   const wanted = scenes.filter(([name]) => !only.length || only.includes(name));
   if (process.env.SERVE) await run('light');
   else for (const scheme of process.env.SCHEME ? [process.env.SCHEME] : ['light', 'dark']) for (const [name, scene] of wanted) await run(scheme, name, scene);
@@ -73,7 +76,10 @@ try {
 }
 
 async function run(scheme, name, scene) {
-  CUP.started = false;
+  Object.assign(CUP, { started: false });
+  Object.assign(EDIT, { done: false });
+  SHOP.price = '49.00';
+  CLOUD.clear();
   const data = fs.mkdtempSync(path.join(os.tmpdir(), 'read-learn-'));
   const post = certificate(data, 'imap.robin.example');
   const app = spawn(bin, { stdio: ['ignore', 'ignore', 'inherit'], env: { PATH: process.env.PATH, HOME: data, OTR_DATA_DIR: data, OTR_ADDR: '127.0.0.1:4402', OTR_PUBLIC_URL: APP, OTR_ALLOW_PRIVATE: 'true', OTR_SETUP_CODE: ACCOUNT.code, OTR_BACKUPS: '0', OTR_LOG_LEVEL: 'error', SSL_CERT_FILE: post.cert } });
@@ -168,6 +174,10 @@ async function wide(open, call) {
   await page.goto('/settings/opentodo');
   await page.waitForLoadState('networkidle');
   await take('wide-opentodo');
+  await page.goto('/settings/services');
+  await page.waitForLoadState('networkidle');
+  await take('wide-services');
+  await edited(page, button, call, take);
   await podcasts(call);
   await page.goto('/podcasts');
   await page.waitForLoadState('networkidle');
@@ -180,6 +190,10 @@ async function wide(open, call) {
   await button(/^The bell that rings/).first().click();
   await page.getByText('He came at six').waitFor();
   await take('wide-episode');
+  await page.goto('/podcasts/next');
+  await button(/^30/).click();
+  await page.waitForTimeout(1200);
+  await take('wide-queue');
   await season(call);
   await page.goto('/galaxy');
   await button(/^Birds/).first().waitFor({ timeout: 60000 });
@@ -235,7 +249,7 @@ async function phone(open, call) {
   await take('phone-collection');
   await at('/memory');
   await button(WORDS.all).click();
-  await page.getByPlaceholder(WORDS.find).fill('heat pump');
+  await page.getByLabel(WORDS.find).fill('heat pump');
   await button(WORDS.know).click();
   await page.getByText(WORDS.yours).waitFor();
   await take('phone-know');
@@ -319,6 +333,7 @@ async function watch(open) {
   await button(/^A cycle lane by the water/).first().click();
   await take('read');
   await button('Back').first().click();
+  await button('Options').click();
   await button('Edit watcher').click();
   await page.getByText('Notify my devices').click();
   await take('tell');
@@ -413,7 +428,7 @@ async function pocket(open) {
   await left.waitFor({ state: 'detached', timeout: 90000 }); // one page every two seconds
   await button(/^travel/).first().click();
   await take('memory');
-  await page.getByPlaceholder('Search texts, highlights and notes').fill('night train');
+  await page.getByLabel('Search texts, highlights and notes').fill('night train');
   await button(/What do I know about/).waitFor();
   await page.getByText('A night train is a hotel').first().click();
   await page.locator('mark').first().waitFor();
@@ -596,6 +611,7 @@ async function short(open, call) {
   await take('filters');
   await button('Save view').click();
   await page.waitForTimeout(1500);
+  await button('Options').click();
   await button('Pin to the sidebar').first().click();
   await take('view');
 }
@@ -714,4 +730,190 @@ async function paid(open, call, { scheme, post }) {
     fs.rmSync(dir, { recursive: true, force: true });
   }
   await read('whole');
+}
+
+/** A source, by its name. */
+async function byName(call, name) {
+  return (await call('GET', '/sources')).sources.find((s) => s.title === name || s.name === name);
+}
+
+/** A price that falls: the page of a shop, followed. */
+async function price(open, call) {
+  const { page, take, button } = await open();
+  await page.goto('/sources');
+  await button(WORDS.add).first().click();
+  await page.getByPlaceholder(WORDS.address).fill(site(SHOP.slug));
+  await button(WORDS.look).click();
+  await page.getByText('€49').first().waitFor();
+  await take('what');
+  await button('Tell me when it changes').click();
+  await page.waitForTimeout(1500);
+  const { id } = await byName(call, SHOP.name);
+  await call('POST', `/sources/${id}/refresh`);
+  SHOP.price = '39.00';
+  await call('POST', `/sources/${id}/refresh`);
+  await page.goto('/');
+  await button('Explore').first().click();
+  await button('Everything').first().click();
+  await button(/^€49 → €39/).first().waitFor();
+  await take('list');
+  await button(/^€49 → €39/).first().click();
+  await page.locator('ins').first().waitFor();
+  await take('open');
+}
+
+/** New sites on a subject, and then every new article on it. */
+async function garden(open) {
+  const { page, take, button } = await open();
+  await page.goto('/explore');
+  const field = page.getByPlaceholder('Find sites about a subject');
+  await field.fill(SUBJECT);
+  await field.press('Enter');
+  await page.getByRole('radio', { name: /SearXNG/ }).check({ force: true });
+  await take('engine');
+  await page.getByLabel('Address of your SearXNG').fill(site('search.robin'));
+  await button('Connect and search').click();
+  await page.getByText('4 new sites found.').waitFor({ timeout: 45000 });
+  await take('sites');
+  await button('Follow Pots and Rain').click();
+  await page.waitForTimeout(1500);
+  await button('Follow this subject on the whole web').click();
+  await page.waitForTimeout(1000);
+  await take('subject');
+  await button(/^(Watch|Save|Follow this subject|Add)$/).last().click();
+  await page.waitForTimeout(12000);
+  await page.goto('/');
+  await button(new RegExp(SUBJECT)).first().click();
+  await page.waitForTimeout(1500);
+  await take('found');
+}
+
+/** Back from a holiday, with everything unread. */
+async function pile(open, call) {
+  await season(call);
+  for (const slug of PAPERS) await call('POST', '/sources', { url: `${site(slug)}/feed.xml`, folder: 'City' });
+  const { page, take, button } = await open();
+  await button('Explore').first().click();
+  await button('Everything').first().click();
+  await button('+2 sources').first().waitFor({ timeout: 20000 });
+  await button('+2 sources').first().click();
+  await page.waitForTimeout(600);
+  await take('once');
+  await button('Select').first().click();
+  const rows = page.getByRole('checkbox').filter({ visible: true });
+  await rows.nth(1).click();
+  await rows.nth(3).click({ modifiers: ['Shift'] });
+  await take('some');
+  await button('Select all').click();
+  await page.waitForTimeout(400);
+  await take('from');
+  await page.getByRole('menuitem', { name: 'Slow Kitchen' }).click();
+  await page.waitForTimeout(800);
+  await take('all');
+  await button('Later').last().click();
+  await page.waitForTimeout(400);
+  await page.getByRole('menuitem', { name: 'At the weekend' }).click();
+  await page.waitForTimeout(800);
+  await take('undo');
+}
+
+/** Ten years of a blog, brought in. */
+async function blog(open, call) {
+  await call('POST', '/sources', { url: `${site(BRIDGES.slug)}/feed.xml`, folder: 'Curious' });
+  const { page, take, button } = await open();
+  await page.goto('/sources');
+  await page.getByText(BRIDGES.name).last().click();
+  const on = page.getByRole('switch', { name: 'Whole archive' });
+  await on.scrollIntoViewIfNeeded();
+  await on.click({ force: true });
+  await page.waitForTimeout(7000);
+  await take('on');
+  await until('the archive', async () => (await byName(call, BRIDGES.name))?.archive?.state === 'done').catch(() => {});
+  await until('the archive', async () => (await byName(call, BRIDGES.name))?.archive?.state === 'done');
+  await page.goto('/sources');
+  await page.getByText(BRIDGES.name).last().click();
+  await page.getByRole('switch', { name: 'Whole archive' }).scrollIntoViewIfNeeded();
+  await take('done');
+  await page.goto('/');
+  await button('Explore').first().click();
+  await button('Everything').first().click();
+  await page.getByPlaceholder('Search what you follow').fill('drawbridge');
+  await page.waitForTimeout(1200);
+  await take('search');
+}
+
+/** What is kept, in the notes one already has. */
+async function notes(open, call) {
+  const { page, take, button } = await open();
+  await page.goto('/settings/services');
+  await page.waitForLoadState('networkidle');
+  await take('services');
+  await page.getByRole('button', { name: 'Connect', exact: true }).nth(1).click();
+  await page.getByLabel('Folder address').fill(`${site('cloud.robin')}/remote.php/dav/files/robin/Notes/Read`);
+  await page.getByLabel('Name', { exact: true }).fill('robin');
+  await page.getByLabel('Password').fill('an app password');
+  await take('folder');
+  await page.getByRole('button', { name: 'Connect', exact: true }).nth(1).click();
+  await until('the files', async () => CLOUD.size >= KEPT.length);
+  await page.waitForTimeout(6000);
+  await page.reload();
+  await page.waitForLoadState('networkidle');
+  await take('sent');
+  if (process.env.FILES) for (const [name, text] of CLOUD) console.log(`== ${name}\n${text}`);
+}
+
+/** An hour on foot, lined up before leaving. */
+async function queue(open, call) {
+  await podcasts(call);
+  const { page, take, button } = await open();
+  await page.goto('/podcasts');
+  await page.waitForLoadState('networkidle');
+  await closePlayer(page);
+  await button(/^The Long Table/).last().click();
+  await page.getByText('One guest, one table').first().waitFor();
+  await button(/^Why and what to do: What a bridge builder/).scrollIntoViewIfNeeded();
+  await button(/^Why and what to do: What a bridge builder/).click();
+  await page.waitForTimeout(500);
+  await take('add');
+  await button('Add to Up next').last().click();
+  await page.waitForTimeout(800);
+  await page.goto('/podcasts/next');
+  await page.waitForLoadState('networkidle');
+  await button('30 min').click();
+  await page.waitForTimeout(1200);
+  await take('line');
+}
+
+/** A long article by the page, as a book. */
+async function pages(open, call) {
+  await call('POST', '/sources', { url: `${site(EDIT.slug)}/feed.xml`, folder: 'City' });
+  const { page, take, button } = await open();
+  await button('City').first().click();
+  await button(new RegExp(`^${NIGHT}`)).first().click();
+  await button('Text size, spacing and type').click();
+  await page.waitForTimeout(500);
+  await take('menu');
+  await page.getByText('Pages', { exact: true }).click();
+  await page.keyboard.press('Escape');
+  await page.waitForTimeout(1500);
+  await take('first');
+  await page.keyboard.press('ArrowRight');
+  await page.waitForTimeout(1000);
+  await take('spread');
+}
+
+/** An article that was edited after it was read. */
+async function edited(page, button, call, take) {
+  await call('POST', '/sources', { url: `${site(EDIT.slug)}/feed.xml`, folder: 'City' });
+  await page.goto('/');
+  await button('City').first().click();
+  await button(new RegExp(`^${EDIT.title}`)).first().click();
+  await page.waitForTimeout(1200);
+  EDIT.done = true;
+  await call('POST', `/sources/${(await byName(call, EDIT.name)).id}/refresh`);
+  await page.goto('/library');
+  await button(new RegExp(`^${EDIT.title}`)).first().click();
+  await page.locator('summary').first().click();
+  await page.locator('ins').first().waitFor();
+  await take('wide-edited');
 }

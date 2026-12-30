@@ -14,7 +14,7 @@ const email = `<!--email_off--><a href="mailto:${IMPRESSUM.email}">${IMPRESSUM.e
 
 const links = { impressum: to('/impressum/'), who, email, demo: SITE.demo, repo: SITE.repo, siteRepo: SITE.siteRepo };
 
-const updated = '2026-12-28';
+const updated = '2026-12-30';
 const day = (s: string) => new Date(`${s}T00:00:00Z`).toLocaleDateString(lang === 'en' ? 'en-GB' : lang, { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
 ---
 <Base title={w.title} description={w.description}>

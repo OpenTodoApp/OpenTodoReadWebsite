@@ -19,6 +19,8 @@ For a page from anywhere else, choose **Keep a web page** and paste its address,
 
 Both have closed. If you have the file they gave you, choose **Keep a web page** and pick it under **From Pocket, Omnivore, Readwise or a Kindle**: the `.zip` as it was, up to 500 MB, or a `.csv` from Pocket’s. Read first says how many links it holds and how many are new.
 
+A large file is sent in parts, and a bar shows how much has gone: keep the page open until it is done. It works behind a proxy or Cloudflare with nothing to set.
+
 - Titles and the day you saved each link stay. Links go in a category called Pocket or Omnivore, and below it by their first tag; when there are more, all the tags are in the note.
 - Omnivore’s file has the articles in it, so they are back even if their site is gone. Pocket’s has only links: Read opens their pages a few at a time, which can take hours for thousands. The memory says how many are left.
 - Highlights are put back in the text. One that is no longer there goes in the note.
@@ -48,6 +50,7 @@ Then, in **Keep a web page**, under **From Pocket, Omnivore, Readwise or a Kindl
 
 - What was still to read there goes in the [library](/docs/guide/library/) under **To read**, with its tags as [collections](/docs/guide/collections/). What you had archived goes in the memory, in a category named after its first tag.
 - PDFs, EPUBs and newsletters come from the `.zip`, and so do the texts of web pages, also of those that are gone.
+- A YouTube video has [its player](/docs/guide/deciding/), and what is said in it keeps its times. If you brought it in before Read kept them, the same files again add them; your highlights and notes stay.
 - What only passed through your feeds is left out, and Read says how many there were. To follow the same feeds, choose **Export Feeds as OPML** in Reader and import that file from [Sources](/docs/guide/sources/).
 - Something that is here already, by its address or as the same file, is not there twice. The same files again bring in only what is new: what you read here, or took out of To read, stays so.
 - How far you had read is not kept. A PDF that is locked or damaged is left out, or stays as a link when it has an address.
@@ -77,6 +80,7 @@ A category says where something goes. To put side by side a few articles from di
 - **One thing.** Open it and choose **Share**. **Copy highlights as Markdown** is for a notes app. **Share a page of it** gives you an address for a friend: whoever has it reads the title, your highlights and your notes, also those you add later, and never the text. **New address** ends the old one, and turning it off ends the page. For it to reach people outside your home, the server must be reachable from there.
 - **A highlight.** Press it, then the picture: it becomes an image with where it is from, to save or send. It is made on your device.
 - **Everything.** **Settings › Sources** exports the whole memory, as Markdown files or as one JSON file.
+- **By itself, to Notion or another service.** [Connect it](/docs/guide/services/) once, and what you keep goes there within a few minutes.
 - **A folder that stays up to date**, such as one of Obsidian: `otr export -into FOLDER`. Run it again and it writes only what changed. A file you changed there is left as it is.
 
 ## From elsewhere

@@ -29,15 +29,17 @@ Leave it empty and the signals choose alone.
 
 ## The page of today
 
-One article is large and the others are small: read what you like, in any order. The next one takes the large place when you have read the first. After them the page is over: **Five more** if you want them, or **Explore the rest**.
+One article is large and the others are small: read what you like, in any order. The next one takes the large place when you have read the first, which goes to **Read today**, at the foot of the page. After them the page is over: **Five more** if you want them, or **Explore the rest**.
+
+On a day with fewer than five, what you have **To read** in the [library](/docs/guide/library/) is under them.
 
 The article you left halfway in the last two weeks is one line at the top. The cross lets it go. Episodes are in [Podcasts](/docs/guide/listen/).
 
-**Why these?** at the end gives the reason for each, and out of how many articles they were chosen. From there you can change what counts, or have them chosen again.
+**Why these?** at the foot of the page gives the reason for each, and out of how many articles they were chosen. From there you can change what counts, or have them chosen again.
 
 ## Correcting them
 
-**More like this** and **Less like this** are behind the three dots that show when you point at an article, with why it is here, **Later** and **Skip**; on a phone hold the article, or swipe it. Less gives its place to the next. After a few corrections Read may propose a rule, or more or less of a source, and does it only if you say yes.
+**More like this** and **Less like this** are behind the three dots of an article, with why it is here; on a phone you can also hold the article. Less gives its place to the next. After a few corrections Read may propose a rule, or more or less of a source, and does it only if you say yes.
 
 ## Changing what counts
 

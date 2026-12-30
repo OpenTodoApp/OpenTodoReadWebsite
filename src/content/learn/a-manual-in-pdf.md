@@ -7,7 +7,7 @@ features: [documents, marks, later]
 card: 1
 steps:
   - title: Put the file in the Library.
-    text: In the Library press + and choose the file. It can be a PDF, an EPUB book, Markdown, text or a saved web page, up to 50 MB.
+    text: In the Library press + and choose the file. It can be a PDF, an EPUB book, a Word document, Markdown, text, a saved web page or a picture, up to 50 MB. You can also drop it anywhere on Read.
     shot: learn-manual-add
     focus: 50
     alt: Save for later, with a field for an address and, below it, a button to choose a book or a document

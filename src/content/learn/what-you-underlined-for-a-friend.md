@@ -24,5 +24,5 @@ steps:
 ---
 - Notes you add later show on the page too. New address ends the old one, and turning the switch off ends the page.
 - For someone outside your home to open it, your server must be reachable from there.
-- For your notes app, Copy highlights as Markdown. A folder such as one of Obsidian can stay up to date with `otr export -into FOLDER`.
+- For your notes app, Copy highlights as Markdown. Or let [everything you keep](/learn/what-you-keep-in-your-notes/) go there by itself.
 - More in the guide: [Memory](/docs/guide/memory/).
