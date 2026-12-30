@@ -4,7 +4,7 @@
 import type { Lang } from '../i18n';
 
 export interface GuideShot { after: number; shot: string; /** Where it is cropped around when small, as in Learn. */ focus: number; alt: Record<Lang, string>; /** What the page does not say. */ caption?: Record<Lang, string> }
-export const GUIDE_SHOTS: Record<string, { shots: GuideShot[]; learn: string[] }> = {
+export const GUIDE_SHOTS: Record<string, { shots: GuideShot[]; learn: string[]; /** What is not out yet, before the page. */ note?: Record<Lang, string> }> = {
   listen: {
     shots: [
       { after: 0, shot: 'wide-podcasts', focus: 40, alt: {
@@ -36,6 +36,9 @@ export const GUIDE_SHOTS: Record<string, { shots: GuideShot[]; learn: string[] }
     learn: ['find-what-you-read', 'a-decision-that-takes-months'],
   },
   sources: { shots: [], learn: ['a-site-without-a-feed', 'a-price-that-falls', 'ten-years-of-a-blog', 'a-newsletter-you-pay-for'] },
+  phone: { shots: [], learn: [], note: {
+    en: 'The iPhone app does not have the notifications and the widget described here yet: they come with its next version. Until then, allow notifications in Safari, with Read added to the Home Screen. The Android app has both from 0.12.0.',
+    it: 'L’app per iPhone non ha ancora le notifiche e il widget descritti qui: arrivano con la sua prossima versione. Fino ad allora consenti le notifiche in Safari, con Read aggiunto alla schermata Home. L’app per Android li ha dalla 0.12.0.' } },
   explore: { shots: [], learn: ['new-sites-on-a-subject'] },
   watchers: { shots: [], learn: ['follow-one-street', 'new-sites-on-a-subject'] },
   deciding: {

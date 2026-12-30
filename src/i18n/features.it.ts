@@ -56,6 +56,6 @@ export const FEATURES_IT: Record<string, { title: string; text: string; alt?: st
   follows: { title: 'Le persone che segui', text: 'Scrivi il tuo account di Mastodon o Bluesky e scegli, tra chi segue, chi leggere qui. Un thread è un articolo solo.' },
   changes: { title: 'Una pagina che cambia, o il suo prezzo', text: 'Segui una pagina per sapere quando cambiano il prezzo, le parole o un suo pezzo. Ogni cambiamento è un articolo, con il vecchio e il nuovo.' },
   archive: { title: 'Tutto l’archivio di un blog', text: 'Un feed ha gli ultimi articoli. Read può andare a prendere i più vecchi che il sito dà ancora, anni interi, già segnati come letti.' },
-  notify: { title: 'Notifiche, solo per quello che scegli', text: 'Un osservatore o una fonte possono avvisarti sul telefono o sul computer. I browser avvisano in pochi minuti. Le app per telefono chiedono al tuo server ogni tanto, e avvisano più tardi.' },
+  notify: { title: 'Notifiche, solo per quello che scegli', text: 'Un osservatore o una fonte possono avvisarti sul telefono o sul computer. I browser avvisano in pochi minuti. L’app per Android chiede al tuo server ogni tanto, e avvisa più tardi; quella per iPhone lo farà dalla prossima versione.' },
   services: { title: 'Su Notion, in una cartella o a uno script', text: 'Quello che conservi ci va da solo, con sottolineature e note: un database in Notion, file Markdown che Obsidian apre, o JSON per n8n, Zapier o Make.', alt: 'Impostazioni, Altri servizi: Notion, una cartella di file e un tuo indirizzo, ognuno con Collega' },
 };

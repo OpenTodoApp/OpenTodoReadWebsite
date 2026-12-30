@@ -1,12 +1,12 @@
 {
-  "release": "0.10.0",
-  "recordedOn": "2026-12-28",
+  "release": "0.12.0",
+  "recordedOn": "2026-12-30",
   "files": [
     {
       "name": "a-tour-of-read.mp4",
       "kind": "video",
-      "bytes": 4466546,
-      "sha256": "ef6ba30be3b134fd18eb6833a4a1a9f94b4fd7554c2d568f4a40d6402d2e655b",
+      "bytes": 4415406,
+      "sha256": "2d38bc4fc9641ef5f554db30c32de71d22a3368025079ebd8980c97e85cf4bc3",
       "duration": 78.7,
       "cues": [
         {
@@ -60,13 +60,13 @@
           "text": "OpenTodo Read. A reader you host yourself. Open source. read.open-todo.app"
         }
       ],
-      "transcript": "Everything. All you follow, by folder or in one list. Explore, with an article from a source seldom opened and two from each folder. Then the list of all new articles scrolls. Read. Highlight a line, write beside it. An article opens on the whole window. Two sentences are selected, and a note stays beside them in the margin. Library. What you opened, put off or kept, in one place. The library lists the articles of today and yesterday, each with a word that says where it is, then those kept. A search for heat pump finds articles read months ago, and a page gathers the highlights and notes about it. Podcasts. Press a line, and the episode plays from there. Podcasts opens on the episode left halfway, then the covers of six podcasts and the new episodes by the day. One episode opens with what is said in it, and plays from a paragraph. Watchers. Follow a word across all your sources. The watcher Harbour Street lists two articles from two sources. One of them opens. Rules. Podcasts can wait for the weekend. A rule is put together from blocks: when a podcast arrives, put it off until the weekend. Beside it are the episodes it would have taken. Today. A page to start from. The rest is in Explore. Today, with one large article and four smaller ones, a sentence highlighted in April, and the way to all the rest. Galaxy. What your sources write about, on a map. A map of articles with a dozen themes. Night train opens, then one of its articles, joined to the closest ones. On your phone. Swipe for later, tap to read. On a phone, an article is swiped to later in the list of everything, and another one opens. OpenTodo Read. A reader you host yourself. Open source. read.open-todo.app"
+      "transcript": "Everything. All you follow, by folder or in one list. Explore, with an article from a source seldom opened and two from each folder. Then the list of all new articles scrolls. Read. Highlight a line, write beside it. An article opens on the whole window. Two sentences are selected, and a note stays beside them in the margin. Library. What you opened, put off or kept, in one place. The library lists the articles of today and yesterday, each with its buttons, the lit one saying where it is. A search for heat pump finds articles read months ago, and a page gathers the highlights and notes about it. Podcasts. Press a line, and the episode plays from there. Podcasts opens on the episode left halfway, then the covers of six podcasts and the new episodes by the day. One episode opens with what is said in it, and plays from a paragraph. Watchers. Follow a word across all your sources. The watcher Harbour Street lists two articles from two sources. One of them opens. Rules. Podcasts can wait for the weekend. A rule is put together from blocks: when a podcast arrives, put it off until the weekend. Beside it are the episodes it would have taken. Today. A page to start from. The rest is in Explore. Today, with one large article and four smaller ones, and the way to all the rest. Galaxy. What your sources write about, on a map. A map of articles with a dozen themes. Night train opens, then one of its articles, joined to the closest ones. On your phone. Swipe for later, tap to read. On a phone, an article is swiped to later in the list of everything, and another one opens. OpenTodo Read. A reader you host yourself. Open source. read.open-todo.app"
     },
     {
       "name": "a-tour-of-read.webm",
       "kind": "video",
-      "bytes": 4878528,
-      "sha256": "412ede85037ce0f78aa102ced21e01005f0d6244e0bf55dadfe72b58a63e379c",
+      "bytes": 4660634,
+      "sha256": "22caae9e1b0f0285963a57ea9f4f8f8a1cd5faf473b9daae310036336437fb88",
       "duration": 78.7,
       "cues": [
         {
@@ -120,13 +120,13 @@
           "text": "OpenTodo Read. A reader you host yourself. Open source. read.open-todo.app"
         }
       ],
-      "transcript": "Everything. All you follow, by folder or in one list. Explore, with an article from a source seldom opened and two from each folder. Then the list of all new articles scrolls. Read. Highlight a line, write beside it. An article opens on the whole window. Two sentences are selected, and a note stays beside them in the margin. Library. What you opened, put off or kept, in one place. The library lists the articles of today and yesterday, each with a word that says where it is, then those kept. A search for heat pump finds articles read months ago, and a page gathers the highlights and notes about it. Podcasts. Press a line, and the episode plays from there. Podcasts opens on the episode left halfway, then the covers of six podcasts and the new episodes by the day. One episode opens with what is said in it, and plays from a paragraph. Watchers. Follow a word across all your sources. The watcher Harbour Street lists two articles from two sources. One of them opens. Rules. Podcasts can wait for the weekend. A rule is put together from blocks: when a podcast arrives, put it off until the weekend. Beside it are the episodes it would have taken. Today. A page to start from. The rest is in Explore. Today, with one large article and four smaller ones, a sentence highlighted in April, and the way to all the rest. Galaxy. What your sources write about, on a map. A map of articles with a dozen themes. Night train opens, then one of its articles, joined to the closest ones. On your phone. Swipe for later, tap to read. On a phone, an article is swiped to later in the list of everything, and another one opens. OpenTodo Read. A reader you host yourself. Open source. read.open-todo.app"
+      "transcript": "Everything. All you follow, by folder or in one list. Explore, with an article from a source seldom opened and two from each folder. Then the list of all new articles scrolls. Read. Highlight a line, write beside it. An article opens on the whole window. Two sentences are selected, and a note stays beside them in the margin. Library. What you opened, put off or kept, in one place. The library lists the articles of today and yesterday, each with its buttons, the lit one saying where it is. A search for heat pump finds articles read months ago, and a page gathers the highlights and notes about it. Podcasts. Press a line, and the episode plays from there. Podcasts opens on the episode left halfway, then the covers of six podcasts and the new episodes by the day. One episode opens with what is said in it, and plays from a paragraph. Watchers. Follow a word across all your sources. The watcher Harbour Street lists two articles from two sources. One of them opens. Rules. Podcasts can wait for the weekend. A rule is put together from blocks: when a podcast arrives, put it off until the weekend. Beside it are the episodes it would have taken. Today. A page to start from. The rest is in Explore. Today, with one large article and four smaller ones, and the way to all the rest. Galaxy. What your sources write about, on a map. A map of articles with a dozen themes. Night train opens, then one of its articles, joined to the closest ones. On your phone. Swipe for later, tap to read. On a phone, an article is swiped to later in the list of everything, and another one opens. OpenTodo Read. A reader you host yourself. Open source. read.open-todo.app"
     },
     {
       "name": "a-tour-of-read-poster.jpg",
       "kind": "poster",
-      "bytes": 104754,
-      "sha256": "0ddeda284849e04c1ea2ec48ff3f6067d7ac492a2bbbf4e68221d577376ba70f"
+      "bytes": 126031,
+      "sha256": "7f86de8d6d216d0bad5193d4ddecc172779776ebd333eeb67fd66efdf14b328d"
     },
     {
       "name": "a-tour-of-read.en.vtt",
