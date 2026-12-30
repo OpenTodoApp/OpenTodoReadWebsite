@@ -1,0 +1,3 @@
+- [x] `scripts/image-cache.mjs`: `npm test`
+- [x] The Dockerfile and the checks start from the published pictures: `docker build .`
+- [x] The checks of main publish them when they changed: `.github/workflows/checks.yml`

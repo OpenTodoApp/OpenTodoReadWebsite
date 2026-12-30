@@ -26,6 +26,7 @@ npm run serve      # serves dist/ like nginx, with its Content-Security-Policy, 
 | Command | What it fails on |
 | --- | --- |
 | `npm run check` | TypeScript and Astro errors. |
+| `npm test` | The picture cache: a broken or missing archive that would reach the build. |
 | `npm run check:dist` | After a build: a page without a title, description, canonical link, social image or exactly one `<h1>`; an image without `alt`; a broken internal link or anchor; a script from another origin than the site and its self-hosted Umami; an emoji used as an icon. |
 | `npm run test:browser` | After a build: serious or critical axe violations in light and dark at 360 and 1280 px, horizontal scroll, a console error (anything the CSP refuses), a menu that does not open without JavaScript. |
 
@@ -76,6 +77,9 @@ OTR_BIN=/path/to/opentodoread SERVE=1 node scripts/learn/shoot.mjs  # or only th
 3. Domain `https://read.open-todo.app` (a DNS `A` or `CNAME` record pointing at the Coolify server, as for
    `demo-read`).
 4. Turn on **Auto Deploy**, so every merge to `main` goes live.
+
+The build starts from the pictures the last build of `main` optimised, which the checks put on the release `image-cache`
+(`scripts/image-cache.mjs`), and encodes only new ones. Without them it encodes all, about 15 minutes.
 
 ## Licence
 
