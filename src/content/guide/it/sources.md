@@ -7,9 +7,17 @@ Una fonte è qualunque cosa segui: un sito, un blog, un podcast, un feed o una [
 
 ## Seguirne una
 
-La prima volta Read ti chiede un sito che ti piace. Poi scegli **Aggiungi una fonte** e scrivi l’indirizzo di un sito, come faresti nel browser: Read cerca il suo feed, anche quando il sito non dice di averlo. Vanno bene anche un canale YouTube, un podcast su Apple Podcasts, un progetto su GitHub o una comunità su Reddit. E anche gli account di Mastodon e Bluesky, pure scritti come `@nome@server` o `@nome.bsky.social`. Prima di seguirla vedi i suoi ultimi articoli, quanto scrive e la cartella in cui starebbe bene.
+La prima volta Read ti chiede un sito che ti piace. Poi scegli **Aggiungi una fonte** e scrivi l’indirizzo di un sito, come faresti nel browser: Read cerca il suo feed, anche quando il sito non dice di averlo. Vanno bene anche un canale YouTube, un podcast su Apple Podcasts, un progetto su GitHub o una comunità su Reddit. E anche gli account di Mastodon e Bluesky, pure scritti come `@nome@server` o `@nome.bsky.social`. Non conosci un indirizzo? Scrivi un argomento, e Read [cerca i siti sul web](/it/docs/guide/explore/). Prima di seguirla vedi i suoi ultimi articoli, quanto scrive e la cartella in cui starebbe bene.
 
 Arrivi da un altro lettore? Importa il suo file OPML da **Scaricamento e OPML**.
+
+## Bluesky, Mastodon e YouTube
+
+Su Bluesky e Mastodon una discussione di più post è un solo articolo, e un post citato si legge dentro. Un post con un avviso sul contenuto mostra l’avviso: premilo per leggere. Quello che un account ricondivide, e quello che risponde ad altri, resta fuori. Anche un feed che qualcuno ha creato su Bluesky è una fonte: scrivi l’indirizzo della sua pagina.
+
+Per portare qui le persone che segui, scrivi il tuo account in **Aggiungi una fonte**, guardalo e scegli **Chi segue**. Scegli quelle che vale la pena leggere qui: ognuna diventa una fonte, nella cartella che vuoi. Read chiede le prime mille.
+
+Se il tuo account Mastodon nasconde chi segue, scarica lì l’elenco, da **Preferenze › Importa ed esporta**, e importa quel file in **Scaricamento e OPML**. Il file `subscriptions.csv` che Google Takeout dà per YouTube funziona allo stesso modo.
 
 ## Un sito senza feed
 
@@ -21,6 +29,23 @@ Vedi gli articoli trovati prima di seguirla. Se non sono quelli giusti, per esem
 - Molte pagine non danno date: un articolo ha il giorno in cui Read l’ha trovato. All’inizio arrivano i dieci in cima, non tutto quello che la pagina ha pubblicato.
 - Quando la pagina cambia forma, Read ritrova gli articoli da quelli che conosce. Se non ci riesce, la fonte è tra quelle che **non funzionano**.
 - Read non esegue script e non compila pagine di accesso: una pagina che senza è vuota non si può seguire.
+
+## Una pagina che cambia
+
+Segui una pagina per sapere quando cambia: il prezzo di una lampada, un “Esaurito”, le condizioni di un servizio. Scrivi il suo indirizzo in **Aggiungi una fonte**, guardala e scegli **Avvisami quando la pagina cambia**. Se la pagina non ha altro da seguire, Read lo propone da solo.
+
+Poi scegli che cosa tenere d’occhio. Accanto a ogni scelta vedi che cosa dice adesso.
+
+- **Il prezzo**, quando il negozio lo dichiara per i motori di ricerca, come fanno in molti.
+- **Tutta la pagina**: il suo testo, senza menu, piè di pagina e avvisi sui cookie.
+- **Un pezzo della pagina**: scrivi delle parole che ci sono, per esempio `Esaurito`, e scegli **Trova**. Read tiene d’occhio il pezzo in cui stanno.
+
+Ogni cambiamento è un articolo: `€49 → €39` nella lista, e dentro le parole vecchie barrate e le nuove sottolineate. Spunta **Avvisa i miei dispositivi** per saperlo subito. Per tenere d’occhio altro nella pagina, apri la fonte qui e scegli **Cambia**.
+
+- Una pagina viene guardata ogni tre ore, se non scegli altro. Quello che è apparso e sparito nel frattempo non si vede.
+- “5 minuti fa”, un nuovo numero di visite e righe solo spostate non sono cambiamenti. Prima di avvisarti, Read guarda la pagina due volte.
+- Se all’improvviso la pagina non dice quasi niente, Read aspetta il controllo dopo: spesso è un sito in riparazione.
+- Read non esegue script e non compila pagine di accesso. Alcuni negozi rifiutano i server, o mostrano un altro prezzo per un altro paese.
 
 ## Un feed con nome e password
 
@@ -65,6 +90,25 @@ Se un podcast non pubblica la trascrizione, può scriverla un tuo modello che tr
 
 L’audio passa dal tuo server, così chi ospita il podcast non sa chi ascolta. La demo non ne fa sentire.
 
+## Farti avvisare
+
+Scegli **Avvisami dei nuovi articoli** dietro i tre puntini della lista di una fonte, o nella sua scheda in **Fonti**, e ogni suo nuovo articolo è una notifica sui [dispositivi che hai autorizzato](/it/docs/guide/watchers/). Per esempio, un blog che scrive due volte al mese e che non vuoi mai perdere.
+
+- Comincia da adesso. Toccare una notifica apre il suo articolo.
+- Quando ne arrivano più di tre insieme, la notifica è una sola, con il titolo del più recente e quanti altri ce ne sono.
+- Un articolo che una [regola](/it/docs/guide/rules/) segna letto, o su un argomento che hai silenziato, non ti avvisa.
+- **Impostazioni › Notifiche** elenca le fonti che avvisano, e ne aggiunge una.
+
+## L’archivio completo
+
+Un feed ha solo gli ultimi articoli, e Read tiene i 500 più recenti di ogni fonte. Accendi **Archivio completo** nella scheda di una fonte, in **Fonti**, e Read torna indietro e porta tutti i più vecchi che il sito dà ancora. Per esempio, dieci anni di un blog che hai appena scoperto, da cercare e da leggere.
+
+- Arrivano già letti: non ti avvisano e non si mescolano alle novità. Li trovi nella lista della fonte con **Tutti**, o con la ricerca.
+- Ci mette il suo tempo, per non pesare sul sito: una pagina ogni pochi secondi. Un blog con mille articoli può richiedere un’ora o due. La scheda dice quanti ce ne sono, da quando, e quanti ne restano.
+- Non tutti i siti li danno. Se uno rifiuta, la scheda dice perché, e **Riprendi** riprova da lì. Un articolo senza data resta fuori.
+- Per ogni fonte se ne tengono fino a 20.000. Se lo spegni, la fonte torna ai 500 più recenti, con quelli che hai aperto o conservato.
+- Per una newsletter, una pagina senza feed o un account di Bluesky o Mastodon non c’è niente di più vecchio da chiedere: da quel momento Read tiene tutto ciò che arriva.
+
 ## Quali hanno bisogno di cura
 
 - **Non funzionano**: l’ultimo scaricamento è fallito. La fonte dice perché. Se è `403` e il sito si apre nel tuo browser, forse il sito rifiuta l’indirizzo del tuo server: può aiutare un proxy (vedi sotto).
@@ -72,7 +116,7 @@ L’audio passa dal tuo server, così chi ospita il podcast non sa chi ascolta. 
 - **Non le leggi mai**: le segui da una settimana o più, scrivono, e non le apri mai.
 - **Le ami**: apri molto di quello che scrivono.
 
-Selezionane molte insieme per spostarle in una cartella, cambiare ogni quanto vengono scaricate, dare più o meno spazio nei [tuoi 5](/it/docs/guide/five/), o smettere di seguirle.
+Scegli **Seleziona**, poi tutte quelle che vuoi, per spostarle in una cartella, cambiare ogni quanto vengono scaricate, dare più o meno spazio nei [tuoi 5](/it/docs/guide/five/), o smettere di seguirle.
 
 ## Attraverso un proxy
 

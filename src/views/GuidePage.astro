@@ -11,7 +11,7 @@ interface Props { page: CollectionEntry<'guide'>; next?: { page: CollectionEntry
 const { page, next } = Astro.props;
 const { t, to, lang } = site(Astro.url.pathname);
 const { Content } = await render(page);
-const { shots = [], learn = [] } = GUIDE_SHOTS[page.id.split('/')[1]] ?? {};
+const { shots = [], learn = [], note } = GUIDE_SHOTS[page.id.split('/')[1]] ?? {};
 const sections = shots.length ? (page.rendered?.html ?? '').split(/(?=<h2)/) : [];
 if (shots.some((s) => s.after >= sections.length)) throw new Error(`guide-shots.ts: ${page.id} has ${sections.length} sections`);
 const cases = await Promise.all(learn.map(async (id) => (await getEntry('learn', id)) ?? (() => { throw new Error(`guide-shots.ts: no case ${id}`); })()));
@@ -24,6 +24,7 @@ const cases = await Promise.all(learn.map(async (id) => (await getEntry('learn',
     </div>
   </div>
   <div class="wrap narrow prose">
+    {note && <p><strong>{note[lang]}</strong></p>}
     {sections.length === 0 ? <Content /> : sections.map((html, i) => (
       <>
         <Fragment set:html={html} />

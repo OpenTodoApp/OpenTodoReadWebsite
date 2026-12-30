@@ -1,6 +1,6 @@
 ---
 title: "Your account"
-order: 21
+order: 22
 ---
 
 Read belongs to one person: you. In **Settings › Account** you change your name, your picture, and the email address and password you sign in with.
@@ -8,6 +8,10 @@ Read belongs to one person: you. In **Settings › Account** you change your nam
 ## Your picture
 
 Press **Change** beside your picture. **Initials and drawings** has your initials and five drawings, in the colour you choose. **A photo** takes an image from your device: drag it under the round window, and make it larger with **Zoom**. Only the square you see is sent, without the place or date the file may carry. It stays on your server.
+
+## The language
+
+Read speaks English, Italian, Ukrainian and Russian, in the first of them your device asks for. **Interface language** chooses another one, for this device only; **Device language** goes back. This guide is in English and Italian.
 
 ## Your email address
 

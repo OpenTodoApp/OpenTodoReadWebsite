@@ -26,7 +26,8 @@ steps:
     focus: 52
     alt: The end of the page, with That’s all for today, Five more, Explore the rest and Why these
 ---
-- Point at an article and choose the three dots for Later, Skip, and more or less like this. On a phone, hold it.
+- Later, Keep and Skip are under each article. Behind the three dots are more or less like this.
+- Would you rather see everything, by date? Turn off Open on the five of today, in Settings › Appearance.
 - No AI is needed. With one, you can also write in a sentence what matters to you.
 - Want the list beside the article? Press `]` while you read.
 - More in the guide: [Your five](/docs/guide/five/).

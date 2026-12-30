@@ -7,9 +7,17 @@ A source is anything you follow: a site, a blog, a podcast, a feed or a [newslet
 
 ## Following one
 
-The first time, Read asks for one site you like. After that, choose **Add a source** and write the address of a site, as you would in a browser: Read looks for its feed, also when the site does not say it has one. A YouTube channel, a podcast on Apple Podcasts, a GitHub project or a Reddit community work too. So do accounts on Mastodon and Bluesky, also written as `@name@server` or `@name.bsky.social`. Before you follow it you see its latest articles, how much it writes and the folder it would fit in.
+The first time, Read asks for one site you like. After that, choose **Add a source** and write the address of a site, as you would in a browser: Read looks for its feed, also when the site does not say it has one. A YouTube channel, a podcast on Apple Podcasts, a GitHub project or a Reddit community work too. So do accounts on Mastodon and Bluesky, also written as `@name@server` or `@name.bsky.social`. You do not know an address? Write a subject instead, and Read [searches the web](/docs/guide/explore/) for sites. Before you follow it you see its latest articles, how much it writes and the folder it would fit in.
 
 Coming from another reader? Import its OPML file from **Fetching and OPML**.
+
+## Bluesky, Mastodon and YouTube
+
+On Bluesky and Mastodon a thread is one article, and a quoted post is shown inside it. A post with a content warning shows the warning; press it to read. What an account reposts, and what it answers to others, stays out. A feed that somebody made on Bluesky is a source too: write the address of its page.
+
+To bring over the people you follow, write your own account in **Add a source**, look at it, and choose **Whom they follow**. Pick the ones worth reading here: each becomes a source, in the folder you choose. Read asks for the first thousand.
+
+If your Mastodon account hides whom it follows, download the list there, from **Preferences › Import and export**, and import that file in **Fetching and OPML**. The `subscriptions.csv` that Google Takeout gives for YouTube works the same way.
 
 ## A site without a feed
 
@@ -21,6 +29,23 @@ You see the articles it found before you follow it. If they are not the right on
 - Many pages give no dates: an article has the day Read found it. At first you get the ten at the top, not all the page ever published.
 - When the page changes shape, Read finds the articles again by those it knows. If it cannot, the source is among those **not working**.
 - Read runs no scripts and fills in no sign-in page, so a page that is empty without them cannot be followed.
+
+## A page that changes
+
+Follow a page to know when it changes, such as the price of a lamp, a “Sold out” or the terms of a service. Write its address in **Add a source**, look at it, and choose **Tell me when this page changes**. When the page has nothing else to follow, Read proposes it by itself.
+
+Then pick what to watch. Beside each choice you see what it says now.
+
+- **The price**, when the shop states it for search engines, as many do.
+- **The whole page**: its text, without menus, footers and cookie notices.
+- **A piece of the page**: write some words that are on it, such as `Sold out`, and choose **Find**. Read watches the piece they are in.
+
+Each change is an article: `€49 → €39` in the list, and inside it the old words struck through and the new ones underlined. Tick **Notify my devices** to know at once. To watch something else on the page, open the source here and choose **Change**.
+
+- A page is looked at every three hours, unless you choose otherwise. What came and went in between is not seen.
+- “5 minutes ago”, a new count of views and lines that only moved are not changes. Before telling you, Read looks at the page twice.
+- If the page suddenly says almost nothing, Read waits for the next look: it is often a site being repaired.
+- Read runs no scripts and fills in no sign-in page. Some shops refuse servers, or show another price for another country.
 
 ## A feed with a name and password
 
@@ -65,6 +90,25 @@ When a podcast publishes no transcript, a speech-to-text model of yours can writ
 
 The sound comes through your server, so the podcast's host does not learn who listens. The demo plays none.
 
+## Being notified
+
+Choose **Notify new articles** behind the three dots of a source's list, or in its card in **Sources**, and each new article of it is a notification on [the devices you allowed](/docs/guide/watchers/). For example, a blog that writes twice a month and that you never want to miss.
+
+- It begins from now. Touching a notification opens its article.
+- When more than three come together, there is one notification for all, with the title of the newest and how many more.
+- An article that a [rule](/docs/guide/rules/) marks read, or on a subject you muted, does not notify you.
+- **Settings › Notifications** lists the sources that notify, and adds one.
+
+## The whole archive
+
+A feed has only the latest articles, and Read keeps the newest 500 of each source. Turn on **Whole archive** in a source’s card in **Sources**, and Read goes back and brings in all the older ones the site still gives. For example, ten years of a blog you have just found, to search and to read.
+
+- They come in as already read: they do not notify you, and do not crowd what is new. Find them in the source’s list with **All**, or with the search.
+- It takes its time, so as not to weigh on the site: one page every few seconds. A blog with a thousand articles can take an hour or two. The card says how many there are, since when, and how many are left.
+- Not every site gives them. If it refuses, the card says why, and **Go on** tries again from there. An article without a date is left out.
+- Up to 20,000 articles are kept for a source. Turn it off and the source goes back to the newest 500, with those you opened or kept.
+- For a newsletter, a page without a feed, or an account of Bluesky or Mastodon there is nothing older to ask for: from then on Read keeps all that comes.
+
 ## Which ones need care
 
 - **Not working**: the last fetch failed. The source says why. When it is `403` and the site opens in your browser, the site may refuse your server's address: a proxy can help (see below).
@@ -72,7 +116,7 @@ The sound comes through your server, so the podcast's host does not learn who li
 - **Never read**: you have followed it for a week or more, it writes, and you never open it.
 - **Loved**: you open much of what it writes.
 
-Select many at once to move them to a folder, change how often they are fetched, give them more or less room in [your five](/docs/guide/five/), or unfollow them.
+Choose **Select**, then as many as you want, to move them to a folder, change how often they are fetched, give them more or less room in [your five](/docs/guide/five/), or unfollow them.
 
 ## Through a proxy
 

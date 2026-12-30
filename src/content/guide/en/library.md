@@ -13,15 +13,17 @@ Every article is here, whatever you did with it; episodes are in [Podcasts](/doc
 - **Kept** has your [memory](/docs/guide/memory/): your categories and collections, a few highlights and what you kept last.
 - **Never opened** has everything else, by the day it came out.
 
+On a phone **Read** and **Never opened** are behind the three dots.
+
 Nothing is counted, and nothing here is to be emptied.
 
 ## Where an article is
 
-At the end of each row a few words say where the article is: **To read**, **Started**, **Read**, **Skipped** or **Never opened**. They are a button: press it to say otherwise, or to keep the article. The row stays where it was, with its new words, and **Undo** takes it back. The same button is above an open article.
+The lit one of the [buttons of every article](/docs/guide/deciding/) says where it is: read, to read, kept or skipped. Words under the title add what no button says: **Started**, **Never opened**, or the day you read it. Press a button to move it. The row stays where it was, and **Undo** takes it back.
 
-Opening an article makes it **Started**, not read. It is read once you reach its end, or when you say so. One that fits on the screen whole is read after ten seconds. **Never opened** also makes Read forget how far you were.
+Opening an article makes it **Started**, not read. It is read once you reach its end, or when you say so. One that fits on the screen whole is read after ten seconds. Press the tick of a read article to make it **Never opened**: Read also forgets how far you were.
 
-A bookmark on the row says that you kept the article, and in which category.
+A lit bookmark says that you kept the article; its category is under the title. Press the bookmark to change it, add a note, or take the article out of your memory.
 
 ## Finding one
 

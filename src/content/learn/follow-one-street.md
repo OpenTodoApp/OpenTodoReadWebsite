@@ -23,6 +23,7 @@ steps:
 ---
 - Every word must be in the article, as in a search. Two or three are usually enough.
 - It works as well for a product, a law, a band or a person.
+- It can look on the whole web too, [with a search engine of yours](/learn/new-sites-on-a-subject/).
 - Each device asks once whether Read may notify you. On an iPhone, add Read to the Home Screen first.
 - A watcher only shows you articles. To file or skip them, make a [rule](/docs/guide/rules/) instead.
 - More in the guide: [Watchers](/docs/guide/watchers/).
