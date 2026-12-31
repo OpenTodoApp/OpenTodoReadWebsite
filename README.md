@@ -34,7 +34,7 @@ GitHub Actions runs them, OpenSpec validation and a build of the image on every 
 
 ## Where things are
 
-- `src/lib/site.ts`: every address, and the three apps of the ecosystem.
+- `src/lib/site.ts`: every address, and the apps of the ecosystem.
 - `src/components/EcosystemBar.astro`: the line above the header that names the ecosystem on every page; `Mark.astro`: the
   ecosystem's marks, inline so they follow light and dark.
 - `src/styles/tokens.css`: OpenTodo's design tokens, as Read's app carries them. `site.css`: OpenTodo website's styles,
@@ -43,7 +43,7 @@ GitHub Actions runs them, OpenSpec validation and a build of the image on every 
   the one that matches the visitor's colour scheme, as AVIF and WebP.
 - `scripts/shots.mjs`: screenshots of this site for a pull request (`shots/`, 390 and 1280 px, light and dark).
   `scripts/og.mjs`: draws `public/og.png`, the link preview.
-- The blog is on OpenTodo's website, one for the three apps: a post about Read goes there, in the category `read`
+- The blog is on OpenTodo's website, one for all the apps: a post about Read goes there, in the category `read`
   (`src/content/blog/` of OpenTodoWebsite). `nginx.conf` sends the old addresses there.
 - `src/data/openapi.json`: Read's OpenAPI description, from which `/docs/api/` is built (`src/lib/openapi.ts`, ported from
   OpenTodo's website). Refresh it from a release with `npm run api:sync -- v0.7.0`.
