@@ -1,12 +1,12 @@
 {
-  "release": "0.12.0",
-  "recordedOn": "2026-12-30",
+  "release": "0.13.0",
+  "recordedOn": "2026-12-31",
   "files": [
     {
       "name": "a-tour-of-read.mp4",
       "kind": "video",
-      "bytes": 4415406,
-      "sha256": "2d38bc4fc9641ef5f554db30c32de71d22a3368025079ebd8980c97e85cf4bc3",
+      "bytes": 4346985,
+      "sha256": "151182393d7e56f5c3ba7cba198d3e59fc0332cb22a31bdd888cf9b3ebf6802c",
       "duration": 78.7,
       "cues": [
         {
@@ -65,8 +65,8 @@
     {
       "name": "a-tour-of-read.webm",
       "kind": "video",
-      "bytes": 4660634,
-      "sha256": "22caae9e1b0f0285963a57ea9f4f8f8a1cd5faf473b9daae310036336437fb88",
+      "bytes": 4682433,
+      "sha256": "4a9d083e5030871ae8bead657cc3cd14d4668f498af246744f77e5cb631e7c35",
       "duration": 78.7,
       "cues": [
         {
@@ -125,8 +125,8 @@
     {
       "name": "a-tour-of-read-poster.jpg",
       "kind": "poster",
-      "bytes": 126031,
-      "sha256": "7f86de8d6d216d0bad5193d4ddecc172779776ebd333eeb67fd66efdf14b328d"
+      "bytes": 127551,
+      "sha256": "698ca2ae7a5f39db48f6decdd79d6d4badcd4cb5dcfce417a29800d025908ac5"
     },
     {
       "name": "a-tour-of-read.en.vtt",
