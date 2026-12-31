@@ -1,11 +1,11 @@
 // What this website counts besides page views, with the self-hosted Umami: the same few events, with the same names, on
-// the websites of OpenTodo, Family and Read. No cookies, and never what a visitor types or copies. The privacy page says
+// the websites of OpenTodo, Family, Read and Wall. No cookies, and never what a visitor types or copies. The privacy page says
 // all of it: change both together. A page works the same without this file.
 (() => {
   'use strict';
   const send = (name, data) => window.umami?.track?.(name, data);
-  const demos = { 'demo.open-todo.app': 'opentodo', 'demo-family.open-todo.app': 'family', 'demo-read.open-todo.app': 'read' };
-  const sites = { 'open-todo.app': 'opentodo', 'family.open-todo.app': 'family', 'read.open-todo.app': 'read' };
+  const demos = { 'demo.open-todo.app': 'opentodo', 'demo-family.open-todo.app': 'family', 'demo-read.open-todo.app': 'read', 'demo-wall.open-todo.app': 'wall' };
+  const sites = { 'open-todo.app': 'opentodo', 'family.open-todo.app': 'family', 'read.open-todo.app': 'read', 'wall.open-todo.app': 'wall' };
   document.addEventListener('click', (e) => {
     const a = e.target instanceof Element && e.target.closest('a[href]');
     if (!a) return;

@@ -87,7 +87,7 @@ export const en = {
   support: {
     title: 'Support OpenTodo Read', description: 'Read is free and open source, like every app of the OpenTodo ecosystem. How you can help if you\'d like to.',
     h1: 'Support Read',
-    ledeHtml: '<strong>Read is free, and it will stay free.</strong> Like OpenTodo and Family, it is open source, with no paid tier, no "pro" features and no ads. What you give goes to the whole OpenTodo ecosystem: its servers, its domains and the AI that helps build it.',
+    ledeHtml: '<strong>Read is free, and it will stay free.</strong> Like the rest of OpenTodo, it is open source, with no paid tier, no "pro" features and no ads. What you give goes to the whole OpenTodo ecosystem: its servers, its domains and the AI that helps build it.',
     note: [
       'I\'ve been building on other people\'s open-source work for years: their tools, their answers, their evenings and weekends. OpenTodo is my way of giving some of that back.',
       'It\'s free, and nothing is locked behind a donation. If it\'s useful to you and you\'d like to chip in, your support helps pay for the servers, the demos and the app store fees, and it buys me a few more evenings to work on it. If you can\'t, that\'s completely fine. Enjoy the app.',

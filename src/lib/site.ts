@@ -30,7 +30,7 @@ export const IMPRESSUM = {
   email: 'info@open-todo.app',
 };
 
-/** The OpenTodo ecosystem: one look, one way to run, one set of promises. Read is one of three. */
+/** The OpenTodo ecosystem: one look, one way to run, one set of promises. Read is one of its apps. */
 export const ECOSYSTEM = [
   {
     id: 'opentodo',
@@ -59,9 +59,18 @@ export const ECOSYSTEM = [
     demo: 'https://demo-read.open-todo.app',
     repo: 'https://github.com/OpenTodoApp/OpenTodoRead',
   },
+  {
+    id: 'wall',
+    name: 'OpenTodo Wall',
+    what: 'Ideas',
+    line: 'Pictures, notes, links, colours and tasks side by side, on a wall that never ends.',
+    href: 'https://wall.open-todo.app',
+    demo: 'https://demo-wall.open-todo.app',
+    repo: 'https://github.com/OpenTodoApp/OpenTodoWall',
+  },
 ] as const;
 
-/** How the three apps fit together: one page for all of them, on OpenTodo's website, in English. */
+/** How the apps fit together: one page for all of them, on OpenTodo's website, in English. */
 export const ECOSYSTEM_PAGE = 'https://open-todo.app/ecosystem/';
 export type AppId = (typeof ECOSYSTEM)[number]['id'];
 
