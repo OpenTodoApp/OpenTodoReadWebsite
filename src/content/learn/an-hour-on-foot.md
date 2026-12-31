@@ -20,7 +20,7 @@ steps:
 - The list is the same on all your devices.
 - What you hear to the end leaves it. What you take out stays unheard.
 - “Stop after this one” makes an episode the last, for when you go to sleep.
-- The arrow at the top of a podcast, a collection or a search lines up everything there you have not heard.
+- Add these to Up next, behind the three dots of a podcast, a collection or a search, lines up everything there you have not heard.
 - A [rule](/docs/guide/rules/) can add the new episodes of a podcast to the end.
 - Episodes come through the network. They are not copied to the phone.
 - More in the guide: [Podcasts](/docs/guide/listen/).

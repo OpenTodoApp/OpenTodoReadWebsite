@@ -30,7 +30,7 @@ Se vuoi ogni articolo sulla sua riga, spegni **Mostra ogni notizia una volta sol
 
 ## Schede o righe
 
-Ogni lista parte come righe. **Vista a schede**, dietro i tre puntini in cima a una lista, la trasforma in schede con l’immagine, come in Oggi ed Esplora, e poi di nuovo in righe. La scelta resta su questo dispositivo e vale anche sul telefono. Le schede vanno su una sola colonna dove la lista è stretta: sul telefono, o accanto a un articolo aperto. Una scheda fa quello che fa una riga: premila per aprire l’articolo, i pulsanti sotto il titolo decidono, i suoi tre puntini (o un dito che la tiene premuta) mostrano anche i motivi, e con un dito la fai scorrere a destra per più tardi e a sinistra per saltarla.
+Ogni lista parte come righe, dal più recente. **Data** va a un mese, sul telefono dai tre puntini. Sul computer **Una riga ciascuno** ne mostra molti insieme. **Vista a schede**, dietro i tre puntini in cima a una lista, la trasforma in schede con l’immagine, come in Oggi ed Esplora, e poi di nuovo in righe. La scelta resta su questo dispositivo e vale anche sul telefono. Le schede vanno su una sola colonna dove la lista è stretta: sul telefono, o accanto a un articolo aperto. Una scheda fa quello che fa una riga: premila per aprire l’articolo, i pulsanti sotto il titolo decidono, i suoi tre puntini (o un dito che la tiene premuta) mostrano anche i motivi, e con un dito la fai scorrere a destra per più tardi e a sinistra per saltarla.
 
 ## Prima i più vecchi
 
@@ -66,7 +66,7 @@ Per una voce migliore, che continua a schermo bloccato e c’è anche nell’app
 
 ## Trascinare un articolo
 
-Sul computer, prendi una riga con il mouse e trascinala: al posto della barra laterale trovi quando leggerlo, le tue [raccolte](/it/docs/guide/collections/) e le categorie della tua [memoria](/it/docs/guide/memory/). Lascialo dove vuoi, o premi `Esc` per lasciar perdere. Una spunta dice dove si trova già: lasciato su una raccolta con la spunta, ne esce. Dalla lista di una raccolta passa all’altra. Nella memoria, trascina ciò che hai conservato su una categoria.
+Sul computer, prendi una riga con il mouse e trascinala: al posto della barra laterale trovi quando leggerlo, le tue [raccolte](/it/docs/guide/collections/) e la tua [memoria](/it/docs/guide/memory/). Lascialo dove vuoi, o premi `Esc` per lasciar perdere. Una spunta dice dove si trova già: lasciato su una raccolta con la spunta, ne esce. Dalla lista di una raccolta passa all’altra. Nella memoria, trascina ciò che hai conservato su una categoria.
 
 ## Ritrovare ciò che hai rimandato
 

@@ -7,7 +7,7 @@ features: [rules, search]
 card: 1
 steps:
   - title: Search for it, then mute it.
-    text: In Explore open Everything, write the words in the search field and press the crossed speaker beside it. Say for how long. Before you mute, you see which articles would leave your lists.
+    text: Write the words in the search of the Library, and choose Mute under the field. Say for how long. Before you mute, you see which articles would leave your lists.
     shot: learn-mute-month
     focus: 50
     alt: Mute a subject, with the words world cup, one month chosen and the ten unread articles that would leave the lists

@@ -7,10 +7,10 @@ features: [filters, listen, watchers]
 card: 1
 steps:
   - title: Open the filters.
-    text: In Explore choose Everything, then the sliders in the search field. There are filters for the kind, the length, what is still unread and how recent it is.
+    text: In the Library, press the sliders in the search field. There are filters for the kind, the length, what is still unread and how recent it is.
     shot: learn-short-open
     focus: 36
-    alt: Everything, with the filters open under the search and the articles in the list
+    alt: The Library, with the filters open under the search and the articles in the list
   - title: Press Podcasts and Under 15 min.
     text: Everything else goes, and what fits in your ride stays. Each filter is also written in the search field, so you can type it yourself next time.
     shot: learn-short-filters

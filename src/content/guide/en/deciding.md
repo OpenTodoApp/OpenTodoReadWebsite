@@ -30,7 +30,7 @@ If you want every article on a row of its own, turn off **Show each piece of new
 
 ## Cards or rows
 
-Every list starts as rows. **Cards view**, behind the three dots at the top of a list, turns it into picture cards, as in Today and Explore, and back to rows. The choice is kept on this device and works on a phone too. The cards take one column where the list is narrow: on a phone, or beside an open article. A card does what a row does: press it to open the article, the buttons under its title decide, its three dots (or a held finger) show the reasons too, and a finger swipes it right for later and left to skip.
+Every list starts as rows, from the newest. **Date** goes to a month, on a phone from the three dots. On a computer **One line each** shows many at once. **Cards view**, behind the three dots at the top of a list, turns it into picture cards, as in Today and Explore, and back to rows. The choice is kept on this device and works on a phone too. The cards take one column where the list is narrow: on a phone, or beside an open article. A card does what a row does: press it to open the article, the buttons under its title decide, its three dots (or a held finger) show the reasons too, and a finger swipes it right for later and left to skip.
 
 ## Oldest first
 
@@ -66,7 +66,7 @@ For a better voice, one that goes on with the screen locked and also in the Andr
 
 ## Dragging an article
 
-On a computer, take a row with the mouse and drag it: in place of the sidebar you find when to read it, your [collections](/docs/guide/collections/) and the categories of your [memory](/docs/guide/memory/). Drop it where you want it, or press `Esc` to let it go. A tick says where it is already: dropped on a ticked collection, it leaves it. From the list of a collection it moves to the other one. In the memory, drag what you kept onto a category.
+On a computer, take a row with the mouse and drag it: in place of the sidebar you find when to read it, your [collections](/docs/guide/collections/) and your [memory](/docs/guide/memory/). Drop it where you want it, or press `Esc` to let it go. A tick says where it is already: dropped on a ticked collection, it leaves it. From the list of a collection it moves to the other one. In the memory, drag what you kept onto a category.
 
 ## Finding what you put off
 

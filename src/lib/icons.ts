@@ -1,5 +1,6 @@
 // Lucide icons (ISC, see LICENSE-lucide.txt): the subset the site uses, copied from OpenTodo Read's web/src/ui/icons.ts (itself from OpenTodo).
 export const ICONS = {
+  calendar: '<path d="M8 2v4" /><path d="M16 2v4" /><rect width="18" height="18" x="3" y="4" rx="2" /><path d="M3 10h18" />',
   'square-check': '<rect width="18" height="18" x="3" y="3" rx="2" /><path d="m9 12 2 2 4-4" />',
   globe:
     '<circle cx="12" cy="12" r="10" /><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20" /><path d="M2 12h20" />',

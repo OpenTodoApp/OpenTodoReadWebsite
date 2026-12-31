@@ -17,10 +17,10 @@ steps:
     focus: 40
     alt: The Library, under To read, with the manual of a heat pump and other articles by the day they were saved
   - title: Find the rest under Kept.
-    text: What you had archived is in a category called Readwise, and below it by the first tag, with its text, also when the page is gone from the web.
+    text: What you had archived is in a collection called Readwise, and inside it by the first tag, with its text, also when the page is gone from the web.
     shot: learn-reader-after
     focus: 40
-    alt: What was kept, with the category Readwise, its tags cooking, house, travel and work, and six articles kept in it
+    alt: The collection Readwise, with cooking, house, travel and work inside it, and six articles kept there
 ---
 - The same files again bring in only what is new, so you can use both for a while and move for good when you like.
 - For your highlights, choose the .csv of Readwise after these two.

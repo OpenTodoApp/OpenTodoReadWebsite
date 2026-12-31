@@ -30,15 +30,17 @@ export const GUIDE_SHOTS: Record<string, { shots: GuideShot[]; learn: string[]; 
         en: 'The Library: what was touched today and yesterday, each article with its buttons, the lit one saying where it is',
         it: 'La Libreria: quello che hai toccato oggi e ieri, ogni articolo con i suoi pulsanti, e quello acceso dice dove sta' } },
       { after: 1, shot: 'wide-memory', focus: 60, alt: {
-        en: 'What was kept: categories and collections by name, three highlighted sentences and the last articles kept',
-        it: 'I conservati: categorie e raccolte per nome, tre frasi sottolineate e gli ultimi articoli conservati' } },
+        en: 'What was kept: collections by name, three highlighted sentences and the last articles kept',
+        it: 'I conservati: raccolte per nome, tre frasi sottolineate e gli ultimi articoli conservati' } },
     ],
-    learn: ['find-what-you-read', 'a-decision-that-takes-months'],
+    learn: ['find-what-you-read', 'ten-years-of-a-blog', 'a-decision-that-takes-months'],
   },
   sources: { shots: [], learn: ['a-site-without-a-feed', 'a-price-that-falls', 'ten-years-of-a-blog', 'a-newsletter-you-pay-for'] },
   phone: { shots: [], learn: [], note: {
     en: 'The iPhone app does not have the notifications and the widget described here yet: they come with its next version. Until then, allow notifications in Safari, with Read added to the Home Screen. The Android app has both from 0.12.0.',
     it: 'L’app per iPhone non ha ancora le notifiche e il widget descritti qui: arrivano con la sua prossima versione. Fino ad allora consenti le notifiche in Safari, con Read aggiunto alla schermata Home. L’app per Android li ha dalla 0.12.0.' } },
+  five: { shots: [], learn: ['a-morning-in-five', 'back-from-a-holiday'] },
+  collections: { shots: [], learn: ['a-decision-that-takes-months'] },
   explore: { shots: [], learn: ['new-sites-on-a-subject'] },
   watchers: { shots: [], learn: ['follow-one-street', 'new-sites-on-a-subject'] },
   deciding: {
