@@ -6,11 +6,11 @@ The public website of OpenTodo Read at read.open-todo.app: what Read does, how t
 ## Requirements
 
 ### Requirement: Read is visibly part of the OpenTodo ecosystem
-Every page SHALL open with the ecosystem bar, above the header: the marks and names of OpenTodo, Family and Read, Read marked as the current one, each linking to its own website, and a link to the ecosystem page of OpenTodo's website (`https://open-todo.app/ecosystem/`), the one page that says how the three fit together; the site's former page (`/ecosystem/`) SHALL redirect there. The header SHALL name the app "OpenTodo Read". The home page hero SHALL carry a link "An app of the OpenTodo ecosystem" with OpenTodo's mark, to that same page. The site SHALL use OpenTodo's design tokens, its Inter font and its icon set, so it looks like OpenTodo's website.
+Every page SHALL open with the ecosystem bar, above the header: the marks and names of OpenTodo, Family, Read and Wall, Read marked as the current one, each linking to its own website, and a link to the ecosystem page of OpenTodo's website (`https://open-todo.app/ecosystem/`), the one page that says how they fit together; the site's former page (`/ecosystem/`) SHALL redirect there. The header SHALL name the app "OpenTodo Read". The home page hero SHALL carry a link "An app of the OpenTodo ecosystem" with OpenTodo's mark, to that same page. The site SHALL use OpenTodo's design tokens, its Inter font and its icon set, so it looks like OpenTodo's website.
 
 #### Scenario: A visitor on a phone
 - **WHEN** a visitor opens any page at 360 px wide without JavaScript
-- **THEN** the ecosystem bar shows the three apps with their marks in one line, Read marked as current, and each links to its site
+- **THEN** the ecosystem bar shows the four apps with their marks in one line, Read marked as current, and each links to its site
 
 #### Scenario: From Read to OpenTodo
 - **WHEN** a visitor wants to know what OpenTodo is
@@ -110,7 +110,7 @@ The Docs SHALL include an API reference at `/docs/api/`, as OpenTodo's website d
 - **THEN** it opens that route on the Your five page of the API reference
 
 ### Requirement: Blog
-The site SHALL have no blog of its own: the three apps share the one on OpenTodo's website. Every page SHALL link it from the header and the footer (`https://open-todo.app/blog/`), with its feed among the footer's community links, and from an Italian page the link SHALL carry `hreflang="en"`. Every address of Read's former blog SHALL redirect permanently: a post to the same post there, the feed to that blog's feed, anything else under `/blog/` to its OpenTodo Read category.
+The site SHALL have no blog of its own: the apps share the one on OpenTodo's website. Every page SHALL link it from the header and the footer (`https://open-todo.app/blog/`), with its feed among the footer's community links, and from an Italian page the link SHALL carry `hreflang="en"`. Every address of Read's former blog SHALL redirect permanently: a post to the same post there, the feed to that blog's feed, anything else under `/blog/` to its OpenTodo Read category.
 
 #### Scenario: An old link to a post
 - **WHEN** someone follows `https://read.open-todo.app/blog/an-early-look/`

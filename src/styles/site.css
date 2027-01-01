@@ -289,7 +289,8 @@ p, li, dd, figcaption, blockquote { text-wrap: pretty; }
 .mark-ink { stroke: var(--strong); }
 .mark-deep { stroke: #0f7a5f; }
 .mark-green { stroke: #12b886; }
-@media (prefers-color-scheme: dark) { .mark-deep { stroke: #12b886; } .mark-green { stroke: #34d399; } }
+.mark-tiles { fill: #12b886; }
+@media (prefers-color-scheme: dark) { .mark-deep { stroke: #12b886; } .mark-green { stroke: #34d399; } .mark-tiles { fill: #34d399; } }
 
 /* The ecosystem bar: one quiet line above the header on every page. */
 .eco-bar { background: var(--band); border-bottom: 1px solid var(--line); font-size: 0.8125rem; color: var(--muted); }

@@ -1,5 +1,5 @@
 ---
-// The ecosystem bar: one thin line above the header on every page, naming the three apps of the
+// The ecosystem bar: one thin line above the header on every page, naming the apps of the
 // OpenTodo ecosystem with their marks, Read marked as the one you are on. The same bar would sit on
 // every site of the ecosystem; it is the first thing that says Read belongs to OpenTodo.
 import Mark from './Mark.astro';
@@ -7,7 +7,7 @@ import Icon from './Icon.astro';
 import { ECOSYSTEM, ECOSYSTEM_PAGE } from '../lib/site';
 import { site } from '../i18n';
 const { lang, t, to } = site(Astro.url.pathname);
-// The websites of OpenTodo and Family have a home in Italian too.
+// The other apps' websites have a home in Italian too.
 const apps = ECOSYSTEM.map((a) => ({ ...a, href: a.id === 'read' ? to(a.href) : lang === 'en' ? a.href : `${a.href}/${lang}/` }));
 ---
 <nav class="eco-bar" aria-label={t.chrome.ecosystem}>
@@ -15,7 +15,7 @@ const apps = ECOSYSTEM.map((a) => ({ ...a, href: a.id === 'read' ? to(a.href) : 
     <span class="eco-bar-label">{t.chrome.ecosystem}</span>
     <ul>
       {apps.map((a) => (
-        <li><a href={a.href} aria-current={a.id === 'read' ? 'page' : undefined}><Mark app={a.id} size={15} /><span>{a.id === 'opentodo' ? 'OpenTodo' : a.id === 'family' ? 'Family' : 'Read'}</span></a></li>
+        <li><a href={a.href} aria-current={a.id === 'read' ? 'page' : undefined}><Mark app={a.id} size={15} /><span>{a.name.replace(/^OpenTodo (?=.)/, '')}</span></a></li>
       ))}
     </ul>
     <a class="eco-bar-more" href={ECOSYSTEM_PAGE} hreflang={lang === 'en' ? undefined : 'en'}>{t.chrome.fit} <Icon name="arrow-right" size={14} /></a>

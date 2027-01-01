@@ -83,7 +83,7 @@ export const it: Words = {
   support: {
     title: 'Sostieni OpenTodo Read', description: 'Read è gratis e open source, come ogni app dell’ecosistema OpenTodo. Ecco come aiutare, se ti va.',
     h1: 'Sostieni Read',
-    ledeHtml: '<strong>Read è gratis, e lo resterà.</strong> Come OpenTodo e Family è open source, senza piani a pagamento, senza funzioni «pro» e senza pubblicità. Quello che dai va a tutto l’ecosistema OpenTodo: i server, i domini e l’AI che aiuta a costruirlo.',
+    ledeHtml: '<strong>Read è gratis, e lo resterà.</strong> Come tutto OpenTodo è open source, senza piani a pagamento, senza funzioni «pro» e senza pubblicità. Quello che dai va a tutto l’ecosistema OpenTodo: i server, i domini e l’AI che aiuta a costruirlo.',
     note: [
       'Da anni costruisco sul lavoro open source di altre persone: i loro strumenti, le loro risposte, le loro sere e i loro fine settimana. OpenTodo è il mio modo di restituirne un po’.',
       'È gratis, e niente è riservato a chi dona. Se ti è utile e ti va di contribuire, il tuo sostegno aiuta a pagare i server, le demo e i costi degli app store, e mi regala qualche sera in più per lavorarci. Se non puoi, va benissimo così. Goditi l’app.',
