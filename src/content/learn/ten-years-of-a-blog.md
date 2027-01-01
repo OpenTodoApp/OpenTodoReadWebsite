@@ -3,7 +3,7 @@ order: 21
 title: Ten years of a blog you have just found
 need: "I found a blog with ten years of articles. My reader shows me the last ten."
 summary: Follow it and turn on its whole archive. The older articles come in as already read, to search and to read when you like.
-features: [archive, sources, search]
+features: [archive, narrow, search]
 card: 2
 steps:
   - title: Turn on Whole archive.
@@ -21,6 +21,11 @@ steps:
     shot: learn-blog-search
     focus: 40
     alt: A search for drawbridge, with eight articles from 2018 to this year
+  - title: Or go to a year.
+    text: In the Library choose the blog under Source, then a month under Date. The list begins there and goes back, and a cross takes the filter away.
+    shot: learn-blog-month
+    focus: 60
+    alt: The Library with only A Bridge a Week, from February 2021 back
 ---
 - Not every site gives its older articles. When it does not, the card says why.
 - A blog with a thousand articles can take an hour or two. Read follows the rules a site sets for programs.

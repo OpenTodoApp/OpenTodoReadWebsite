@@ -15,7 +15,7 @@ steps:
     text: Each book is one thing under Kept, made of the lines you underlined with your notes beside them. A search looks in them too, as in everything you kept.
     shot: learn-kindle-memory
     focus: 48
-    alt: The category Kindle, with Frankenstein, Middlemarch, Moby-Dick and Walden and the lines underlined in them
+    alt: The collection Kindle, with Frankenstein, Middlemarch, Moby-Dick and Walden and the lines underlined in them
   - title: Go back over a few.
     text: Up to five lines, one at a time, with nothing around. For each say whether it should come back soon, in a while or not again.
     shot: learn-kindle-sit

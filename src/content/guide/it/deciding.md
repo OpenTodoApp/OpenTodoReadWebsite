@@ -30,7 +30,7 @@ Se vuoi ogni articolo sulla sua riga, spegni **Mostra ogni notizia una volta sol
 
 ## Schede o righe
 
-Ogni lista parte come righe. **Vista a schede**, dietro i tre puntini in cima a una lista, la trasforma in schede con l’immagine, come in Oggi ed Esplora, e poi di nuovo in righe. La scelta resta su questo dispositivo e vale anche sul telefono. Le schede vanno su una sola colonna dove la lista è stretta: sul telefono, o accanto a un articolo aperto. Una scheda fa quello che fa una riga: premila per aprire l’articolo, i pulsanti sotto il titolo decidono, i suoi tre puntini (o un dito che la tiene premuta) mostrano anche i motivi, e con un dito la fai scorrere a destra per più tardi e a sinistra per saltarla.
+Ogni lista parte come righe, dal più recente. **Data** va a un mese, sul telefono dai tre puntini. Sul computer **Una riga ciascuno** ne mostra molti insieme. **Vista a schede**, dietro i tre puntini in cima a una lista, la trasforma in schede con l’immagine, come in Oggi ed Esplora, e poi di nuovo in righe. La scelta resta su questo dispositivo e vale anche sul telefono. Le schede vanno su una sola colonna dove la lista è stretta: sul telefono, o accanto a un articolo aperto. Una scheda fa quello che fa una riga: premila per aprire l’articolo, i pulsanti sotto il titolo decidono, i suoi tre puntini (o un dito che la tiene premuta) mostrano anche i motivi, e con un dito la fai scorrere a destra per più tardi e a sinistra per saltarla.
 
 ## Prima i più vecchi
 
@@ -66,7 +66,7 @@ Per una voce migliore, che continua a schermo bloccato e c’è anche nell’app
 
 ## Trascinare un articolo
 
-Sul computer, prendi una riga con il mouse e trascinala: al posto della barra laterale trovi quando leggerlo, le tue [raccolte](/it/docs/guide/collections/) e le categorie della tua [memoria](/it/docs/guide/memory/). Lascialo dove vuoi, o premi `Esc` per lasciar perdere. Una spunta dice dove si trova già: lasciato su una raccolta con la spunta, ne esce. Dalla lista di una raccolta passa all’altra. Nella memoria, trascina ciò che hai conservato su una categoria.
+Sul computer, prendi una riga con il mouse e trascinala: al posto della barra laterale trovi quando leggerlo, le tue [raccolte](/it/docs/guide/collections/) e la tua [memoria](/it/docs/guide/memory/). Lascialo dove vuoi, o premi `Esc` per lasciar perdere. Una spunta dice dove si trova già: lasciato su una raccolta con la spunta, ne esce. Dalla lista di una raccolta passa all’altra. Nella memoria, trascina ciò che hai conservato su una categoria.
 
 ## Ritrovare ciò che hai rimandato
 
@@ -114,7 +114,7 @@ In un elenco `j` e `k`, o le frecce, si spostano; `Invio` o `→` apre, `d` rima
 
 In un articolo `j` e `k` vanno al successivo e al precedente, e le frecce scorrono il testo o, con le pagine, le girano, come la barra spaziatrice. `n` lo segna letto e va al successivo, `u` lo lascia da leggere e va al successivo, `m` lo segna letto o da leggere. `f` legge il testo intero dalla sua pagina, o torna a quello del feed. `s` lo conserva, `v` apre l’originale ed `Esc` torna indietro.
 
-Da ogni posto `/` cerca, e `g` seguito da una lettera va in un posto: `t` Oggi, `h` Podcast, `l` Libreria, `m` ciò che hai conservato, `e` Esplora, `s` Impostazioni. `?` mostra tutti i tasti, prima quelli della schermata in cui sei.
+Da ogni posto `/` cerca, e `g` seguito da una lettera va in un posto: `t` Oggi, `h` Podcast, `l` Libreria, `m` ciò che hai conservato, `g` la Galassia, `e` Esplora, `s` Impostazioni. `?` mostra tutti i tasti, prima quelli della schermata in cui sei.
 
 Ogni tasto si può cambiare in **Impostazioni › Tastiera**. Premi **+** accanto a ciò che fa, poi il tasto: fino a quattro per ciascuno. Premi un tasto già scelto per toglierlo. Un tasto fa una cosa sola in un posto, quindi lascia ciò che faceva prima. **Usa le frecce** fa fare tutto a loro: su e giù cambiano anche articolo, destra apre e sinistra torna indietro; le lettere restano. La barra dei comandi tiene il suo tasto. Da un terminale: `otr theme -key 'next=j,↓'`.
 

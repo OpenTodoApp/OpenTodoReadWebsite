@@ -10,7 +10,7 @@ Ogni articolo è qui, qualunque cosa tu ne abbia fatto; gli episodi sono in [Pod
 - **Recenti** ha quello che hai aperto, rimandato, letto, saltato o conservato, dall’ultimo, giorno per giorno. Quando non sai dove è finito un articolo, comincia da qui.
 - **Da leggere** ha quello che hai rimandato e quello che hai lasciato a metà.
 - **Letti** ha quello che hai letto, nel giorno in cui l’hai letto.
-- **Conservati** ha la tua [memoria](/it/docs/guide/memory/): le categorie e le raccolte, qualche sottolineatura e ciò che hai conservato per ultimo.
+- **Conservati** ha la tua [memoria](/it/docs/guide/memory/): le tue [raccolte](/it/docs/guide/collections/), qualche sottolineatura e ciò che hai conservato per ultimo.
 - **Mai aperti** ha tutto il resto, nel giorno in cui è uscito.
 
 Sul telefono **Letti** e **Mai aperti** sono dietro i tre puntini.
@@ -23,11 +23,17 @@ Tra i [pulsanti di ogni articolo](/it/docs/guide/deciding/) quello acceso dice d
 
 Aprire un articolo lo rende **Iniziato**, non letto. È letto quando arrivi in fondo, o quando lo dici tu. Uno che sta tutto nello schermo è letto dopo dieci secondi. Premi la spunta di un articolo letto e torna **Mai aperto**: Read dimentica anche dov’eri arrivato.
 
-Il segnalibro acceso dice che hai conservato l’articolo; la categoria è sotto il titolo. Premilo per cambiarla, aggiungere una nota o togliere l’articolo dalla memoria.
+Il segnalibro acceso dice che hai conservato l’articolo; le raccolte sono sotto il titolo. Premilo per cambiarle, aggiungere una nota o togliere l’articolo dalla memoria.
 
 ## Ritrovarne uno
 
 Il campo cerca in tutti gli articoli, anche letti o saltati, e nelle tue sottolineature e note. I filtri restringono: `stato:maiaperto`, per esempio, sono quelli mai aperti. [Come funziona la ricerca](/it/docs/guide/search/).
+
+**Fonte**, **Raccolta** e **Data** restringono quello che vedi, in ogni parte e in una ricerca. Data va a un mese: l’elenco comincia da lì e prosegue all’indietro. Premi la croce per togliere un filtro.
+
+Anche ogni lista di articoli porta qui: la sua ricerca apre questa, su quella fonte, cartella o raccolta.
+
+Sul computer ogni articolo sta su una riga, per vederne molti insieme. **Una riga ciascuno**, dietro i tre puntini, fa tornare le righe con le immagini.
 
 Sul telefono il pulsante rotondo ti porta qui da ogni posto, pronto a scrivere.
 
@@ -41,4 +47,4 @@ Sul telefono il pulsante rotondo ti porta qui da ogni posto, pronto a scrivere.
 
 ## Da altre parti
 
-`otr list -show recent`, oppure `toread`, `read` e `new`, dà gli stessi elenchi, `otr mark` sposta un articolo, e così l’API e un agente via MCP.
+`otr list -show recent`, oppure `toread`, `read` e `new`, dà gli stessi elenchi, `-months` dice quali mesi hanno articoli, `-month 2026-03` comincia da lì, `otr mark` sposta un articolo, e così l’API e un agente via MCP.

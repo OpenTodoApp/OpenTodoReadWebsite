@@ -24,7 +24,7 @@ export const it: Words = {
     wideAlt: 'OpenTodo Read al computer: Oggi, con un articolo grande e quattro più piccoli', phoneAlt: 'Oggi sul telefono: un articolo grande con la sua immagine, e sotto quelli più piccoli',
     three: {
       five: { title: 'L’AI legge per prima.', text: 'Pochi articoli al giorno, ognuno con il motivo della scelta. Un pollice le insegna.', alt: 'Perché un articolo è qui: una regola e quanto è recente, poi più tardi, salta, di più o di meno così' },
-      memory: { title: 'Conservi quello che conta.', text: 'Il testo intero, per sempre, con le tue sottolineature e note, in ordine.', alt: 'I conservati: categorie per nome, tre frasi sottolineate mesi fa e gli ultimi articoli conservati' },
+      memory: { title: 'Conservi quello che conta.', text: 'Il testo intero, per sempre, con le tue sottolineature e note, in ordine.', alt: 'I conservati: raccolte per nome, tre frasi sottolineate mesi fa e gli ultimi articoli conservati' },
       know: { title: 'Chiedi che cosa sai.', text: 'Risponde la tua memoria, prima con le tue note, e dice che cosa c’è di nuovo.', alt: 'Cosa so di «heat pump»: prima le tue parole, poi quello che hai conservato e dove se ne parla di nuovo' },
     },
     yours: 'Tuo, come OpenTodo.',

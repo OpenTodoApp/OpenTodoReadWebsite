@@ -10,7 +10,7 @@ Every article is here, whatever you did with it; episodes are in [Podcasts](/doc
 - **Recent** has what you opened, put off, read, skipped or kept, the last one first, by the day. When you do not know where an article went, start here.
 - **To read** has what you put off and what you left halfway.
 - **Read** has what you read, by the day you read it.
-- **Kept** has your [memory](/docs/guide/memory/): your categories and collections, a few highlights and what you kept last.
+- **Kept** has your [memory](/docs/guide/memory/): your [collections](/docs/guide/collections/), a few highlights and what you kept last.
 - **Never opened** has everything else, by the day it came out.
 
 On a phone **Read** and **Never opened** are behind the three dots.
@@ -23,11 +23,17 @@ The lit one of the [buttons of every article](/docs/guide/deciding/) says where 
 
 Opening an article makes it **Started**, not read. It is read once you reach its end, or when you say so. One that fits on the screen whole is read after ten seconds. Press the tick of a read article to make it **Never opened**: Read also forgets how far you were.
 
-A lit bookmark says that you kept the article; its category is under the title. Press the bookmark to change it, add a note, or take the article out of your memory.
+A lit bookmark says that you kept the article; its collections are under the title. Press the bookmark to change them, add a note, or take the article out of your memory.
 
 ## Finding one
 
 The field looks through all the articles, also those you read or skipped, and through your highlights and notes. Its filters narrow it: `is:new`, for one, are those you never opened. [How search works](/docs/guide/search/).
+
+**Source**, **Collection** and **Date** narrow what you see, in every part and in a search. Date goes to a month: the list begins there and goes back. Press the cross to take a filter away.
+
+Every list of articles leads here too: its search opens this one, on that source, folder or collection.
+
+On a computer each article takes one line, to see many at once. **One line each**, behind the three dots, turns the rows with pictures back on.
 
 On a phone the round button brings you here from anywhere, ready to write.
 
@@ -41,4 +47,4 @@ On a phone the round button brings you here from anywhere, ready to write.
 
 ## From elsewhere
 
-`otr list -show recent`, or `toread`, `read` and `new`, gives the same lists, `otr mark` moves an article, and so do the API and an agent over MCP.
+`otr list -show recent`, or `toread`, `read` and `new`, gives the same lists, `-months` says which months have articles, `-month 2026-03` begins there, `otr mark` moves an article, and so do the API and an agent over MCP.

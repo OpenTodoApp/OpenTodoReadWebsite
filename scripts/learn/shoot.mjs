@@ -156,7 +156,8 @@ async function shoot(scheme, name, scene, call, storageState, post) {
     };
     return { page, context, take, button: (label) => page.getByRole('button', { name: label }).filter({ visible: true }) };
   };
-  await scene(open, call, { scheme, post }).catch((e) => {
+  await scene(open, call, { scheme, post }).catch(async (e) => {
+    if (process.env.FAILED) await browser.contexts().at(-1)?.pages().at(-1)?.screenshot({ path: process.env.FAILED }); // what it looked like
     throw new Error(`${name}, ${scheme}: ${e.message}`);
   });
 }
@@ -375,14 +376,14 @@ async function school(open) {
   await page.getByText('You follow Old Mill School').waitFor();
   await button('Explore').first().click();
   await button('Everything').first().click();
-  await page.getByPlaceholder('Search what you follow').fill('source:mill');
+  await look(page, 'source:mill');
   await button(/^Winter timetable/).first().waitFor();
   await take('list');
   await button(/^Winter timetable/).first().click();
   await page.getByText('The bus from the harbour').last().waitFor();
   await take('read');
   await button('Back').first().click();
-  await page.getByPlaceholder('Search what you follow').fill('swimming source:mill');
+  await look(page, 'swimming source:mill');
   await button(/^Watch$/).waitFor();
   await take('watch');
 }
@@ -427,8 +428,9 @@ async function pocket(open) {
   await left.waitFor();
   await left.waitFor({ state: 'detached', timeout: 90000 }); // one page every two seconds
   await button(/^travel/).first().click();
+  await button('Show more').click();
   await take('memory');
-  await page.getByLabel('Search texts, highlights and notes').fill('night train');
+  await look(page, 'night train');
   await button(/What do I know about/).waitFor();
   await page.getByText('A night train is a hotel').first().click();
   await page.locator('mark').first().waitFor();
@@ -475,7 +477,7 @@ async function mute(open, call) {
   const { page, take, button } = await open();
   await button('Explore').first().click();
   await button('Everything').first().click();
-  await page.getByPlaceholder('Search what you follow').fill('"world cup"');
+  await look(page, '"world cup"');
   await button(/^Mute/).click();
   await page.getByText(/unread articles leave/).waitFor();
   await page.getByText('1 month', { exact: true }).click();
@@ -541,9 +543,10 @@ async function kindle(open) {
   await page.getByText(/new highlights/).waitFor();
   await take('file');
   await button('Bring them in').click();
-  await page.waitForTimeout(1500);
+  await button('Show more').click();
   await take('memory');
-  await button('Go back over a few').first().click();
+  await button('Options').click();
+  await page.getByText('Go back over a few').last().click();
   await page.getByText('Soon', { exact: true }).waitFor();
   while (!(await page.getByText('Time is but the stream').isVisible())) await button('In a while').click();
   await page.waitForTimeout(500);
@@ -601,8 +604,7 @@ async function short(open, call) {
   await podcasts(call);
   const { page, take, button } = await open();
   await closePlayer(page);
-  await button('Explore').first().click();
-  await button('Everything').first().click();
+  await button('Library').first().click();
   await button('Filters').click();
   await take('open');
   await page.getByRole('button', { name: 'Under 15 min', exact: true }).click();
@@ -652,6 +654,7 @@ async function reader(open) {
   await take('files');
   await button('Bring them in').click();
   await page.waitForTimeout(3000);
+  await button('Show more').click();
   await take('after');
   await page.goto('/library?show=toread');
   await page.waitForTimeout(800);
@@ -792,7 +795,10 @@ async function garden(open) {
 async function pile(open, call) {
   await season(call);
   for (const slug of PAPERS) await call('POST', '/sources', { url: `${site(slug)}/feed.xml`, folder: 'City' });
+  await call('POST', '/today/again?days=14');
   const { page, take, button } = await open();
+  await page.getByText('Welcome back').waitFor();
+  await take('back');
   await button('Explore').first().click();
   await button('Everything').first().click();
   await button('+2 sources').first().waitFor({ timeout: 20000 });
@@ -812,7 +818,7 @@ async function pile(open, call) {
   await take('all');
   await button('Later').last().click();
   await page.waitForTimeout(400);
-  await page.getByRole('menuitem', { name: 'At the weekend' }).click();
+  await page.getByRole('menuitem', { name: /At the weekend|Tomorrow morning/ }).last().click(); // on a Friday, tomorrow is the weekend
   await page.waitForTimeout(800);
   await take('undo');
 }
@@ -837,9 +843,23 @@ async function blog(open, call) {
   await page.goto('/');
   await button('Explore').first().click();
   await button('Everything').first().click();
-  await page.getByPlaceholder('Search what you follow').fill('drawbridge');
+  await look(page, 'drawbridge');
   await page.waitForTimeout(1200);
   await take('search');
+  await page.goto('/library?show=new');
+  await button('Source').click();
+  await button(BRIDGES.name).last().click();
+  await page.waitForTimeout(800);
+  await button('Date').click();
+  await page.locator('section[aria-label="2021"] button').first().click();
+  await page.waitForTimeout(1000);
+  await take('month');
+}
+
+/** Looks for something: every list's search opens the Library's. */
+async function look(page, words) {
+  await page.goto('/library');
+  await page.getByPlaceholder('Find an article').fill(words);
 }
 
 /** What is kept, in the notes one already has. */
@@ -912,7 +932,7 @@ async function edited(page, button, call, take) {
   EDIT.done = true;
   await call('POST', `/sources/${(await byName(call, EDIT.name)).id}/refresh`);
   await page.goto('/library');
-  await button(new RegExp(`^${EDIT.title}`)).first().click();
+  await button(new RegExp(EDIT.title)).first().click();
   await page.locator('summary').first().click();
   await page.locator('ins').first().waitFor();
   await take('wide-edited');

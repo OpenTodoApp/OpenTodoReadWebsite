@@ -17,12 +17,13 @@ steps:
     focus: 56
     alt: A kept article with the words “not the best hour, but the worst week” highlighted, and the note Ask the installer for this number in the margin
   - title: Go through it before you decide.
-    text: Months later they are all in one list, from different sites and categories. Open them one after the other, and your lines and notes are where you left them.
+    text: Months later they are all in one list, from different sites. Open them one after the other, and your lines and notes are where you left them.
     shot: learn-together-line
     focus: 30
     alt: The collection Heat pump, with four articles from April to December
 ---
 - The collection is in the Library, under Kept, and in Explore. Pin it, and it is in the sidebar too.
+- A collection can be inside another: Heat pump in House is `House/Heat pump`, and House shows what is in it too.
 - An article can be in many collections. Taking it out of one never removes it from what you kept.
 - To see your highlights on the subject all on one page, ask [what you know about it](/learn/find-what-you-read/).
 - To show it to somebody, share the collection as a feed.
