@@ -63,7 +63,7 @@ What you keep goes in your [collections](/docs/guide/collections/), with levels 
 
 ## Finding it again
 
-What you keep is in the [library](/docs/guide/library/), under **Kept**: your collections by name, a few of your highlights, others every day, and what you kept last. **All you kept** is the whole list, and the **Galaxy** a [map](/docs/guide/galaxy/) that draws itself.
+What you keep is in the [library](/docs/guide/library/), under **Kept**: your collections by name, a few of your highlights, others every day, and what you kept last. **All you kept** is the whole list. The [Galaxy](/docs/guide/galaxy/) is a map of all of it that draws itself.
 
 Search by words or [by meaning](/docs/guide/search/), in texts, highlights and notes. What you type is found at once, and **What do I know about…** gathers everything on a subject: your highlights first, then the articles, when you kept them, and what is new about it. With the AI set up it can also answer, naming the kept articles it used.
 
