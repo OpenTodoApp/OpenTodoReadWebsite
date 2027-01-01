@@ -20,12 +20,22 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
+          fetch-depth: 2 # and the commit before, for the npm packages
           persist-credentials: false
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: 22
           cache: npm
       - run: npm ci --no-audit --no-fund
+      # On a pull request only when the lockfile changed: a new advisory is handled by an update, not by failing
+      # unrelated work. main always checks.
+      - name: Known vulnerabilities in the npm packages
+        run: |
+          if [ "$GITHUB_EVENT_NAME" = pull_request ] && git diff --quiet HEAD^1 HEAD -- package-lock.json; then
+            echo "package-lock.json unchanged: skipped"
+          else
+            npm audit --omit=dev --audit-level=high
+          fi
       - run: npm run check
       - run: npm test
       # The pictures of the last build of main; only new ones are encoded.
@@ -85,6 +95,27 @@ jobs:
         with:
           persist-credentials: false
       - run: docker build -t read-website .
+      # The scanner downloads itself and its database, which sometimes fails: a failed first scan runs once more, and a
+      # real finding fails both times. As in OpenTodo.
+      - name: Vulnerability scan (fails on critical findings that have a fix)
+        id: scan
+        continue-on-error: true
+        uses: anchore/scan-action@11983a512817154c80a9db660c1a184be7513ed6 # v7.4.3
+        with:
+          image: read-website
+          fail-build: true
+          severity-cutoff: critical
+          only-fixed: true
+          output-format: table
+      - name: Vulnerability scan, second attempt
+        if: steps.scan.outcome == 'failure'
+        uses: anchore/scan-action@11983a512817154c80a9db660c1a184be7513ed6 # v7.4.3
+        with:
+          image: read-website
+          fail-build: true
+          severity-cutoff: critical
+          only-fixed: true
+          output-format: table
       - name: The image serves the home page with its headers
         run: |
           docker run -d --name site -p 8080:80 read-website
