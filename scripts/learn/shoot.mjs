@@ -427,7 +427,6 @@ async function pocket(open) {
   const left = page.getByText(/still to read from their pages/);
   await left.waitFor();
   await left.waitFor({ state: 'detached', timeout: 90000 }); // one page every two seconds
-  await page.reload();
   await button(/^travel/).first().click();
   await button('Show more').click();
   await take('memory');
@@ -655,7 +654,6 @@ async function reader(open) {
   await take('files');
   await button('Bring them in').click();
   await page.waitForTimeout(3000);
-  await page.reload();
   await button('Show more').click();
   await take('after');
   await page.goto('/library?show=toread');
@@ -820,7 +818,7 @@ async function pile(open, call) {
   await take('all');
   await button('Later').last().click();
   await page.waitForTimeout(400);
-  await page.getByRole('menuitem', { name: 'At the weekend' }).click();
+  await page.getByRole('menuitem', { name: /At the weekend|Tomorrow morning/ }).last().click(); // on a Friday, tomorrow is the weekend
   await page.waitForTimeout(800);
   await take('undo');
 }
